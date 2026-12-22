@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammed ES-SADKI — Resume & Card (print)</title>
+<style>
+    @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; color: #1a1a1a; background: #e9e9e9; }
+  .sheet { width: 210mm; height: 297mm; margin: 10mm auto; background: #fff; padding: 12mm 14mm; overflow: hidden; }
+  .card-sheet { width: 210mm; margin: 10mm auto; background: #fff; padding: 0; }
+  header { border-bottom: 2px solid #1f3a5f; padding-bottom: 3mm; margin-bottom: 3.5mm; }
+  h1 { margin: 0; font-size: 20pt; letter-spacing: .5px; color: #1f3a5f; }
+  .title { font-size: 10.5pt; font-weight: 600; margin-top: 1mm; }
+  .contact { font-size: 8.5pt; color: #444; margin-top: 1.5mm; }
+  h2 { font-size: 9.5pt; text-transform: uppercase; letter-spacing: 1px; color: #1f3a5f; margin: 3.5mm 0 1.5mm; border-bottom: 1px solid #ccd6e3; padding-bottom: .5mm; }
+  p { margin: 0; font-size: 8.8pt; line-height: 1.38; }
+  ul { margin: .5mm 0 0 0; padding-left: 4mm; }
+  li { font-size: 8.6pt; line-height: 1.36; margin-bottom: .6mm; }
+  .skills { font-size: 8.6pt; line-height: 1.4; }
+  .skills b { color: #1f3a5f; }
+  .job, .proj { margin-bottom: 2.2mm; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .role { font-weight: 700; font-size: 9.2pt; }
+  .meta { font-size: 8.3pt; color: #555; white-space: nowrap; }
+  .tech { font-size: 8.2pt; color: #1f3a5f; font-style: italic; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6mm; }
+
+  /* Business card: 85 x 55 mm, two sides on one A4 sheet */
+  .cards { display: grid; grid-template-columns: 85mm 85mm; gap: 10mm; justify-content: center; padding: 10mm 0; }
+  .bc { width: 85mm; height: 55mm; border: 1px dashed #999; padding: 5mm; position: relative; overflow: hidden; }
+  .bc.front { background: #1f3a5f; color: #fff; }
+  .bc.front h3 { margin: 0; font-size: 15pt; }
+  .bc.front .t { font-size: 8.5pt; margin-top: 1.2mm; color: #cfe0f5; }
+  .bc.front .foot { position: absolute; bottom: 5mm; left: 5mm; font-size: 7.5pt; color: #cfe0f5; }
+  .bc.back { background: #fff; color: #1a1a1a; }
+  .bc.back h4 { margin: 0 0 1.5mm; font-size: 9pt; color: #1f3a5f; }
+  .bc.back .l { font-size: 7.8pt; line-height: 1.5; }
+  .bc.back .ask { font-size: 7.6pt; margin-top: 1.5mm; color: #333; line-height: 1.35; }
+
+  @media print {
+    body { background: #fff; }
+    .sheet { margin: 0; box-shadow: none; page-break-after: always; }
+    .card-sheet { margin: 0; page-break-before: always; }
+    .cards { padding: 10mm 0; }
+    .bc { border-color: #ddd; }
+    .no-print { display: none; }
+  }
+  .hint { text-align: center; font-family: Arial, sans-serif; font-size: 13px; color: #333; padding: 8px; }
+</style>
+</head>
+<body>
+
+<div class="hint no-print">Open the browser print dialog (Ctrl+P): choose "Save as PDF" or print on A4, scale 100%, margins "None", background graphics ON.</div>
+
+<!-- ========== PAGE 1: RESUME (A4, one page) ========== -->
+<div class="sheet">
+  <header>
+    <h1>MOHAMMED ES-SADKI</h1>
+    <div class="title">DevOps Engineer · Software Engineer</div>
+    <div class="contact">Casablanca, Morocco (open to hybrid) · +212 674 703 464 · sadki.cs@gmail.com · linkedin.com/in/sdk-meb · github.com/sdk-meb · sadki.vercel.app</div>
+  </header>
+
+  <p>DevOps engineer and software engineer trained at 1337 Coding School (42 Network). I build and run Kubernetes (k3s) clusters with GitOps delivery (Argo CD, Helm), containerized infrastructure (Docker, Compose, Nginx TLS) and AWS provisioning with Ansible. I also ship full-stack TypeScript applications (React, NestJS, Prisma, PostgreSQL) and C/C++ systems projects.</p>
+
+  <h2>Technical skills</h2>
+  <div class="skills">
+    <div><b>DevOps & Cloud:</b> Kubernetes (k3s, kubectl), Helm, Argo CD (GitOps), Docker, Docker Compose, AWS, Ansible, Infrastructure as Code, CI/CD (GitLab), Linux hardening, SSH, Nginx TLS, LVM</div>
+    <div><b>Systems & Networking:</b> C, C++98, POSIX threads, sockets, non-blocking I/O, TCP/IP, subnetting, routing, Bash</div>
+    <div><b>Software:</b> TypeScript, JavaScript (ES6+), React, Next.js, NestJS, Prisma, tRPC, REST APIs, WebSockets, PostgreSQL, MariaDB, SQL, Python (NumPy, Pandas)</div>
+    <div><b>AI tooling:</b> Claude, GitHub Copilot, MCP integration</div>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="row"><span class="role">Software Developer — TeachersBuddy (educational platform)</span><span class="meta">Feb 2024 – Aug 2024 · Morocco</span></div>
+    <ul>
+      <li>Delivered full-stack features with React, TypeScript, Prisma and tRPC (T3 stack), with end-to-end type safety between client and server.</li>
+      <li>Designed relational schemas, optimized SQL queries and structured API endpoints for dynamic data flows.</li>
+      <li>Contributed to code review standards, Git workflows and automated deployment pipelines.</li>
+    </ul>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="proj">
+    <div class="row"><span class="role">Inception of Things</span><span class="meta">GitLab</span></div>
+    <div class="tech">k3s · Helm · Argo CD · GitOps · self-hosted GitLab</div>
+    <ul><li>Automated Kubernetes clusters with k3s and Helm; set up GitOps deployment with Argo CD and integrated self-hosted GitLab.</li></ul>
+  </div>
+  <div class="proj">
+    <div class="row"><span class="role">Cloud-1</span><span class="meta">GitLab</span></div>
+    <div class="tech">AWS · Ansible · Docker · MariaDB · Nginx</div>
+    <ul><li>Automated AWS server provisioning with Ansible playbooks; containerized services with MariaDB volume persistence and Nginx TLS.</li></ul>
+  </div>
+  <div class="proj">
+    <div class="row"><span class="role">Inception & Born2beroot</span><span class="meta">GitLab</span></div>
+    <div class="tech">Docker Compose · Nginx · LVM · SSH · Linux</div>
+    <ul><li>Multi-container stack (Nginx TLS, WordPress, MariaDB); hardened Debian servers with LVM partitioning, SSH policies and strict sudo rules.</li></ul>
+  </div>
+  <div class="proj">
+    <div class="row"><span class="role">AI Isolation</span><span class="meta">GitLab</span></div>
+    <div class="tech">Bubblewrap · seccomp user notify · Linux namespaces</div>
+    <ul><li>Built an isolated sandbox for AI tools with a transparent wrapper that enforces an execution policy inside the sandbox.</li></ul>
+  </div>
+  <div class="proj">
+    <div class="row"><span class="role">ft_irc & NetPractice</span><span class="meta">GitHub</span></div>
+    <div class="tech">C++98 · sockets · non-blocking I/O · TCP/IP</div>
+    <ul><li>RFC-compliant IRC server handling concurrent clients with I/O multiplexing; configured subnets, routing tables and default gateways.</li></ul>
+  </div>
+  <div class="proj">
+    <div class="row"><span class="role">ft_containers & Philosophers</span><span class="meta">GitHub</span></div>
+    <div class="tech">C++98 · C · POSIX threads · mutexes</div>
+    <ul><li>STL-style containers with custom allocators; multi-threaded synchronization that prevents race conditions.</li></ul>
+  </div>
+
+  <div class="proj">
+    <div class="row"><span class="role">ft_transcendence</span><span class="meta">GitHub</span></div>
+    <div class="tech">React · NestJS · PostgreSQL · Prisma · WebSockets · OAuth 2.0 / JWT</div>
+    <ul><li>Real-time web platform with live multiplayer game state, chat rooms, user profiles, OAuth 2.0/JWT authentication and Prisma migrations.</li></ul>
+  </div>
+  <h2>Education</h2>
+  <div class="job">
+    <div class="row"><span class="role">1337 Coding School (42 Network), Khouribga</span><span class="meta">2021 – present</span></div>
+    <p style="font-size:8.6pt">Master-equivalent in Software Engineering. Peer-to-peer program focused on systems, algorithms, UNIX, networks and distributed systems.</p>
+  </div>
+  <div class="job">
+    <div class="row"><span class="role">Technical High School of Oujda</span><span class="meta">2020</span></div>
+    <p style="font-size:8.6pt">Baccalaureate in Electricity Technologies</p>
+  </div>
+
+  <h2>Languages</h2>
+  <p style="font-size:8.6pt">Arabic (native) · English (professional) · French (limited working proficiency)</p>
+</div>
+
+<!-- ========== PAGE 2: BUSINESS CARDS (85 x 55 mm) ========== -->
+<div class="card-sheet">
+  <div class="hint no-print">Cut along the dashed lines. Front and back print on the same A4 sheet.</div>
+  <div class="cards">
+    <div class="bc front">
+      <h3>Mohammed ES-SADKI</h3>
+      <div class="t">DevOps Engineer · Software Engineer</div>
+      <div class="foot">+212 674 703 464 · sadki.cs@gmail.com<br>linkedin.com/in/sdk-meb · sadki.vercel.app</div>
+    </div>
+    <div class="bc back">
+      <h4>Open to</h4>
+      <div class="l">
+        Kubernetes · GitOps · AWS · Docker<br>
+        Full-stack TypeScript (React, NestJS)<br>
+        Hybrid Casablanca · Remote
+      </div>
+      <div class="ask">Happy to talk about infrastructure, CI/CD or a referral. Scan my LinkedIn or visit my site.</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
