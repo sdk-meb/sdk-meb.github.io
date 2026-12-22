@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Welcome — choose a language: Arabic, English, French or Spanish.">
-<title>Mohammed ES-SADKI — Welcome</title>
+<meta name="description" content="Mohammed ES-SADKI — DevOps and Software Engineer, Casablanca. Choose a language: العربية, English, Français, Español.">
+<title>محمد الصادقي — Mohammed ES-SADKI</title>
 <style>
 
   :root { --ink:#1a1a1a; --muted:#555; --brand:#1f3a5f; --line:#dde4ee; --bg:#f7f9fc; }
@@ -15,30 +15,37 @@
   .lang a.on { background:var(--brand); color:#fff; border-color:var(--brand); }
   [dir=rtl] ul { padding-left:0; padding-right:20px; }
 
-  body { margin:0; min-height:100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); display:flex; align-items:center; justify-content:center; padding:24px; }
+  body { margin:0; min-height:100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", Arial, sans-serif; color:var(--ink); background:var(--bg); display:flex; align-items:center; justify-content:center; padding:28px 20px; }
   main { max-width: 640px; width:100%; text-align:center; }
-  .brand { font-size:.9rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
-  h1 { margin:8px 0 4px; font-size:2rem; color:var(--brand); }
-  .sub { color:var(--muted); margin:0 0 28px; }
-  .choices { display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
-  .choices a { display:block; background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 14px; text-decoration:none; color:var(--ink); }
-  .choices a:hover, .choices a:focus { border-color:var(--brand); box-shadow:0 2px 10px rgba(31,58,95,.12); }
-  .choices .big { font-size:1.25rem; font-weight:700; color:var(--brand); }
-  .choices .small { font-size:.85rem; color:var(--muted); margin-top:4px; }
-  .fine { margin-top:22px; font-size:.85rem; color:var(--muted); }
+  .brand { font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  h1 { margin:8px 0 4px; font-size:2.2rem; color:var(--brand); }
+  .sub { color:var(--muted); margin:0 0 22px; }
+  .about { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 22px; text-align:start; }
+  .about h2 { margin:0 0 8px; font-size:.95rem; text-transform:uppercase; letter-spacing:.06em; color:var(--brand); }
+  .about p { margin:0 0 10px; line-height:1.6; }
+  .about p:last-child { margin-bottom:0; }
+  .pick { margin:26px 0 10px; font-size:.95rem; text-transform:uppercase; letter-spacing:.06em; color:var(--brand); }
+  .choices { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .choices a { display:inline-block; background:#fff; border:1px solid var(--line); border-radius:999px; padding:10px 22px; text-decoration:none; color:var(--brand); font-weight:700; }
+  .choices a:hover, .choices a:focus { background:var(--brand); color:#fff; border-color:var(--brand); }
+  .fine { margin-top:24px; font-size:.9rem; color:var(--muted); }
   .fine a { color:var(--brand); }
-  @media (max-width: 480px) { .choices { grid-template-columns: 1fr; } }
 
 </style>
 </head>
 <body>
 <main>
-  <div class="brand">Mohammed ES-SADKI</div>
-  <h1>Welcome · مرحباً · Bienvenue · Bienvenido</h1>
-  <p class="sub">DevOps Engineer · Software Engineer · Casablanca</p>
-  <nav class="choices" aria-label="Choose language"><a href="ar/" lang="ar" hreflang="ar"><div class="big">العربية</div><div class="small">السيرة الذاتية الكاملة</div></a><a href="en/" lang="en" hreflang="en"><div class="big">English</div><div class="small">Full resume</div></a><a href="fr/" lang="fr" hreflang="fr"><div class="big">Français</div><div class="small">CV complet</div></a><a href="es/" lang="es" hreflang="es"><div class="big">Español</div><div class="small">CV completo</div></a></nav>
+  <div class="brand">Welcome · مرحباً</div>
+  <h1 lang="ar" dir="rtl">محمد الصادقي</h1>
+  <div class="sub">Mohammed ES-SADKI · DevOps Engineer · Software Engineer</div>
+  <section class="about">
+    <h2>About · نبذة</h2>
+    <p lang="ar" dir="rtl">مهندس DevOps ومهندس برمجيات من الدار البيضاء. أبني بنى تحتية موثوقة على Kubernetes وGitOps وAWS، وأطور تطبيقات full-stack بلغة TypeScript.</p><p lang="en" dir="ltr">DevOps and software engineer from Casablanca. I build reliable infrastructure on Kubernetes, GitOps and AWS, and ship full-stack TypeScript applications.</p><p lang="fr" dir="ltr">Ingénieur DevOps et logiciel à Casablanca. Je conçois des infrastructures fiables sur Kubernetes, GitOps et AWS, et je développe des applications full-stack en TypeScript.</p><p lang="es" dir="ltr">Ingeniero DevOps y de software en Casablanca. Construyo infraestructura fiable con Kubernetes, GitOps y AWS, y desarrollo aplicaciones full-stack en TypeScript.</p>
+  </section>
+  <h2 class="pick">Language · اللغة</h2>
+  <nav class="choices" aria-label="Choose language"><a href="ar/" lang="ar" hreflang="ar">العربية</a><a href="en/" lang="en" hreflang="en">English</a><a href="fr/" lang="fr" hreflang="fr">Français</a><a href="es/" lang="es" hreflang="es">Español</a></nav>
   <p class="fine">
-    <a href="https://www.linkedin.com/in/sdk-meb">LinkedIn</a> · <a href="https://github.com/sdk-meb">GitHub</a> · <a href="https://sadki.vercel.app">Portfolio</a>
+    <a href="https://www.linkedin.com/in/sdk-meb">LinkedIn</a> · <a href="https://github.com/sdk-meb">GitHub</a> · <a href="https://sadki.vercel.app">Portfolio</a> · <a href="mailto:sadki.cs@gmail.com">Email</a>
   </p>
 </main>
 </body>
