@@ -25,7 +25,7 @@ I'm also a software engineer. I've built full-stack TypeScript applications with
 Trained at 1337 Coding School (42 Network) in Khouribga. Looking for DevOps or software engineering roles, hybrid in Casablanca or remote.
 
 Portfolio and projects: https://sadki.vercel.app
-Languages: Arabic (native), English (professional), French (working).
+Languages: Arabic (native), English (professional), French (working), Spanish (beginner).
 ```
 
 ## 4. Experience entry
