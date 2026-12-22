@@ -6,7 +6,7 @@
 - **Banner:** a simple dark-blue banner with the text "DevOps · Kubernetes · GitOps · Full-stack" works well.
 - **Location:** Casablanca, Morocco.
 - **Open to work** (Settings → Job seeking preferences): turn it on, set it to **Recruiters only** so your current employer doesn't see it. Add titles: *DevOps Engineer*, *Platform Engineer*, *Software Engineer*. Locations: *Casablanca (hybrid)*, *Remote*. Work types: *Hybrid, Remote*.
-- **Contact info:** add your email and website (`https://sadki.vercel.app`). Keep your phone private unless you want recruiters calling you.
+- **Contact info:** add your email and website (`https://sdk-meb.github.io`). Keep your phone private unless you want recruiters calling you.
 - **Custom URL:** linkedin.com/in/sdk-meb is already good; keep it.
 
 ## 2. Headline (220 characters max)
@@ -24,7 +24,7 @@ I'm also a software engineer. I've built full-stack TypeScript applications with
 
 Trained at 1337 Coding School (42 Network) in Khouribga. Looking for DevOps or software engineering roles, hybrid in Casablanca or remote.
 
-Portfolio and projects: https://sadki.vercel.app
+Portfolio and projects: https://sdk-meb.github.io
 Languages: Arabic (native), English (professional), French (working), Spanish (beginner).
 ```
 
@@ -58,7 +58,7 @@ Pin your top 3 skills and ask 3–5 contacts to endorse them.
 ## 7. Featured section
 
 Add these three items:
-1. Your portfolio: `https://sadki.vercel.app`
+1. Your portfolio: `https://sdk-meb.github.io`
 2. Your GitHub profile: `https://github.com/sdk-meb`
 3. One project post or repo (for example, Inception of Things with a short write-up of what you built)
 
@@ -109,4 +109,4 @@ Good recommendations are specific. Suggest one or two points to cover; don't wri
 - [ ] Open to work set to Recruiters only
 - [ ] Experience and projects added with skills tagged
 - [ ] Featured section has portfolio and GitHub
-- [ ] Portfolio link works (sadki.vercel.app)
+- [ ] Portfolio link works (sdk-meb.github.io)
