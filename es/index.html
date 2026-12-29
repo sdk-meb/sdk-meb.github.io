@@ -117,7 +117,7 @@
 }
 </script>
 <title>Mohammed ES-SADKI — Ingeniero DevOps y de Software</title>
-<script>(function(){var r=document.documentElement,p='auto';try{p=localStorage.getItem('theme')||'auto';}catch(e){}if(p!=='light'&&p!=='dark')p='auto';var d=p==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;r.setAttribute('data-theme',d);r.setAttribute('data-pref',p);})();</script>
+<script>(function(){var r=document.documentElement,p='auto',v=null;try{v=localStorage.getItem('theme');}catch(e){}if(v!=='light'&&v!=='dark'){var mm=document.cookie.match(/(?:^|; )theme=(light|dark)/);v=mm?mm[1]:null;}if(v==='light'||v==='dark')p=v;var d=p==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;r.setAttribute('data-theme',d);r.setAttribute('data-pref',p);})();</script>
 <style>
   :root { color-scheme: light;
     --bg-grad: radial-gradient(900px 520px at -5% -10%, #ddd6fe 0%, transparent 60%), radial-gradient(800px 480px at 105% 0%, #fecdd3 0%, transparent 55%), radial-gradient(700px 500px at 50% 115%, #a5f3fc 0%, transparent 60%), #fdf7ff;
@@ -269,7 +269,7 @@
 </main>
 <script>(function(){var r=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),btn=document.querySelector('[data-theme-cycle]');
 function apply(p){var d=p==='auto'?(m.matches?'dark':'light'):p;r.setAttribute('data-theme',d);r.setAttribute('data-pref',p);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute('content',d==='dark'?'#0a0820':'#6d28d9');}
-if(btn)btn.addEventListener('click',function(){var next=r.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem('theme',next);}catch(e){}apply(next);});
+if(btn)btn.addEventListener('click',function(){var next=r.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem('theme',next);}catch(e){}document.cookie='theme='+next+'; path=/; max-age=31536000; SameSite=Lax';apply(next);});
 var onChange=function(){if(r.getAttribute('data-pref')==='auto')apply('auto');};
 if(m.addEventListener)m.addEventListener('change',onChange);else if(m.addListener)m.addListener(onChange);
 apply(r.getAttribute('data-pref')||'auto');
