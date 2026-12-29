@@ -201,6 +201,14 @@
   li { margin-bottom:4px; }
   footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:24px; }
   footer a { font-weight:700; }
+  .lang-picker { margin:28px auto 0; max-width:320px; display:flex; flex-direction:column; gap:8px; }
+  .lang-picker label { font-size:.8rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .select-wrap { position:relative; }
+  .select-wrap::after { content:"▾"; position:absolute; inset-inline-end:16px; top:50%; transform:translateY(-50%); color:var(--brand); pointer-events:none; font-size:1rem; }
+  #lang-select { appearance:none; -webkit-appearance:none; width:100%; font:inherit; font-weight:700; font-size:1rem; color:var(--ink); background:var(--surface); border:2px solid var(--line); border-radius:14px; padding:12px 16px; padding-inline-end:44px; cursor:pointer; box-shadow:var(--shadow); transition: border-color .2s, box-shadow .2s; }
+  #lang-select:hover { border-color: var(--brand); }
+  #lang-select:focus-visible { outline:3px solid var(--accent-3); outline-offset:3px; }
+  #lang-select option { background: Canvas; color: CanvasText; }
 </style>
 </head>
 <body>
@@ -208,7 +216,6 @@
 <div class="theme-wrap"><button type="button" class="theme-btn" data-theme-cycle aria-label="Theme" title="Theme"><span data-m="auto"><span aria-hidden="true">◐</span> Auto</span><span data-m="light"><span aria-hidden="true">☀</span> Light</span><span data-m="dark"><span aria-hidden="true">☾</span> Dark</span></button></div>
 
 <header class="hero">
-  <nav class="lang" aria-label="Language"><a href="../ar/" hreflang="ar" lang="ar">العربية</a> <a href="../en/" class="on" hreflang="en" lang="en">English</a> <a href="../fr/" hreflang="fr" lang="fr">Français</a> <a href="../es/" hreflang="es" lang="es">Español</a></nav>
   <h1>MOHAMMED ES-SADKI</h1>
   <div class="title">DevOps Engineer · Software Engineer</div>
   <div class="loc">Casablanca, Morocco · open to hybrid (Casablanca) and remote roles</div>
@@ -258,14 +265,16 @@
 <footer>
   <p>Looking for DevOps or software engineering roles, hybrid in Casablanca or remote. <a href="mailto:sadki.cs@gmail.com">Get in touch</a>.</p>
 </footer>
+<nav class="lang-picker" aria-label="Language"><label for="lang-select">Language</label><div class="select-wrap"><select id="lang-select"><option value="../ar/" lang="ar">العربية</option><option value="../en/" lang="en" selected>English</option><option value="../fr/" lang="fr">Français</option><option value="../es/" lang="es">Español</option></select></div><noscript><p><a href="../ar/" hreflang="ar" lang="ar">العربية</a> · <a href="../en/" hreflang="en" lang="en">English</a> · <a href="../fr/" hreflang="fr" lang="fr">Français</a> · <a href="../es/" hreflang="es" lang="es">Español</a></p></noscript></nav>
 </main>
-<script>(function(){var r=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),order=['auto','light','dark'],btn=document.querySelector('[data-theme-cycle]');
-function apply(p){var d=p==='auto'?(m.matches?'dark':'light'):p;r.setAttribute('data-theme',d);r.setAttribute('data-pref',p);
-var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute('content',d==='dark'?'#0a0820':'#6d28d9');}
-if(btn)btn.addEventListener('click',function(){var cur=r.getAttribute('data-pref')||'auto';var next=order[(order.indexOf(cur)+1)%order.length];try{if(next==='auto')localStorage.removeItem('theme');else localStorage.setItem('theme',next);}catch(e){}apply(next);});
+<script>(function(){var r=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),btn=document.querySelector('[data-theme-cycle]');
+function apply(p){var d=p==='auto'?(m.matches?'dark':'light'):p;r.setAttribute('data-theme',d);r.setAttribute('data-pref',p);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute('content',d==='dark'?'#0a0820':'#6d28d9');}
+if(btn)btn.addEventListener('click',function(){var next=r.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem('theme',next);}catch(e){}apply(next);});
 var onChange=function(){if(r.getAttribute('data-pref')==='auto')apply('auto');};
 if(m.addEventListener)m.addEventListener('change',onChange);else if(m.addListener)m.addListener(onChange);
-apply(r.getAttribute('data-pref')||'auto');})();</script>
+apply(r.getAttribute('data-pref')||'auto');
+var sel=document.getElementById('lang-select');if(sel)sel.addEventListener('change',function(){var v=sel.value;try{localStorage.setItem('lang',v.replace(/\.\.\/|\//g,''));}catch(e){}location.href=v;});
+})();</script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{localStorage.setItem('lang',a.getAttribute('hreflang'));}catch(x){}}});</script>
 </body>
 </html>
