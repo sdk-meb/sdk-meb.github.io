@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow">
 <meta name="keywords" content="mes-sadk, DevOps engineer, software engineer, Casablanca, Morocco, Kubernetes, k3s, Helm, Argo CD, GitOps, Docker, AWS, Ansible, full-stack TypeScript, React, NestJS, hybrid, remote, 1337, 42 Network">
 <meta name="author" content="Mohammed ES-SADKI">
-<meta name="theme-color" content="#1f3a5f">
+<meta name="theme-color" content="#6d28d9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f3a5f'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EMS%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohammed ES-SADKI">
@@ -106,36 +106,76 @@
 }
 </script>
 <title>محمد الصادقي — Mohammed ES-SADKI</title>
+<script>(function(){var r=document.documentElement,p='auto';try{p=localStorage.getItem('theme')||'auto';}catch(e){}if(p!=='light'&&p!=='dark')p='auto';var d=p==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;r.setAttribute('data-theme',d);r.setAttribute('data-pref',p);})();</script>
 <style>
+  :root { color-scheme: light;
+    --bg-grad: radial-gradient(900px 520px at -5% -10%, #ddd6fe 0%, transparent 60%), radial-gradient(800px 480px at 105% 0%, #fecdd3 0%, transparent 55%), radial-gradient(700px 500px at 50% 115%, #a5f3fc 0%, transparent 60%), #fdf7ff;
+    --surface: rgba(255,255,255,.88);
+    --ink: #1e1b3a; --muted: #55507a;
+    --brand: #6d28d9; --brand-2: #db2777; --accent: #0e7490; --accent-3: #b45309; --open: #047857;
+    --line: #e4dcfb; --on-c: #ffffff;
+    --hero: linear-gradient(120deg,#6d28d9 0%,#db2777 55%,#f97316 100%);
+    --shadow: 0 14px 34px -16px rgba(109,40,217,.45);
+  }
+  html[data-theme="dark"] { color-scheme: dark;
+    --bg-grad: radial-gradient(900px 520px at -5% -10%, #4c1d95 0%, transparent 60%), radial-gradient(800px 480px at 105% 0%, #831843 0%, transparent 55%), radial-gradient(700px 500px at 50% 115%, #164e63 0%, transparent 60%), #0a0820;
+    --surface: rgba(30,27,62,.78);
+    --ink: #f5f3ff; --muted: #c4bfe6;
+    --brand: #c4b5fd; --brand-2: #f9a8d4; --accent: #67e8f9; --accent-3: #fcd34d; --open: #6ee7b7;
+    --line: #3b3670; --on-c: #120e2e;
+    --shadow: 0 14px 40px -14px rgba(168,85,247,.55);
+  }
 
-  :root { --ink:#1a1a1a; --muted:#555; --brand:#1f3a5f; --line:#dde4ee; --bg:#f7f9fc; }
   * { box-sizing: border-box; }
-  a { color:var(--brand); }
+  a { color: var(--brand); text-underline-offset: 3px; transition: color .2s; }
+  a:hover { color: var(--brand-2); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-3); outline-offset: 3px; }
+  body { margin:0; color: var(--ink); background: var(--bg-grad); background-attachment: fixed; transition: background-color .4s, color .4s; }
+  .grad { background: linear-gradient(90deg, var(--c, var(--brand)), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .theme-wrap { display:flex; margin-bottom:14px; }
+  .theme-switch { display:inline-flex; gap:4px; padding:4px; border-radius:999px; background:var(--surface); border:1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(8px); }
+  .theme-switch button { font:inherit; font-size:.85rem; font-weight:700; border:0; background:transparent; color:var(--muted); padding:7px 14px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition: background .25s, color .25s, transform .15s; }
+  .theme-switch button:hover { color: var(--ink); transform: translateY(-1px); }
+  .theme-switch button[aria-pressed="true"] { background: var(--hero); color:#fff; box-shadow: 0 6px 16px -6px rgba(219,39,119,.6); }
   .lang { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
-  .lang a { font-size:.85rem; text-decoration:none; padding:4px 10px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--brand); }
-  .lang a.on { background:var(--brand); color:#fff; border-color:var(--brand); }
+  .lang a { font-size:.85rem; text-decoration:none; padding:4px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--brand); font-weight:600; transition: transform .15s, background .2s; }
+  .lang a:hover { transform: translateY(-1px); }
+  .lang a.on { background:var(--hero); color:#fff; border-color:transparent; }
   [dir=rtl] ul { padding-left:0; padding-right:20px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none !important; animation:none !important; } }
+  @media print {
+    :root, html[data-theme="dark"] { --ink:#000; --muted:#333; --surface:#fff; --bg-grad:#fff; }
+    body { background:#fff; color:#000; }
+    .theme-wrap { display:none; }
+    section, header.hero { box-shadow:none; transform:none; }
+    header.hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
 
-  body { margin:0; min-height:100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", Arial, sans-serif; color:var(--ink); background:var(--bg); display:flex; align-items:center; justify-content:center; padding:28px 20px; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", Arial, sans-serif; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px 20px; }
   main { max-width: 640px; width:100%; text-align:center; }
+  .theme-wrap { justify-content:center; }
   .brand { font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
-  h1 { margin:8px 0 4px; font-size:2.2rem; color:var(--brand); }
-  .sub { color:var(--muted); margin:0 0 22px; }
-  .about { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 22px; text-align:start; }
-  .about h2 { margin:0 0 8px; font-size:.95rem; text-transform:uppercase; letter-spacing:.06em; color:var(--brand); }
+  h1 { --c: var(--brand); margin:8px 0 4px; font-size:2.8rem; font-weight:800; letter-spacing:-.01em; background: var(--hero); -webkit-background-clip:text; background-clip:text; color:transparent; padding-bottom:4px; }
+  .sub { color:var(--muted); margin:0 0 22px; font-weight:600; }
+  .about { background: var(--surface); backdrop-filter: blur(6px); border:1px solid var(--line); border-radius:18px; padding:20px 24px; text-align:start; box-shadow: var(--shadow); }
+  .about h2, .pick { --c: var(--accent); display:inline-block; margin:0 0 8px; font-size:.95rem; text-transform:uppercase; letter-spacing:.08em; font-weight:800; background: linear-gradient(90deg, var(--brand), var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .about p { margin:0 0 10px; line-height:1.6; }
   .about p:last-child { margin-bottom:0; }
-  .pick { margin:26px 0 10px; font-size:.95rem; text-transform:uppercase; letter-spacing:.06em; color:var(--brand); }
-  .choices { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
-  .choices a { display:inline-block; background:#fff; border:1px solid var(--line); border-radius:999px; padding:10px 22px; text-decoration:none; color:var(--brand); font-weight:700; }
-  .choices a:hover, .choices a:focus { background:var(--brand); color:#fff; border-color:var(--brand); }
-  .fine { margin-top:24px; font-size:.9rem; color:var(--muted); }
-  .fine a { color:var(--brand); }
-
+  .pick { margin:28px 0 12px; }
+  .choices { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+  .choices a { --c: var(--brand); display:inline-block; background: var(--surface); border:2px solid var(--c); border-radius:999px; padding:10px 22px; text-decoration:none; color:var(--c); font-weight:800; box-shadow: 0 8px 18px -12px var(--c); transition: transform .2s, background .2s, color .2s; }
+  .choices a:nth-child(2) { --c: var(--accent); }
+  .choices a:nth-child(3) { --c: var(--brand-2); }
+  .choices a:nth-child(4) { --c: var(--accent-3); }
+  .choices a:hover, .choices a:focus-visible { background: var(--c); color: var(--on-c); transform: translateY(-3px) scale(1.05); }
+  .fine { margin-top:24px; font-size:.95rem; color:var(--muted); font-weight:600; }
+  .fine a { font-weight:800; }
 </style>
 </head>
 <body>
 <main>
+<div class="theme-wrap"><div class="theme-switch" role="group" aria-label="Theme · المظهر"><button type="button" data-theme-set="auto"><span aria-hidden="true">◐</span> Auto · تلقائي</button><button type="button" data-theme-set="light"><span aria-hidden="true">☀</span> Light · فاتح</button><button type="button" data-theme-set="dark"><span aria-hidden="true">☾</span> Dark · داكن</button></div></div>
+
   <h1 lang="ar" dir="rtl">محمد الصادقي</h1>
   <div class="sub">Mohammed ES-SADKI · DevOps Engineer · Software Engineer</div>
   <section class="about">
@@ -148,5 +188,14 @@
     <a href="https://www.linkedin.com/in/sdk-meb">LinkedIn</a> · <a href="https://github.com/sdk-meb">GitHub</a> · <a href="https://sdk-meb.github.io">Portfolio</a> · <a href="mailto:sadki.cs@gmail.com">Email</a>
   </p>
 </main>
+<script>(function(){var r=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),btns=document.querySelectorAll('[data-theme-set]');
+function save(p){try{if(p==='auto')localStorage.removeItem('theme');else localStorage.setItem('theme',p);}catch(e){}}
+function apply(p){var d=p==='auto'?(m.matches?'dark':'light'):p;r.setAttribute('data-theme',d);r.setAttribute('data-pref',p);
+btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-theme-set')===p));});
+var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute('content',d==='dark'?'#0a0820':'#6d28d9');}
+btns.forEach(function(b){b.addEventListener('click',function(){var p=b.getAttribute('data-theme-set');save(p);apply(p);});});
+var onChange=function(){if(r.getAttribute('data-pref')==='auto')apply('auto');};
+if(m.addEventListener)m.addEventListener('change',onChange);else if(m.addListener)m.addListener(onChange);
+apply(r.getAttribute('data-pref')||'auto');})();</script>
 </body>
 </html>
