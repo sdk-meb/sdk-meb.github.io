@@ -88,7 +88,7 @@
   "title": "Computer Science & Embedded Software",
   "subtitle": "C/C++ systems · Embedded-oriented Linux · Wi-Fi & networking",
   "description": "Low-level C and C++ systems, embedded-oriented Linux, and Wi-Fi and network tooling.",
-  "intro": "Systems work at the boundary of software and hardware: C and C++ concurrency and sockets, embedded-oriented Linux, Wi-Fi and networking tools, and routing labs.",
+  "intro": "Systems work at the boundary of software and hardware: C and C++ concurrency and sockets, embedded-oriented Linux, Wi-Fi and networking tools, and routing labs. DevOps, security and web projects are grouped below. Community: member of 42.ar, the Arabic-speaking 42 Network community.",
   "skills": [
    [
     "Low-level C / C++",
@@ -101,15 +101,62 @@
    [
     "Networking",
     "TCP/IP, subnetting, BGP, FRRouting, GNS3, Docker"
+   ],
+   [
+    "Security & AI tooling",
+    "Penetration testing, AI tool sandboxing, verification gates, Strix, Playwright"
    ]
   ],
   "featured": [
+   "ft-containers",
    "ft-ping",
    "ai-isolation",
+   "sh-scripts",
    "wifi-share",
    "bgp-lab",
-   "sh-scripts",
-   "ft-containers"
+   "inception-of-things",
+   "cloud-1",
+   "darkly",
+   "ai-test",
+   "qurraojos-store"
+  ],
+  "groups": [
+   {
+    "title": "Low-level C/C++ and systems",
+    "featured": [
+     "ft-containers",
+     "ft-ping",
+     "ai-isolation",
+     "sh-scripts"
+    ]
+   },
+   {
+    "title": "Embedded-oriented Linux, Wi-Fi and networking",
+    "featured": [
+     "wifi-share",
+     "bgp-lab"
+    ]
+   },
+   {
+    "title": "DevOps, cloud and infrastructure",
+    "featured": [
+     "inception-of-things",
+     "cloud-1"
+    ]
+   },
+   {
+    "title": "Security",
+    "featured": [
+     "darkly",
+     "ai-test"
+    ]
+   },
+   {
+    "title": "Software and web",
+    "featured": [
+     "qurraojos-store"
+    ]
+   }
   ]
  }
 }

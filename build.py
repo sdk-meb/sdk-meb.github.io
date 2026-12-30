@@ -285,12 +285,21 @@ def build_roles(lang):
         r = role_text(lang, key, role)
         suffix = f"/projects/{key}/"
         skills = "".join(f"<dt>{txt(lang, label)}</dt><dd>{txt(lang, text)}</dd>" for label, text in r["skills"])
-        featured = "".join(project_card(lang, by_slug[s], by_slug) for s in role["featured"])
+        if role.get("groups"):
+            over_titles = I18N["roles"].get(lang, {}).get(key, {}).get("group_titles")
+            titles = over_titles or [g["title"] for g in role["groups"]]
+            featured = "".join(
+                f'<section><h2>{txt(lang, t)}</h2><div class="grid">'
+                + "".join(project_card(lang, by_slug[s], by_slug) for s in g["featured"]) + "</div></section>"
+                for t, g in zip(titles, role["groups"]))
+        else:
+            featured = (f'<section><h2>{esc(ui(lang, "selected"))}</h2><div class="grid">'
+                        + "".join(project_card(lang, by_slug[s], by_slug) for s in role["featured"]) + "</div></section>")
         body = [
             hero(r["title"], r["subtitle"], esc(r["description"])),
             f'<section><h2>{esc(ui(lang, "about"))}</h2><p>{txt(lang, r["intro"])}</p></section>',
             f'<section><h2>{esc(ui(lang, "skills"))}</h2><dl class="skills">{skills}</dl></section>',
-            f'<section><h2>{esc(ui(lang, "selected"))}</h2><div class="grid">{featured}</div></section>',
+            featured,
             f'<a class="back" href="/{lang}/projects/">{esc(ui(lang, "back"))}</a>',
         ]
         ld = {"@type": "ProfilePage", "@id": f"{SITE}/{lang}{suffix}#profile", "url": f"{SITE}/{lang}{suffix}",
@@ -399,17 +408,41 @@ def render_home(lang):
     return "\n".join(out)
 
 
+RESUME_NAME = "Mohammed_ES-SADKI_Resume"
+
+
+def _host_label(url):
+    if "gitlab" in url:
+        return "GitLab"
+    if "github" in url:
+        return "GitHub"
+    return "Link"
+
+
 def render_print(lang):
-    """One-page printable resume (print.html). Printed to print.pdf with Chromium, A4, one page."""
+    """One-page resume (print.html) in the layout of profiles/Resume_en___*.pdf:
+    centred serif name, blue-grey uppercase section rules, bold title with place on the right,
+    italic subtitle with dates on the right, dash bullets, blue links.
+    Real text only, so résumé parsers and AI readers extract it cleanly.
+    The <title> is the default file name the browser proposes when saving the PDF."""
     h = HOME.get(lang, HOME["en"])
+    hd = h["pro"]
     by_slug = {p["slug"]: p for p in PROJECTS}
-    skills = "".join(f"<tr><th>{txt(lang, k)}</th><td dir=\"ltr\">{txt(lang, v)}</td></tr>" for k, v in h["skills"])
-    bullets = "".join(f"<li>{txt(lang, b)}</li>" for b in h["exp"]["bullets"])
-    featured = "".join(
-        f'<li><strong dir="ltr">{esc(by_slug[slug]["title"])}</strong> — {txt(lang, text)}</li>'
-        for slug, text in h["featured"].items())
-    edu = "".join(f'<li><strong dir="ltr">{txt(lang, e["title"])}</strong> · <span dir="ltr">{txt(lang, e["meta"])}</span><br>{txt(lang, e["text"])}</li>'
-                  for e in h["edu"])
+    skills = "".join(f'<p class="sk"><strong>{txt(lang, k)}:</strong> <span dir="ltr">{txt(lang, v)}</span></p>'
+                     for k, v in h["skills"])
+    langs_line = f'<p class="sk"><strong>{esc(hd["langs"])}:</strong> {txt(lang, h["langs"])}</p>'
+    bullets = "".join(f'<div class="bl">– {txt(lang, b)}</div>' for b in h["exp"]["bullets"])
+    projects = ""
+    for slug, text in h["featured"].items():
+        p = by_slug[slug]
+        link = f'<a class="lnk" href="{esc(p["url"])}">{_host_label(p["url"])}</a>' if p["url"] else ""
+        projects += (f'<div class="entry"><div class="line"><span><strong dir="ltr">{esc(p["title"])}</strong>'
+                     f' <span class="it" dir="ltr">| {esc(p["stack"])}</span></span>{link}</div>'
+                     f'<div class="bl">– {txt(lang, text)}</div></div>')
+    edu = "".join(
+        f'<div class="entry"><div class="line"><strong dir="ltr">{txt(lang, e["title"])}</strong>'
+        f'<span dir="ltr">{txt(lang, e["meta"]).replace("—", "–")}</span></div>'
+        f'<div class="line"><span class="it">{txt(lang, e["text"])}</span></div></div>' for e in h["edu"])
     direction = "rtl" if lang == "ar" else "ltr"
     return f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{direction}">
@@ -417,48 +450,44 @@ def render_print(lang):
 <meta charset="utf-8">
 <meta name="robots" content="noindex, follow">
 <meta name="author" content="Mohammed ES-SADKI">
-<title>Mohammed ES-SADKI — {esc(h["title"])}</title>
-<link rel="canonical" href="{SITE}/{lang}/">
+<title>{RESUME_NAME}</title>
 <style>
-  @page {{ size: A4; margin: 12mm; }}
-  * {{ box-sizing: border-box; }}
-  body {{ font-family: Arial, "Noto Kufi Arabic", sans-serif; color:#1e1b3a; font-size:11pt; line-height:1.45; margin:0; }}
-  header {{ border-bottom:3px solid #6d28d9; padding-bottom:6px; margin-bottom:8px; }}
-  h1 {{ margin:0; font-size:22pt; letter-spacing:.02em; color:#1e1b3a; }}
-  .title {{ font-weight:700; color:#6d28d9; font-size:11pt; }}
-  .contact {{ color:#55507a; font-size:9pt; margin-top:3px; }}
-  h2 {{ font-size:10pt; text-transform:uppercase; letter-spacing:.08em; color:#6d28d9; margin:14px 0 5px; border-bottom:1px solid #e4dcfb; padding-bottom:2px; }}
-  p {{ margin:0 0 4px; }}
-  table {{ border-collapse:collapse; width:100%; }}
-  th {{ text-align:start; width:22%; padding:1px 6px 1px 0; color:#0e7490; font-weight:700; vertical-align:top; }}
-  td {{ padding:1px 0; }}
-  ul, ol {{ margin:2px 0 0; padding-inline-start:16px; }}
-  li {{ margin-bottom:2px; }}
-  .job {{ display:flex; justify-content:space-between; font-weight:700; }}
-  .meta {{ color:#55507a; font-weight:400; }}
-  .cols {{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; }}
-  @media print {{ .noprint {{ display:none; }} }}
+  @page {{ size: A4; margin: 12mm 14mm; }}
+  body {{ font-family: "Latin Modern Roman", "CMU Serif", "Liberation Serif", "Nimbus Roman", "Times New Roman", serif;
+          color:#111; font-size:11pt; line-height:1.3; margin:0; }}
+  :lang(ar) {{ font-family: "Noto Naskh Arabic", "Liberation Serif", serif; }}
+  .name {{ text-align:center; font-size:21pt; letter-spacing:.02em; margin:0; font-weight:400; }}
+  .role {{ text-align:center; font-size:10pt; margin-top:2px; }}
+  .contact {{ text-align:center; font-size:10pt; margin-top:2px; }}
+  a, .lnk {{ color:#2b6cb0; text-decoration:none; }}
+  h2 {{ font-size:10.5pt; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#3f6c8e;
+        margin:12px 0 5px; border-bottom:1px solid #222; padding-bottom:1px; }}
+  p {{ margin:0 0 2px; }}
+  .sk {{ margin-bottom:2px; }}
+  .line {{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; }}
+  .it {{ font-style:italic; }}
+  .entry {{ margin-bottom:6px; }}
+  .bl {{ padding-inline-start:12px; text-indent:-12px; margin-top:1px; }}
+  .sum {{ text-align:justify; }}
 </style>
 </head>
 <body>
-<header>
-  <h1>MOHAMMED ES-SADKI</h1>
-  <div class="title">{esc(h["title"])}</div>
-  <div class="contact">{esc(h["location"])} · sadki.cs@gmail.com · linkedin.com/in/sdk-meb · github.com/sdk-meb · sdk-meb.github.io</div>
-</header>
-<h2>{esc(h["about_title"])}</h2>
-<p>{txt(lang, h["about"][0])} {txt(lang, h["about"][1])}</p>
-<h2>{esc(h["skills_title"])}</h2>
-<table>{skills}</table>
-<h2>{esc(h["exp_title"])}</h2>
-<div class="job"><span>{txt(lang, h["exp"]["title"])}</span><span class="meta">{txt(lang, h["exp"]["meta"])}</span></div>
-<ul>{bullets}</ul>
-<h2>{esc(h["featured_title"])}</h2>
-<ul>{featured}</ul>
-<div class="cols">
-  <div><h2>{esc(h["edu_title"])}</h2><ul style="list-style:none;padding:0;">{edu}</ul></div>
-  <div><h2>{esc(h["langs_title"])}</h2><p>{txt(lang, h["langs"])}</p></div>
-</div>
+<div class="name">MOHAMMED ES-SADKI</div>
+<div class="role">{txt(lang, h["title"])} — {txt(lang, h["location"])}</div>
+<div class="contact" dir="ltr"><a href="https://sdk-meb.github.io">sdk-meb.github.io</a> - <a href="mailto:sadki.cs@gmail.com">sadki.cs@gmail.com</a> - <a href="https://www.linkedin.com/in/sdk-meb">linkedin.com/in/sdk-meb</a> - <a href="https://github.com/sdk-meb">github.com/sdk-meb</a></div>
+<h2>{esc(hd["summary"])}</h2>
+<p class="sum">{txt(lang, h["about"][0])} {txt(lang, h["about"][1])}</p>
+<h2>{esc(hd["skills"])}</h2>
+{skills}
+{langs_line}
+<h2>{esc(hd["exp"])}</h2>
+<div class="line"><span><strong>{txt(lang, h["exp"]["title"])}</strong></span><span dir="ltr">{txt(lang, h["exp"]["meta"]).split(" · ")[-1]}</span></div>
+<div class="line"><span class="it">{txt(lang, h["exp"]["meta"]).split(" · ")[0]}</span></div>
+{bullets}
+<h2>{esc(hd["projects"])}</h2>
+{projects}
+<h2>{esc(hd["edu"])}</h2>
+{edu}
 </body>
 </html>
 """
@@ -538,7 +567,7 @@ def build_llms():
         "## Profile",
         f"- [English resume]({SITE}/en/): full web resume (experience, projects, skills, education)",
         f"- [Français]({SITE}/fr/), [Español]({SITE}/es/), [العربية]({SITE}/ar/): same resume in other languages",
-        f"- [Printable one-page PDF]({SITE}/en/print.pdf)",
+        f"- [Printable one-page PDF]({SITE}/en/{RESUME_NAME}.pdf)",
         "",
         "## Profiles",
     ]

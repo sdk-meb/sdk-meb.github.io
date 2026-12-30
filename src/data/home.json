@@ -57,7 +57,15 @@
   "email": "Email",
   "linkedin": "LinkedIn",
   "title": "DevOps Engineer · Software Engineer",
-  "location": "Casablanca, Morocco"
+  "location": "Casablanca, Morocco",
+  "pro": {
+   "summary": "Summary",
+   "skills": "Core skills",
+   "exp": "Experience",
+   "projects": "Selected projects",
+   "edu": "Education",
+   "langs": "Languages"
+  }
  },
  "fr": {
   "about_title": "À propos",
@@ -117,7 +125,15 @@
   "email": "E-mail",
   "linkedin": "LinkedIn",
   "title": "Ingénieur DevOps · Ingénieur logiciel",
-  "location": "Casablanca, Maroc"
+  "location": "Casablanca, Maroc",
+  "pro": {
+   "summary": "Profil",
+   "skills": "Compétences clés",
+   "exp": "Expérience",
+   "projects": "Projets sélectionnés",
+   "edu": "Formation",
+   "langs": "Langues"
+  }
  },
  "es": {
   "about_title": "Sobre mí",
@@ -177,7 +193,15 @@
   "email": "Correo",
   "linkedin": "LinkedIn",
   "title": "Ingeniero DevOps · Ingeniero de software",
-  "location": "Casablanca, Marruecos"
+  "location": "Casablanca, Marruecos",
+  "pro": {
+   "summary": "Perfil",
+   "skills": "Habilidades clave",
+   "exp": "Experiencia",
+   "projects": "Proyectos seleccionados",
+   "edu": "Formación",
+   "langs": "Idiomas"
+  }
  },
  "ar": {
   "about_title": "نبذة",
@@ -237,6 +261,14 @@
   "email": "البريد",
   "linkedin": "LinkedIn",
   "title": "مهندس DevOps · مهندس برمجيات",
-  "location": "الدار البيضاء، المغرب"
+  "location": "الدار البيضاء، المغرب",
+  "pro": {
+   "summary": "الملخص",
+   "skills": "المهارات الأساسية",
+   "exp": "الخبرة",
+   "projects": "مشاريع مختارة",
+   "edu": "التعليم",
+   "langs": "اللغات"
+  }
  }
 }

@@ -13,8 +13,9 @@
    "Integrated with self-hosted GitLab infrastructure."
   ],
   "roles": [
+   "computer-science",
    "devops",
-   "computer-science"
+   "embedded"
   ]
  },
  {
@@ -32,7 +33,8 @@
    "phpMyAdmin and WP-CLI included in the stack."
   ],
   "roles": [
-   "devops"
+   "devops",
+   "embedded"
   ]
  },
  {
@@ -68,7 +70,8 @@
   ],
   "roles": [
    "computer-science",
-   "devops"
+   "devops",
+   "embedded"
   ]
  },
  {
@@ -122,6 +125,7 @@
    "Includes a db-server helper and migrations."
   ],
   "roles": [
+   "embedded",
    "software"
   ]
  },
@@ -140,6 +144,7 @@
   ],
   "roles": [
    "computer-science",
+   "embedded",
    "software"
   ]
  },
@@ -169,7 +174,8 @@
   "case": false,
   "highlights": [],
   "roles": [
-   "computer-science"
+   "computer-science",
+   "embedded"
   ]
  },
  {
@@ -186,8 +192,9 @@
    "Restores network settings on stop or after a crash."
   ],
   "roles": [
+   "computer-science",
    "devops",
-   "computer-science"
+   "embedded"
   ]
  },
  {
@@ -201,7 +208,8 @@
   "highlights": [],
   "roles": [
    "computer-science",
-   "devops"
+   "devops",
+   "embedded"
   ]
  },
  {
@@ -217,7 +225,8 @@
    "Client-side JavaScript and information disclosure."
   ],
   "roles": [
-   "computer-science"
+   "computer-science",
+   "embedded"
   ]
  },
  {
@@ -227,6 +236,19 @@
   "stack": "Bash · C · Vagrant",
   "summary": "Linux helper scripts: Wi-Fi hotspot, swap management, an APT URL helper, a MySQL helper, and Vagrant VMs for testing root installs.",
   "url": null,
+  "case": false,
+  "highlights": [],
+  "roles": [
+   "embedded"
+  ]
+ },
+ {
+  "slug": "ai-test",
+  "title": "ai-test",
+  "area": "Security",
+  "stack": "TypeScript · Node.js · Playwright MCP",
+  "summary": "A workspace of AI tools and setup scripts: a free-LLM router, a Playwright MCP server, a Strix security-testing agent, a voice tool and a verification checklist format.",
+  "url": "",
   "case": false,
   "highlights": [],
   "roles": [

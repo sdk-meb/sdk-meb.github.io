@@ -183,11 +183,11 @@
    "darkly": {
     "summary": "Test d'intrusion d'une application web locale volontairement vulnérable, limité à localhost. Chaque constat a un niveau de gravité et des étapes de reproduction."
    },
-   "python-data-science": {
-    "summary": "Exercices sur les structures de données et la bibliothèque standard, plus une bibliothèque Python d'exemple empaquetée."
-   },
    "sh-scripts": {
     "summary": "Scripts utilitaires Linux : point d'accès Wi-Fi, gestion du swap, assistant d'URL APT, assistant MySQL, et VM Vagrant pour tester les installations root."
+   },
+   "ai-test": {
+    "summary": "Espace de travail d'outils IA et de scripts d'installation : un routeur de LLM gratuits, un serveur Playwright MCP, un agent de test de sécurité Strix, un outil vocal et un format de liste de vérification."
    }
   },
   "es": {
@@ -263,11 +263,11 @@
    "darkly": {
     "summary": "Prueba de penetración de una aplicación web local deliberadamente vulnerable, limitada a localhost. Cada hallazgo tiene gravedad y pasos de reproducción."
    },
-   "python-data-science": {
-    "summary": "Ejercicios de estructuras de datos y biblioteca estándar, más una biblioteca Python de ejemplo empaquetada."
-   },
    "sh-scripts": {
     "summary": "Scripts auxiliares de Linux: punto de acceso Wi-Fi, gestión de swap, asistente de URL de APT, asistente de MySQL, y VM de Vagrant para probar instalaciones como root."
+   },
+   "ai-test": {
+    "summary": "Espacio de trabajo de herramientas de IA y scripts de configuración: un router de LLM gratuitos, un servidor Playwright MCP, un agente de pruebas de seguridad Strix, una herramienta de voz y un formato de lista de verificación."
    }
   },
   "ar": {
@@ -343,11 +343,11 @@
    "darkly": {
     "summary": "اختبار اختراق لتطبيق ويب محلي ضعيف عمداً، مقيّد بـ localhost. لكل نتيجة درجة خطورة وخطوات إعادة إنتاج."
    },
-   "python-data-science": {
-    "summary": "تمارين على هياكل البيانات والمكتبة القياسية، إضافة إلى مكتبة Python نموذجية مُعبّأة."
-   },
    "sh-scripts": {
     "summary": "سكربتات مساعدة لنظام Linux: نقطة وصول Wi-Fi، وإدارة swap، ومساعد روابط APT، ومساعد MySQL، وآلات Vagrant لاختبار التثبيت بصلاحيات root."
+   },
+   "ai-test": {
+    "summary": "مساحة عمل لأدوات الذكاء الاصطناعي وسكربتات الإعداد: موجّه لنماذج لغوية مجانية، وخادم Playwright MCP، ووكيل اختبار الأمان Strix، وأداة صوتية، وصيغة قائمة تحقق."
    }
   }
  },
@@ -418,23 +418,34 @@
     ]
    },
    "embedded": {
-    "title": "Informatique & logiciel embarqué",
-    "subtitle": "Systèmes C/C++ · Linux orienté embarqué · Wi-Fi & réseaux",
-    "description": "Systèmes C et C++ bas niveau, Linux orienté embarqué, et outils Wi-Fi et réseau.",
-    "intro": "Travail système à la frontière du logiciel et du matériel : concurrence et sockets en C et C++, Linux orienté embarqué, outils Wi-Fi et réseau, et laboratoires de routage.",
+    "title": "Informatique et logiciel embarqué",
+    "subtitle": "Systèmes C/C++ bas niveau · Linux orienté embarqué · Wi-Fi et réseau",
+    "description": "Systèmes C et C++ bas niveau, Linux orienté embarqué, outils Wi-Fi et réseau.",
+    "intro": "Travail système à la frontière du logiciel et du matériel : concurrence et sockets en C et C++, Linux orienté embarqué, outils Wi-Fi et réseau, et labos de routage. Projets DevOps, sécurité et web regroupés ci-dessous. Communauté : membre de 42.ar, la communauté 42 arabophone.",
     "skills": [
      [
       "C / C++ bas niveau",
-      "C, C++98, threads POSIX, mutex, sockets, sockets raw ICMP, templates de style STL"
+      "C, C++98, threads POSIX, mutex, sockets, sockets bruts ICMP, templates de style STL"
      ],
      [
       "Linux embarqué & Wi-Fi",
       "Bash, NetworkManager, systemd, iw, Wi-Fi P2P, Bubblewrap, Vagrant"
      ],
      [
-      "Réseaux",
+      "Réseau",
       "TCP/IP, sous-réseaux, BGP, FRRouting, GNS3, Docker"
+     ],
+     [
+      "Sécurité & outils IA",
+      "Tests d'intrusion, bac à sable pour outils IA, portes de vérification, Strix, Playwright"
      ]
+    ],
+    "group_titles": [
+     "Systèmes et C/C++ bas niveau",
+     "Linux orienté embarqué, Wi-Fi et réseau",
+     "DevOps, cloud et infrastructure",
+     "Sécurité",
+     "Logiciel et web"
     ]
    }
   },
@@ -505,13 +516,13 @@
    },
    "embedded": {
     "title": "Informática y software embebido",
-    "subtitle": "Sistemas C/C++ · Linux para sistemas embebidos · Wi-Fi y redes",
-    "description": "Sistemas de bajo nivel en C y C++, Linux orientado a sistemas embebidos, y herramientas de Wi-Fi y red.",
-    "intro": "Trabajo de sistemas en la frontera entre software y hardware: concurrencia y sockets en C y C++, Linux para sistemas embebidos, herramientas de Wi-Fi y red, y laboratorios de enrutamiento.",
+    "subtitle": "Sistemas C/C++ de bajo nivel · Linux orientado a sistemas embebidos · Wi-Fi y redes",
+    "description": "Sistemas C y C++ de bajo nivel, Linux orientado a sistemas embebidos y herramientas de Wi-Fi y redes.",
+    "intro": "Trabajo de sistemas en la frontera entre software y hardware: concurrencia y sockets en C y C++, Linux orientado a sistemas embebidos, herramientas de Wi-Fi y redes, y laboratorios de enrutamiento. Proyectos de DevOps, seguridad y web agrupados abajo. Comunidad: miembro de 42.ar, la comunidad árabe de 42 Network.",
     "skills": [
      [
       "C / C++ de bajo nivel",
-      "C, C++98, hilos POSIX, mutex, sockets, sockets raw ICMP, plantillas al estilo STL"
+      "C, C++98, hilos POSIX, mutex, sockets, sockets raw ICMP, plantillas estilo STL"
      ],
      [
       "Linux embebido y Wi-Fi",
@@ -520,7 +531,18 @@
      [
       "Redes",
       "TCP/IP, subredes, BGP, FRRouting, GNS3, Docker"
+     ],
+     [
+      "Seguridad y herramientas de IA",
+      "Pruebas de penetración, sandbox para herramientas de IA, puertas de verificación, Strix, Playwright"
      ]
+    ],
+    "group_titles": [
+     "C/C++ de bajo nivel y sistemas",
+     "Linux orientado a sistemas embebidos, Wi-Fi y redes",
+     "DevOps, nube e infraestructura",
+     "Seguridad",
+     "Software y web"
     ]
    }
   },
@@ -591,13 +613,13 @@
    },
    "embedded": {
     "title": "علوم الحاسوب والبرمجيات المدمجة",
-    "subtitle": "أنظمة C/C++ · Linux للأنظمة المدمجة · Wi-Fi والشبكات",
+    "subtitle": "أنظمة C/C++ منخفضة المستوى · Linux موجّه للأنظمة المدمجة · Wi-Fi والشبكات",
     "description": "أنظمة C وC++ منخفضة المستوى، وLinux موجّه للأنظمة المدمجة، وأدوات Wi-Fi والشبكات.",
-    "intro": "عمل في الأنظمة عند الحد الفاصل بين البرمجيات والعتاد: التزامن والمقابس بلغتي C وC++، وLinux للأنظمة المدمجة، وأدوات Wi-Fi والشبكات، ومختبرات التوجيه.",
+    "intro": "عمل على الأنظمة عند حدود البرمجيات والعتاد: التزامن والمقابس في C وC++، وLinux موجّه للأنظمة المدمجة، وأدوات Wi-Fi والشبكات، ومختبرات التوجيه. مشاريع DevOps والأمن والويب مجمّعة أدناه. المجتمع: عضو في مجتمع 42 الناطق بالعربية.",
     "skills": [
      [
-      "C / C++ منخفض المستوى",
-      "C، C++98، خيوط POSIX، mutex، المقابس، مقابس ICMP الخام، قوالب بأسلوب STL"
+      "C/C++ منخفض المستوى",
+      "C، C++98، خيوط POSIX، أقفال mutex، المقابس، مقابس ICMP الخام، قوالب على نمط STL"
      ],
      [
       "Linux المدمج وWi-Fi",
@@ -606,7 +628,18 @@
      [
       "الشبكات",
       "TCP/IP، الشبكات الفرعية، BGP، FRRouting، GNS3، Docker"
+     ],
+     [
+      "الأمن وأدوات الذكاء الاصطناعي",
+      "اختبار الاختراق، بيئة معزولة لأدوات الذكاء الاصطناعي، بوابات التحقق، Strix، Playwright"
      ]
+    ],
+    "group_titles": [
+     "C/C++ منخفض المستوى والأنظمة",
+     "Linux الموجّه للأنظمة المدمجة وWi-Fi والشبكات",
+     "DevOps والسحابة والبنية التحتية",
+     "الأمن",
+     "البرمجيات والويب"
     ]
    }
   }

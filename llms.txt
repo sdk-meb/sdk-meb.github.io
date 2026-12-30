@@ -7,7 +7,7 @@ Also known as: محمد الصادقي, Mohammed Es-Sadki, mes-sadk.
 ## Profile
 - [English resume](https://sdk-meb.github.io/en/): full web resume (experience, projects, skills, education)
 - [Français](https://sdk-meb.github.io/fr/), [Español](https://sdk-meb.github.io/es/), [العربية](https://sdk-meb.github.io/ar/): same resume in other languages
-- [Printable one-page PDF](https://sdk-meb.github.io/en/print.pdf)
+- [Printable one-page PDF](https://sdk-meb.github.io/en/Mohammed_ES-SADKI_Resume.pdf)
 
 ## Profiles
 - [DevOps & Sysadmin](https://sdk-meb.github.io/en/projects/devops/): Systems Administrator · Kubernetes · Cloud automation
@@ -16,7 +16,7 @@ Also known as: محمد الصادقي, Mohammed Es-Sadki, mes-sadk.
 - [Computer Science & Embedded Software](https://sdk-meb.github.io/en/projects/embedded/): C/C++ systems · Embedded-oriented Linux · Wi-Fi & networking
 
 ## Projects
-- [All projects](https://sdk-meb.github.io/en/projects/): 14 projects grouped by area
+- [All projects](https://sdk-meb.github.io/en/projects/): 15 projects grouped by area
 
 ## Case studies
 - [Inception of Things](https://sdk-meb.github.io/en/projects/inception-of-things/): k3s · K3d · Helm · Argo CD · GitOps. Source: https://gitlab.com/leet-projects/inception-of-things
