@@ -112,6 +112,78 @@
     "https://github.com/sdk-meb",
     "https://sdk-meb.github.io"
    ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://sdk-meb.github.io/en/#selected-work",
+   "name": "Selected work",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "Inception of Things",
+      "description": "Kubernetes clusters with K3s and K3d, Helm, and GitOps delivery with Argo CD.",
+      "url": "https://gitlab.com/leet-projects/inception-of-things",
+      "author": {
+       "@id": "https://sdk-meb.github.io/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "Cloud-1",
+      "description": "Ansible-provisioned AWS infrastructure running a containerized WordPress stack with Nginx TLS and MariaDB.",
+      "url": "https://gitlab.com/leet-projects/cloud-one",
+      "author": {
+       "@id": "https://sdk-meb.github.io/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "Inception & Born2beroot",
+      "description": "Docker Compose multi-container stack with Nginx TLS, plus hardened Debian servers with LVM and SSH policy.",
+      "url": "https://gitlab.com/leet-projects/Inception",
+      "author": {
+       "@id": "https://sdk-meb.github.io/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "ft_irc",
+      "description": "RFC-compliant IRC server in C++98 using non-blocking I/O and sockets.",
+      "url": "https://github.com/sdk-meb/ft_irc.42",
+      "author": {
+       "@id": "https://sdk-meb.github.io/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "AI Isolation",
+      "description": "Bubblewrap sandbox for AI coding tools with a policy-enforcing wrapper.",
+      "url": "https://github.com/sdk-meb/ai-isolation",
+      "author": {
+       "@id": "https://sdk-meb.github.io/#person"
+      }
+     }
+    }
+   ]
   }
  ]
 }
@@ -209,6 +281,20 @@
   #lang-select:hover { border-color: var(--brand); }
   #lang-select:focus-visible { outline:3px solid var(--accent-3); outline-offset:3px; }
   #lang-select option { background: Canvas; color: CanvasText; }
+  .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin:4px 0 6px; }
+  .stats div { border-radius:12px; padding:12px 14px; background: var(--hero); color:#fff; box-shadow: var(--shadow); }
+  .stats strong { display:block; font-size:1.15rem; letter-spacing:.01em; }
+  .stats span { font-size:.85rem; opacity:.92; }
+  .cat { display:block; font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; font-weight:800; color:var(--c); margin:20px 0 8px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:12px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:14px 16px; background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .card h4 { margin:0; font-size:.98rem; }
+  .card h4 a { color:var(--ink); text-decoration:none; }
+  .card h4 a:hover { color:var(--c); }
+  .card .tech { margin:4px 0 6px; font-size:.84rem; }
+  .card p { margin:0; font-size:.9rem; color:var(--muted); }
+  .lead { margin:0 0 10px; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -247,9 +333,39 @@
   </div>
 </section>
 
-<section>
-  <h2>Projects</h2>
-  <div class="item"><div class="row"><h3><a href="https://gitlab.com/leet-projects/inception-of-things">Inception of Things</a></h3><span class="meta">GitLab</span></div><div class="tech">k3s · Helm · Argo CD · GitOps · self-hosted GitLab</div><p>Automated Kubernetes clusters with k3s and Helm; GitOps deployment with Argo CD and integrated self-hosted GitLab.</p></div><div class="item"><div class="row"><h3><a href="https://gitlab.com/leet-projects/cloud-one">Cloud-1</a></h3><span class="meta">GitLab</span></div><div class="tech">AWS · Ansible · Docker · MariaDB · Nginx</div><p>Automated AWS server provisioning with Ansible playbooks; containerized services with MariaDB volume persistence and Nginx TLS.</p></div><div class="item"><div class="row"><h3><a href="https://gitlab.com/leet-projects/Inception">Inception &amp; Born2beroot</a></h3><span class="meta">GitLab</span></div><div class="tech">Docker Compose · Nginx · LVM · SSH · Linux</div><p>Multi-container stack (Nginx TLS, WordPress, MariaDB); hardened Debian servers with LVM partitioning, SSH policies and strict sudo rules.</p></div><div class="item"><div class="row"><h3><a href="https://github.com/sdk-meb/ai-isolation">AI Isolation</a></h3><span class="meta">GitLab</span></div><div class="tech">Bubblewrap · seccomp user notify · Linux namespaces</div><p>Isolated sandbox for AI tools, with a transparent wrapper that enforces an execution policy inside the sandbox.</p></div><div class="item"><div class="row"><h3><a href="https://github.com/sdk-meb/ft_irc.42">ft_irc &amp; NetPractice</a></h3><span class="meta">GitHub</span></div><div class="tech">C++98 · sockets · non-blocking I/O · TCP/IP</div><p>RFC-compliant IRC server handling concurrent clients with I/O multiplexing; configured subnets, routing tables and default gateways.</p></div><div class="item"><div class="row"><h3>ft_containers &amp; Philosophers</h3><span class="meta">GitHub</span></div><div class="tech">C++98 · C · POSIX threads · mutexes</div><p>STL-style containers with custom allocators; multi-threaded synchronization that prevents race conditions.</p></div><div class="item"><div class="row"><h3>ft_transcendence</h3><span class="meta">GitHub</span></div><div class="tech">React · NestJS · PostgreSQL · Prisma · WebSockets · OAuth 2.0 / JWT</div><p>Real-time web platform with live multiplayer game state, chat rooms, user profiles, OAuth 2.0/JWT authentication and Prisma migrations.</p></div>
+<section class="portfolio">
+  <h2>Selected work</h2>
+  <p class="lead">Projects grouped by area. Each card links to the source where it is public.</p>
+  <div class="stats">
+    <div><strong>50</strong><span>projects and exams validated at 42</span></div>
+    <div><strong>k3s · Argo CD</strong><span>GitOps Kubernetes delivery</span></div>
+    <div><strong>C/C++ → TypeScript</strong><span>from systems code to full-stack web</span></div>
+  </div>
+  <h3 class="cat">Cloud &amp; DevOps</h3>
+  <div class="grid">
+    <article class="card"><h4><a href="https://gitlab.com/leet-projects/inception-of-things">Inception of Things</a></h4><div class="tech">k3s · K3d · Helm · Argo CD · GitOps</div><p>Kubernetes clusters built with K3s and K3d on Vagrant VMs, Helm packages, and GitOps delivery with Argo CD on self-hosted GitLab.</p></article>
+    <article class="card"><h4><a href="https://gitlab.com/leet-projects/cloud-one">Cloud-1</a></h4><div class="tech">AWS · Ansible · Docker Compose · Nginx · MariaDB</div><p>Infrastructure as code that deploys a containerized WordPress stack to a cloud VM, with Nginx SSL termination, named volumes and Ansible Vault secrets.</p></article>
+    <article class="card"><h4><a href="https://gitlab.com/leet-projects/Inception">Inception &amp; Born2beroot</a></h4><div class="tech">Docker Compose · Nginx TLS · LVM · SSH</div><p>Multi-container stack (Nginx, WordPress, MariaDB) and hardened Debian servers with LVM partitioning, SSH policy and strict sudo rules.</p></article>
+  </div>
+  <h3 class="cat">Systems &amp; Networking</h3>
+  <div class="grid">
+    <article class="card"><h4><a href="https://github.com/sdk-meb/ft_irc.42">ft_irc</a></h4><div class="tech">C++98 · sockets · non-blocking I/O · TCP/IP</div><p>RFC-compliant IRC server handling concurrent clients with I/O multiplexing.</p></article>
+    <article class="card"><h4>wifi-share</h4><div class="tech">Bash · NetworkManager · systemd · Wi-Fi P2P</div><p>Shares a Linux laptop's internet with a phone over Wi-Fi P2P, with a QR code for pairing and automatic network restore after a crash.</p></article>
+    <article class="card"><h4>BGP lab</h4><div class="tech">FRRouting · GNS3 · Docker · Vagrant</div><p>BGP (Border Gateway Protocol) lab with FRRouting in GNS3, with Docker and Vagrant environments and step-by-step guides.</p></article>
+    <article class="card"><h4>ft_ping &amp; Philosophers</h4><div class="tech">C · ICMP raw sockets · POSIX threads</div><p>An ICMP ping utility that measures round-trip time, and a multi-threaded dining-philosophers solver that prevents race conditions.</p></article>
+    <article class="card"><h4>ft_containers</h4><div class="tech">C++98 · templates · red-black tree</div><p>STL-style vector, map, stack and set built from scratch, with custom iterators and memory management.</p></article>
+  </div>
+  <h3 class="cat">Security</h3>
+  <div class="grid">
+    <article class="card"><h4><a href="https://github.com/sdk-meb/ai-isolation">AI Isolation</a></h4><div class="tech">Bubblewrap · C · Linux namespaces · shell</div><p>Runs AI coding tools in a bubblewrap sandbox, controlling the visible filesystem, network mode and microphone access through a guard that asks first.</p></article>
+    <article class="card"><h4>Darkly: web pentest</h4><div class="tech">Python · Playwright · Docker</div><p>Penetration test of a deliberately vulnerable local web app: authentication, access control, open redirects and client-side JavaScript, with severity ratings and reproduction steps.</p></article>
+  </div>
+  <h3 class="cat">Full-stack &amp; Software</h3>
+  <div class="grid">
+    <article class="card"><h4>QurraOjos Store</h4><div class="tech">Next.js · React · TypeScript · Tailwind · Supabase</div><p>Mobile-first, Arabic-first e-commerce storefront for a store in Morocco: four interface languages, WhatsApp order requests, and a private product dashboard with owner auth and image uploads.</p></article>
+    <article class="card"><h4>ft_transcendence</h4><div class="tech">React · NestJS · PostgreSQL · Prisma · WebSockets · OAuth 2.0 / JWT</div><p>Real-time web platform with live multiplayer game state, chat rooms, user profiles, and OAuth 2.0 / JWT authentication.</p></article>
+    <article class="card"><h4>Python for Data Science</h4><div class="tech">Python · NumPy · Pandas · packaging</div><p>Data-structure and standard-library exercises, plus a packaged sample Python library.</p></article>
+  </div>
 </section>
 
 <section>

@@ -1,0 +1,22 @@
+# Mohammed ES-SADKI
+
+> DevOps engineer and software engineer from Casablanca, Morocco, trained at 1337 Coding School (42 Network). Builds Kubernetes (k3s) clusters with GitOps delivery (Argo CD, Helm), containerized infrastructure (Docker, Compose, Nginx TLS), AWS provisioning with Ansible, and full-stack TypeScript apps (React, NestJS, Prisma, PostgreSQL). Also works on C/C++ systems projects. Open to hybrid (Casablanca) and remote roles.
+
+Also known as: محمد الصادقي, Mohammed Es-Sadki, mes-sadk.
+
+## Profile
+- [English resume](https://sdk-meb.github.io/en/): full web resume (experience, projects, skills, education)
+- [Français](https://sdk-meb.github.io/fr/), [Español](https://sdk-meb.github.io/es/), [العربية](https://sdk-meb.github.io/ar/): same resume in other languages
+- [Printable one-page PDF](https://sdk-meb.github.io/en/print.pdf)
+
+## Selected work
+- [Inception of Things](https://gitlab.com/leet-projects/inception-of-things): k3s, K3d, Helm, Argo CD, GitOps
+- [Cloud-1](https://gitlab.com/leet-projects/cloud-one): AWS, Ansible, Docker Compose, Nginx, MariaDB
+- [Inception & Born2beroot](https://gitlab.com/leet-projects/Inception): Docker Compose, Nginx TLS, LVM, SSH
+- [ft_irc](https://github.com/sdk-meb/ft_irc.42): C++98 IRC server, sockets, non-blocking I/O
+- [AI Isolation](https://github.com/sdk-meb/ai-isolation): bubblewrap sandbox for AI coding tools
+
+## Contact
+- [LinkedIn](https://www.linkedin.com/in/sdk-meb)
+- [GitHub](https://github.com/sdk-meb)
+- Email: sadki.cs@gmail.com

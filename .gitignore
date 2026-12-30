@@ -1,0 +1,4 @@
+# Local secrets: never commit or publish
+**/.env
+.env
+profiles/
