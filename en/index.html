@@ -295,11 +295,28 @@
   .card .tech { margin:4px 0 6px; font-size:.84rem; }
   .card p { margin:0; font-size:.9rem; color:var(--muted); }
   .lead { margin:0 0 10px; color:var(--muted); }
+
+  .site-nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+  .site-nav a { font-size:.85rem; text-decoration:none; padding:4px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--brand); font-weight:600; }
+  .site-nav a[aria-current="page"] { background:var(--hero); color:#fff; border-color:transparent; }
+  .back { display:inline-block; margin-top:16px; font-weight:700; }
+  .timeline { list-style:none; margin:0; padding:0; }
+  .timeline li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; padding:8px 0; border-top:1px solid var(--line); }
+  .timeline li:first-child { border-top:none; padding-top:0; }
+  .timeline .mark { font-weight:800; color:var(--accent); }
+  .timeline .when { color:var(--muted); font-size:.9rem; }
+  .year { display:block; font-weight:800; color:var(--c); margin:18px 0 4px; }
+  .year:first-child { margin-top:0; }
+  .empty { color:var(--muted); margin:0; }
 </style>
 </head>
 <body>
 <main>
 <div class="theme-wrap"><button type="button" class="theme-btn" data-theme-cycle aria-label="Theme" title="Theme"><span data-m="auto"><span aria-hidden="true">◐</span> Auto</span><span data-m="light"><span aria-hidden="true">☀</span> Light</span><span data-m="dark"><span aria-hidden="true">☾</span> Dark</span></button></div>
+
+<!-- gen:nav -->
+<nav class="site-nav" aria-label="Site"><a href="/en/" aria-current="page">Home</a><a href="/projects/">Projects</a></nav>
+<!-- /gen:nav -->
 
 <header class="hero">
   <h1>MOHAMMED ES-SADKI</h1>
@@ -337,7 +354,7 @@
   <h2>Selected work</h2>
   <p class="lead">Projects grouped by area. Each card links to the source where it is public.</p>
   <div class="stats">
-    <div><strong>50</strong><span>projects and exams validated at 42</span></div>
+    <div><strong>50</strong><span>validated items at 42 (projects, exams, work experience)</span></div>
     <div><strong>k3s · Argo CD</strong><span>GitOps Kubernetes delivery</span></div>
     <div><strong>C/C++ → TypeScript</strong><span>from systems code to full-stack web</span></div>
   </div>

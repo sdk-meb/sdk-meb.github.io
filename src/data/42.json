@@ -1,0 +1,274 @@
+[
+ {
+  "n": 1,
+  "name": "Inception-of-Things",
+  "kind": "project",
+  "mark": 125,
+  "validated": "2026-06-16",
+  "cursus": "42cursus, 42.zip, 42Senior"
+ },
+ {
+  "n": 2,
+  "name": "cloud-1",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2025-12-28",
+  "cursus": "42cursus, 42.zip, 42Senior"
+ },
+ {
+  "n": 3,
+  "name": "Python - 0 - Starting",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2025-07-15",
+  "cursus": "42cursus, 42.zip, 42Senior"
+ },
+ {
+  "n": 4,
+  "name": "abstract-vm",
+  "kind": "project",
+  "mark": 123,
+  "validated": "2025-02-07",
+  "cursus": "42cursus"
+ },
+ {
+  "n": 5,
+  "name": "Work Experience I",
+  "kind": "project",
+  "mark": 125,
+  "validated": "2024-11-05",
+  "cursus": "42cursus, 42Senior"
+ },
+ {
+  "n": 6,
+  "name": "Work Experience I - Peer Video",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2024-11-05",
+  "cursus": "42cursus, 42Senior"
+ },
+ {
+  "n": 7,
+  "name": "Work Experience I - Company Final Evaluation",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2024-08-13",
+  "cursus": "42cursus, 42Senior"
+ },
+ {
+  "n": 8,
+  "name": "Work Experience I - Company Mid Evaluation",
+  "kind": "project",
+  "mark": 125,
+  "validated": "2024-05-02",
+  "cursus": "42cursus, 42Senior"
+ },
+ {
+  "n": 9,
+  "name": "Work Experience I - Duration",
+  "kind": "project",
+  "mark": 123,
+  "validated": "2024-02-05",
+  "cursus": "42cursus, 42Senior"
+ },
+ {
+  "n": 10,
+  "name": "Work Experience I  - Contract Upload",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2024-02-05",
+  "cursus": "42cursus, 42Senior"
+ },
+ {
+  "n": 12,
+  "name": "ft_transcendence",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2024-01-02",
+  "cursus": "Formation Pole Emploi, 42cursus, 42.zip"
+ },
+ {
+  "n": 13,
+  "name": "Inception",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2023-08-21",
+  "cursus": "42cursus, 42.zip, 42Senior"
+ },
+ {
+  "n": 15,
+  "name": "ft_irc",
+  "kind": "project",
+  "mark": 125,
+  "validated": "2023-03-08",
+  "cursus": "42cursus, 42.zip"
+ },
+ {
+  "n": 16,
+  "name": "ft_containers",
+  "kind": "project",
+  "mark": 125,
+  "validated": "2023-02-11",
+  "cursus": "n/a"
+ },
+ {
+  "n": 17,
+  "name": "cub3d",
+  "kind": "project",
+  "mark": 89,
+  "validated": "2022-12-13",
+  "cursus": "42cursus"
+ },
+ {
+  "n": 18,
+  "name": "CPP Module 08",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2022-11-28",
+  "cursus": "42cursus, 42.zip"
+ },
+ {
+  "n": 19,
+  "name": "CPP Module 07",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2022-11-27",
+  "cursus": "42cursus, 42.zip"
+ },
+ {
+  "n": 20,
+  "name": "CPP Module 06",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2022-11-26",
+  "cursus": "42cursus, 42.zip"
+ },
+ {
+  "n": 21,
+  "name": "CPP Module 05",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2022-11-25",
+  "cursus": "42cursus, 42.zip"
+ },
+ {
+  "n": 22,
+  "name": "CPP Module 04",
+  "kind": "project",
+  "mark": 95,
+  "validated": "2022-11-21",
+  "cursus": "42cursus, 42.zip"
+ },
+ {
+  "n": 23,
+  "name": "CPP Module 03",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2022-11-19",
+  "cursus": "42cursus, 42.zip"
+ },
+ {
+  "n": 24,
+  "name": "CPP Module 02",
+  "kind": "project",
+  "mark": 80,
+  "validated": "2022-11-17",
+  "cursus": "42cursus, 42.zip, Discovery | Nice"
+ },
+ {
+  "n": 25,
+  "name": "CPP Module 01",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2022-11-16",
+  "cursus": "42cursus, 42.zip, Discovery | Nice"
+ },
+ {
+  "n": 26,
+  "name": "CPP Module 00",
+  "kind": "project",
+  "mark": 80,
+  "validated": "2022-11-15",
+  "cursus": "42cursus, 42.zip, Discovery | Nice"
+ },
+ {
+  "n": 27,
+  "name": "NetPractice",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2022-11-14",
+  "cursus": "42cursus, 42.zip, 42Senior"
+ },
+ {
+  "n": 29,
+  "name": "minishell",
+  "kind": "project",
+  "mark": 100,
+  "validated": "2022-09-16",
+  "cursus": "42cursus, 42.zip"
+ },
+ {
+  "n": 31,
+  "name": "Philosophers",
+  "kind": "project",
+  "mark": 125,
+  "validated": "2022-06-18",
+  "cursus": "42cursus"
+ },
+ {
+  "n": 32,
+  "name": "minitalk",
+  "kind": "project",
+  "mark": 125,
+  "validated": "2022-05-30",
+  "cursus": "42cursus, 42.zip"
+ },
+ {
+  "n": 33,
+  "name": "fract-ol",
+  "kind": "project",
+  "mark": 125,
+  "validated": "2022-05-19",
+  "cursus": "42cursus, 42.zip"
+ },
+ {
+  "n": 34,
+  "name": "push_swap",
+  "kind": "project",
+  "mark": 125,
+  "validated": "2022-03-15",
+  "cursus": "42cursus"
+ },
+ {
+  "n": 36,
+  "name": "Born2beroot",
+  "kind": "project",
+  "mark": 110,
+  "validated": "2022-01-17",
+  "cursus": "42cursus, 42.zip, 42Senior"
+ },
+ {
+  "n": 37,
+  "name": "ft_printf",
+  "kind": "project",
+  "mark": 108,
+  "validated": "2021-12-22",
+  "cursus": "42cursus"
+ },
+ {
+  "n": 38,
+  "name": "get_next_line",
+  "kind": "project",
+  "mark": 125,
+  "validated": "2021-12-12",
+  "cursus": "42cursus, 42.zip"
+ },
+ {
+  "n": 39,
+  "name": "Libft",
+  "kind": "project",
+  "mark": 125,
+  "validated": "2021-11-25",
+  "cursus": "42cursus, 42.zip"
+ }
+]

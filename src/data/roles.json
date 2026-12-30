@@ -1,0 +1,116 @@
+{
+ "devops": {
+  "title": "DevOps & Sysadmin",
+  "subtitle": "Systems Administrator · Kubernetes · Cloud automation",
+  "description": "DevOps and systems work: Kubernetes with GitOps, cloud automation with Ansible, and hardened Linux servers.",
+  "intro": "I build and run Kubernetes clusters with GitOps delivery, automate AWS infrastructure with Ansible, and harden Linux servers. Trained at 1337 Coding School (42 Network).",
+  "skills": [
+   [
+    "DevOps & Orchestration",
+    "Kubernetes (k3s, kubectl), Docker, Docker Compose, Helm, Argo CD, GitOps, CI/CD pipelines"
+   ],
+   [
+    "Cloud & Automation",
+    "AWS, Ansible, Infrastructure as Code, virtualization (VirtualBox, LVM)"
+   ],
+   [
+    "Systems & Networking",
+    "Linux hardening, SSH policies, Nginx, TCP/IP, subnetting, routing tables, POSIX threads"
+   ],
+   [
+    "Languages",
+    "Shell (Bash), Python, C, SQL"
+   ]
+  ],
+  "featured": [
+   "inception-of-things",
+   "cloud-1",
+   "inception-born2beroot",
+   "ai-isolation",
+   "wifi-share"
+  ]
+ },
+ "software": {
+  "title": "Software Engineer",
+  "subtitle": "Full-stack · TypeScript · React · NestJS",
+  "description": "Full-stack software engineering: React and Next.js front ends, NestJS and Prisma back ends, real-time features.",
+  "intro": "I build full-stack TypeScript applications with typed APIs, PostgreSQL, and real-time features, and I bring systems-level C/C++ discipline to the code.",
+  "skills": [
+   [
+    "Frontend",
+    "React.js, Next.js, Vue.js, Tailwind CSS, HTML5/CSS3, state management (Zustand, Redux)"
+   ],
+   [
+    "Backend & Data",
+    "NestJS, Prisma ORM, Node.js, REST APIs, WebSockets, PostgreSQL, MariaDB"
+   ],
+   [
+    "Languages",
+    "TypeScript, JavaScript (ES6+), C++, C, Python, SQL, Shell"
+   ]
+  ],
+  "featured": [
+   "ft-transcendence",
+   "qurraojos-store",
+   "ft-irc",
+   "ft-containers",
+   "python-data-science"
+  ]
+ },
+ "computer-science": {
+  "title": "Computer Science Engineer",
+  "subtitle": "Systems · Networking · Full-stack architecture",
+  "description": "Computer science across the stack: algorithms, concurrency and networking in C/C++, plus full-stack web and cloud.",
+  "intro": "My work connects low-level systems, networking and full-stack web. Algorithms, concurrency and network design are the common thread.",
+  "skills": [
+   [
+    "Core computer science",
+    "Algorithms, data structures, OOP, concurrent systems, socket programming, network topologies"
+   ],
+   [
+    "Languages",
+    "C, C++, Python, TypeScript, JavaScript (ES6+), SQL, Shell (Bash)"
+   ],
+   [
+    "Full-stack & cloud",
+    "React.js, Next.js, NestJS, Node.js, Prisma ORM, WebSockets, REST APIs, PostgreSQL, Kubernetes (k3s), Docker, AWS, Ansible"
+   ]
+  ],
+  "featured": [
+   "ai-isolation",
+   "ft-irc",
+   "ft-transcendence",
+   "ft-containers",
+   "philosophers",
+   "bgp-lab"
+  ]
+ },
+ "embedded": {
+  "title": "Computer Science & Embedded Software",
+  "subtitle": "C/C++ systems · Embedded-oriented Linux · Wi-Fi & networking",
+  "description": "Low-level C and C++ systems, embedded-oriented Linux, and Wi-Fi and network tooling.",
+  "intro": "Systems work at the boundary of software and hardware: C and C++ concurrency and sockets, embedded-oriented Linux, Wi-Fi and networking tools, and routing labs.",
+  "skills": [
+   [
+    "Low-level C / C++",
+    "C, C++98, POSIX threads, mutexes, sockets, ICMP raw sockets, STL-style templates"
+   ],
+   [
+    "Embedded-oriented Linux & Wi-Fi",
+    "Bash, NetworkManager, systemd, iw, Wi-Fi P2P, Bubblewrap, Vagrant"
+   ],
+   [
+    "Networking",
+    "TCP/IP, subnetting, BGP, FRRouting, GNS3, Docker"
+   ]
+  ],
+  "featured": [
+   "ft-ping",
+   "ai-isolation",
+   "wifi-share",
+   "bgp-lab",
+   "sh-scripts",
+   "ft-containers"
+  ]
+ }
+}

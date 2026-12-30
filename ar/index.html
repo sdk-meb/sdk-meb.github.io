@@ -281,6 +281,21 @@
   #lang-select:hover { border-color: var(--brand); }
   #lang-select:focus-visible { outline:3px solid var(--accent-3); outline-offset:3px; }
   #lang-select option { background: Canvas; color: CanvasText; }
+
+  .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin:4px 0 6px; }
+  .stats div { border-radius:12px; padding:12px 14px; background: var(--hero); color:#fff; box-shadow: var(--shadow); }
+  .stats strong { display:block; font-size:1.15rem; letter-spacing:.01em; }
+  .stats span { font-size:.85rem; opacity:.92; }
+  .cat { display:block; font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; font-weight:800; color:var(--c); margin:20px 0 8px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:12px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:14px 16px; background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .card h4 { margin:0; font-size:.98rem; }
+  .card h4 a { color:var(--ink); text-decoration:none; }
+  .card h4 a:hover { color:var(--c); }
+  .card .tech { margin:4px 0 6px; font-size:.84rem; }
+  .card p { margin:0; font-size:.9rem; color:var(--muted); }
+  .lead { margin:0 0 10px; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -302,31 +317,61 @@
 
 <section class="open">
   <h2>نبذة</h2>
-  <p>مهندس DevOps ومهندس برمجيات تخرّج من 1337 Coding School (42 Network). أبني وأشغّل مجموعات Kubernetes (k3s) مع نشر GitOps (Argo CD وHelm)، وبنية تحتية بالحاويات (Docker وCompose وNginx TLS)، وتجهيز خوادم AWS باستخدام Ansible.</p>
-  <p>كما أطور تطبيقات full-stack بلغة TypeScript (React وNestJS وPrisma وPostgreSQL) ومشاريع أنظمة بلغتي C/C++، لذلك أفهم المنصة والكود الذي يعمل عليها معاً.</p>
+  <p>مهندس <bdi>DevOps</bdi> ومهندس برمجيات تخرّج من 1337 <bdi>Coding School (42 Network)</bdi>. أبني وأشغّل مجموعات <bdi>Kubernetes (k3s)</bdi> مع نشر <bdi>GitOps (Argo CD</bdi> و<bdi>Helm)</bdi>، وبنية تحتية بالحاويات (<bdi>Docker</bdi> و<bdi>Compose</bdi> و<bdi>Nginx TLS)</bdi>، وتجهيز خوادم <bdi>AWS</bdi> باستخدام <bdi>Ansible</bdi>.</p>
+  <p>كما أطور تطبيقات <bdi>full-stack</bdi> بلغة <bdi>TypeScript (React</bdi> و<bdi>NestJS</bdi> و<bdi>Prisma</bdi> و<bdi>PostgreSQL)</bdi> ومشاريع أنظمة بلغتي <bdi>C/C</bdi>++، لذلك أفهم المنصة والكود الذي يعمل عليها معاً.</p>
 </section>
 
 <section>
   <h2>المهارات التقنية</h2>
-  <dl class="skills"><dt>DevOps والسحابة</dt><dd>Kubernetes (k3s, kubectl)، وHelm، وArgo CD (GitOps)، وDocker، وDocker Compose، وAWS، وAnsible، والبنية التحتية ككود، وCI/CD (GitLab)، وتقوية أمان Linux، وSSH، وNginx TLS، وLVM</dd><dt>الأنظمة والشبكات</dt><dd>C وC++98، وخيوط POSIX، وSockets، وE/S غير المتزامنة، وTCP/IP، وتقسيم الشبكات الفرعية، والتوجيه، وBash</dd><dt>البرمجيات</dt><dd>TypeScript وJavaScript (ES6+) وReact وNext.js وNestJS وPrisma وtRPC وواجهات REST وWebSockets وPostgreSQL وMariaDB وSQL وPython (NumPy وPandas)</dd><dt>أدوات الذكاء الاصطناعي</dt><dd>Claude وGitHub Copilot وتكامل MCP</dd></dl>
+  <dl class="skills"><dt>DevOps والسحابة</dt><dd><bdi>Kubernetes (k3s</bdi>, <bdi>kubectl)</bdi>، و<bdi>Helm</bdi>، و<bdi>Argo CD (GitOps)</bdi>، و<bdi>Docker</bdi>، و<bdi>Docker Compose</bdi>، و<bdi>AWS</bdi>، و<bdi>Ansible</bdi>، والبنية التحتية ككود، و<bdi>CI/CD (GitLab)</bdi>، وتقوية أمان <bdi>Linux</bdi>، و<bdi>SSH</bdi>، و<bdi>Nginx TLS</bdi>، و<bdi>LVM</bdi></dd><dt>الأنظمة والشبكات</dt><dd>C و<bdi>C++98</bdi>، وخيوط <bdi>POSIX</bdi>، و<bdi>Sockets</bdi>، و<bdi>E/S</bdi> غير المتزامنة، و<bdi>TCP/IP</bdi>، وتقسيم الشبكات الفرعية، والتوجيه، و<bdi>Bash</bdi></dd><dt>البرمجيات</dt><dd><bdi>TypeScript</bdi> و<bdi>JavaScript (ES6+)</bdi> و<bdi>React</bdi> و<bdi>Next.js</bdi> و<bdi>NestJS</bdi> و<bdi>Prisma</bdi> و<bdi>tRPC</bdi> وواجهات <bdi>REST</bdi> و<bdi>WebSockets</bdi> و<bdi>PostgreSQL</bdi> و<bdi>MariaDB</bdi> و<bdi>SQL</bdi> و<bdi>Python (NumPy</bdi> و<bdi>Pandas)</bdi></dd><dt>أدوات الذكاء الاصطناعي</dt><dd><bdi>Claude</bdi> و<bdi>GitHub Copilot</bdi> وتكامل <bdi>MCP</bdi></dd></dl>
 </section>
 
 <section>
   <h2>الخبرة</h2>
   <div class="item">
     <div class="row"><h3><a href="https://webmastry.com/case-studies/teachersbuddy">مطور برمجيات — TeachersBuddy (منصة تعليمية)</a></h3><span class="meta">فبراير 2024 – أغسطس 2024 · المغرب</span></div>
-    <ul><li>تطوير ميزات full-stack باستخدام React وTypeScript وPrisma وtRPC (حزمة T3)، مع أمان أنواع البيانات من الطرف إلى الطرف بين العميل والخادم.</li><li>تصميم مخططات علائقية وتحسين استعلامات SQL وتنظيم نقاط نهاية API لتدفقات بيانات ديناميكية.</li><li>المساهمة في معايير مراجعة الكود وسير عمل Git وخطوط النشر الآلية.</li></ul>
+    <ul><li>تطوير ميزات <bdi>full-stack</bdi> باستخدام <bdi>React</bdi> و<bdi>TypeScript</bdi> و<bdi>Prisma</bdi> و<bdi>tRPC</bdi> (حزمة <bdi>T3)</bdi>، مع أمان أنواع البيانات من الطرف إلى الطرف بين العميل والخادم.</li><li>تصميم مخططات علائقية وتحسين استعلامات <bdi>SQL</bdi> وتنظيم نقاط نهاية <bdi>API</bdi> لتدفقات بيانات ديناميكية.</li><li>المساهمة في معايير مراجعة الكود وسير عمل <bdi>Git</bdi> وخطوط النشر الآلية.</li></ul>
+  </div>
+</section>
+
+<section class="portfolio">
+  <h2>أعمال مختارة</h2>
+  <p class="lead">مشاريع مجمّعة حسب المجال. تشير كل بطاقة إلى المصدر حيثما كان عاماً.</p>
+  <div class="stats">
+    <div><strong dir="ltr">50</strong><span>عنصراً مُعتمداً في 42 (مشاريع وامتحانات وخبرة عملية)</span></div>
+    <div><strong dir="ltr">k3s · Argo CD</strong><span>نشر Kubernetes وفق GitOps</span></div>
+    <div><strong dir="ltr">C/C++ → TypeScript</strong><span>من برمجة الأنظمة إلى تطوير الويب المتكامل</span></div>
+  </div>
+  <h3 class="cat"><bdi>Cloud</bdi> و<bdi>DevOps</bdi></h3>
+  <div class="grid">
+    <article class="card"><h4 dir="ltr"><a href="https://gitlab.com/leet-projects/inception-of-things">Inception of Things</a></h4><div class="tech" dir="ltr">k3s · K3d · Helm · Argo CD · GitOps</div><p>مجموعات <bdi>Kubernetes</bdi> مبنية بـ <bdi>k3s</bdi> و<bdi>K3d</bdi> على آلات <bdi>Vagrant</bdi>، وحزم <bdi>Helm</bdi>، ونشر <bdi>GitOps</bdi> عبر <bdi>Argo CD</bdi> على <bdi>GitLab</bdi> مستضاف ذاتياً.</p></article>
+    <article class="card"><h4 dir="ltr"><a href="https://gitlab.com/leet-projects/cloud-one">Cloud-1</a></h4><div class="tech" dir="ltr">AWS · Ansible · Docker Compose · Nginx · MariaDB</div><p>بنية تحتية كرمز تنشر حزمة <bdi>WordPress</bdi> في حاويات على خادم سحابي، مع إنهاء <bdi>SSL</bdi> عبر <bdi>Nginx</bdi> ووحدات تخزين مسماة وأسرار مشفّرة بـ <bdi>Ansible Vault</bdi>.</p></article>
+    <article class="card"><h4 dir="ltr"><a href="https://gitlab.com/leet-projects/Inception">Inception &amp; Born2beroot</a></h4><div class="tech" dir="ltr">Docker Compose · Nginx TLS · LVM · SSH · Linux</div><p>حزمة متعددة الحاويات (<bdi>Nginx</bdi> و<bdi>WordPress</bdi> و<bdi>MariaDB)</bdi> وخوادم <bdi>Debian</bdi> مُحصّنة بتقسيم <bdi>LVM</bdi> وسياسة <bdi>SSH</bdi> وقواعد <bdi>sudo</bdi> صارمة.</p></article>
+  </div>
+  <h3 class="cat">الأنظمة والشبكات</h3>
+  <div class="grid">
+    <article class="card"><h4 dir="ltr"><a href="https://github.com/sdk-meb/ft_irc.42">ft_irc</a></h4><div class="tech" dir="ltr">C++98 · sockets · non-blocking I/O · TCP/IP</div><p>خادم <bdi>IRC</bdi> متوافق مع معايير <bdi>RFC</bdi> يخدم عملاء متزامنين عبر تعدد قنوات الإدخال والإخراج.</p></article>
+    <article class="card"><h4 dir="ltr">wifi-share</h4><div class="tech" dir="ltr">Bash · NetworkManager · systemd · Wi-Fi P2P</div><p>يشارك اتصال الإنترنت لحاسوب <bdi>Linux</bdi> مع هاتف عبر <bdi>Wi-Fi P2P</bdi>، مع رمز <bdi>QR</bdi> للاقتران واستعادة الشبكة تلقائياً بعد الانقطاع.</p></article>
+    <article class="card"><h4 dir="ltr">BGP lab</h4><div class="tech" dir="ltr">FRRouting · GNS3 · Docker · Vagrant</div><p>مختبر <bdi>BGP</bdi> (بروتوكول بوابة الحدود) باستخدام <bdi>FRRouting</bdi> في <bdi>GNS3</bdi>، مع بيئات <bdi>Docker</bdi> و<bdi>Vagrant</bdi> وأدلة خطوة بخطوة.</p></article>
+    <article class="card"><h4 dir="ltr">ft_ping &amp; Philosophers</h4><div class="tech" dir="ltr">C · ICMP raw sockets · POSIX threads</div><p>أداة <bdi>ping</bdi> عبر <bdi>ICMP</bdi> تقيس زمن الذهاب والإياب، وحلّ متعدد الخيوط لمشكلة الفلاسفة المتعشّين يمنع حالات السباق.</p></article>
+    <article class="card"><h4 dir="ltr">ft_containers</h4><div class="tech" dir="ltr">C++98 · templates · red-black tree</div><p>حاويات <bdi>vector</bdi> و<bdi>map</bdi> و<bdi>stack</bdi> و<bdi>set</bdi> بأسلوب <bdi>STL</bdi>، مبنية من الصفر، مع مكررات وإدارة ذاكرة خاصة.</p></article>
+  </div>
+  <h3 class="cat">الأمن</h3>
+  <div class="grid">
+    <article class="card"><h4 dir="ltr"><a href="https://github.com/sdk-meb/ai-isolation">AI Isolation</a></h4><div class="tech" dir="ltr">Bubblewrap · C · Linux namespaces · shell</div><p>يشغّل أدوات البرمجة بالذكاء الاصطناعي داخل بيئة معزولة <bdi>bubblewrap</bdi>، ويتحكم في نظام الملفات المرئي ووضع الشبكة والوصول إلى الميكروفون عبر حارس يسأل أولاً.</p></article>
+    <article class="card"><h4 dir="ltr">Darkly: web pentest</h4><div class="tech" dir="ltr">Python · Playwright · Docker</div><p>اختبار اختراق لتطبيق ويب محلي ضعيف عمداً: المصادقة، والتحكم في الوصول، وإعادة التوجيه المفتوحة، و<bdi>JavaScript</bdi> في المتصفح، مع درجات الخطورة وخطوات إعادة الإنتاج.</p></article>
+  </div>
+  <h3 class="cat">Full-stack والبرمجيات</h3>
+  <div class="grid">
+    <article class="card"><h4 dir="ltr">QurraOjos Store</h4><div class="tech" dir="ltr">Next.js · React · TypeScript · Tailwind · Supabase</div><p>متجر إلكتروني يعطي الأولوية للهاتف وعربي أولاً لمتجر في المغرب: أربع لغات للواجهة، وطلبات عبر <bdi>WhatsApp</bdi>، ولوحة منتجات خاصة مع مصادقة المالك ورفع الصور.</p></article>
+    <article class="card"><h4 dir="ltr">ft_transcendence</h4><div class="tech" dir="ltr">React · NestJS · PostgreSQL · Prisma · WebSockets · OAuth 2.0 / JWT</div><p>منصة ويب فورية تضم حالة لعب متعدد اللاعبين مباشرة، وغرف دردشة، وملفات مستخدمين، ومصادقة <bdi>OAuth 2.0 / JWT</bdi>.</p></article>
+    <article class="card"><h4 dir="ltr">Python for Data Science</h4><div class="tech" dir="ltr">Python · NumPy · Pandas · packaging</div><p>تمارين على هياكل البيانات والمكتبة القياسية، إضافة إلى مكتبة <bdi>Python</bdi> نموذجية مُعبّأة.</p></article>
   </div>
 </section>
 
 <section>
-  <h2>المشاريع</h2>
-  <div class="item"><div class="row"><h3><a href="https://gitlab.com/leet-projects/inception-of-things">Inception of Things</a></h3><span class="meta">GitLab</span></div><div class="tech">k3s · Helm · Argo CD · GitOps · GitLab مستضاف ذاتياً</div><p>مجموعات Kubernetes مؤتمتة باستخدام k3s وHelm؛ نشر GitOps عبر Argo CD مع GitLab مستضاف ذاتياً.</p></div><div class="item"><div class="row"><h3><a href="https://gitlab.com/leet-projects/cloud-one">Cloud-1</a></h3><span class="meta">GitLab</span></div><div class="tech">AWS · Ansible · Docker · MariaDB · Nginx</div><p>تجهيز تلقائي لخوادم AWS عبر دفاتر Ansible؛ خدمات بالحاويات مع حفظ بيانات MariaDB وNginx TLS.</p></div><div class="item"><div class="row"><h3><a href="https://gitlab.com/leet-projects/Inception">Inception &amp; Born2beroot</a></h3><span class="meta">GitLab</span></div><div class="tech">Docker Compose · Nginx · LVM · SSH · Linux</div><p>بنية متعددة الحاويات (Nginx TLS وWordPress وMariaDB)؛ خوادم Debian مُحصّنة بتقسيم LVM وسياسات SSH وقواعد sudo صارمة.</p></div><div class="item"><div class="row"><h3><a href="https://github.com/sdk-meb/ai-isolation">AI Isolation</a></h3><span class="meta">GitLab</span></div><div class="tech">Bubblewrap · seccomp user notify · Linux namespaces</div><p>بيئة معزولة (sandbox) لأدوات الذكاء الاصطناعي مع غلاف شفاف يفرض سياسة تنفيذ داخلها.</p></div><div class="item"><div class="row"><h3><a href="https://github.com/sdk-meb/ft_irc.42">ft_irc &amp; NetPractice</a></h3><span class="meta">GitHub</span></div><div class="tech">C++98 · sockets · E/S غير المتزامنة · TCP/IP</div><p>خادم IRC متوافق مع معايير RFC يخدم عملاء متزامنين عبر تعدد قنوات E/S؛ وضبط الشبكات الفرعية وجداول التوجيه والبوابات الافتراضية.</p></div><div class="item"><div class="row"><h3>ft_containers &amp; Philosophers</h3><span class="meta">GitHub</span></div><div class="tech">C++98 · C · خيوط POSIX · mutex</div><p>حاويات بأسلوب STL مع مخصصات ذاكرة خاصة؛ مزامنة متعددة الخيوط تمنع حالات السباق.</p></div><div class="item"><div class="row"><h3>ft_transcendence</h3><span class="meta">GitHub</span></div><div class="tech">React · NestJS · PostgreSQL · Prisma · WebSockets · OAuth 2.0 / JWT</div><p>منصة ويب فورية تضم ألعاباً متعددة اللاعبين مباشرة، وغرف دردشة، وملفات مستخدمين، ومصادقة OAuth 2.0/JWT، وترحيلات Prisma.</p></div>
-</section>
-
-<section>
   <h2>التعليم</h2>
-  <div class="item"><div class="row"><h3>1337 Coding School (42 Network)، خريبكة</h3><span class="meta">2021 – حتى الآن</span></div><p>ما يعادل الماستر في هندسة البرمجيات. برنامج تعلم قائم على الأقران يركز على الأنظمة والخوارزميات وUNIX والشبكات والأنظمة الموزعة.</p></div><div class="item"><div class="row"><h3>الثانوية التقنية بوجدة</h3><span class="meta">2020</span></div><p>بكالوريا في تقنيات الكهرباء</p></div>
+  <div class="item"><div class="row"><h3>1337 Coding School (42 Network)، خريبكة</h3><span class="meta">2021 – حتى الآن</span></div><p>ما يعادل الماستر في هندسة البرمجيات. برنامج تعلم قائم على الأقران يركز على الأنظمة والخوارزميات و<bdi>UNIX</bdi> والشبكات والأنظمة الموزعة.</p></div><div class="item"><div class="row"><h3>الثانوية التقنية بوجدة</h3><span class="meta">2020</span></div><p>بكالوريا في تقنيات الكهرباء</p></div>
 </section>
 
 <section>
@@ -335,9 +380,9 @@
 </section>
 
 <footer>
-  <p>أبحث عن وظائف مهندس DevOps أو مهندس برمجيات، هجينة في الدار البيضاء أو عن بُعد. <a href="mailto:sadki.cs@gmail.com">تواصل معي</a>.</p>
+  <p>أبحث عن وظائف مهندس <bdi>DevOps</bdi> أو مهندس برمجيات، هجينة في الدار البيضاء أو عن بُعد. <a href="mailto:sadki.cs@gmail.com">تواصل معي</a>.</p>
 </footer>
-<nav class="lang-picker" aria-label="اللغة"><label for="lang-select">اللغة</label><div class="select-wrap"><select id="lang-select"><option value="../ar/" lang="ar" selected>العربية</option><option value="../en/" lang="en">English</option><option value="../fr/" lang="fr">Français</option><option value="../es/" lang="es">Español</option></select></div><noscript><p><a href="../ar/" hreflang="ar" lang="ar">العربية</a> · <a href="../en/" hreflang="en" lang="en">English</a> · <a href="../fr/" hreflang="fr" lang="fr">Français</a> · <a href="../es/" hreflang="es" lang="es">Español</a></p></noscript></nav>
+<nav class="lang-picker" aria-label="اللغة"><label for="lang-select">اللغة</label><div class="select-wrap"><select id="lang-select"><option value="../ar/" lang="ar" selected>العربية</option><option value="../en/" lang="en">English</option><option value="../fr/" lang="fr">Français</option><option value="../es/" lang="es">Español</option></select></div><noscript><p><a href="../ar/" hreflang="ar" lang="ar">العربية</a> · <a href="../en/" hreflang="en" lang="en"><bdi>English</bdi></a> · <a href="../fr/" hreflang="fr" lang="fr"><bdi>Fran</bdi>ç<bdi>ais</bdi></a> · <a href="../es/" hreflang="es" lang="es"><bdi>Espa</bdi>ñ<bdi>ol</bdi></a></p></noscript></nav>
 </main>
 <script>(function(){var r=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),btn=document.querySelector('[data-theme-cycle]');
 function apply(p){var d=p==='auto'?(m.matches?'dark':'light'):p;r.setAttribute('data-theme',d);r.setAttribute('data-pref',p);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute('content',d==='dark'?'#0a0820':'#6d28d9');}

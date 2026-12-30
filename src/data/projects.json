@@ -1,0 +1,249 @@
+[
+ {
+  "slug": "inception-of-things",
+  "title": "Inception of Things",
+  "area": "Cloud & DevOps",
+  "stack": "k3s · K3d · Helm · Argo CD · GitOps",
+  "summary": "Kubernetes clusters with K3s and K3d, Helm packages, and GitOps delivery with Argo CD on self-hosted GitLab.",
+  "url": "https://gitlab.com/leet-projects/inception-of-things",
+  "case": true,
+  "highlights": [
+   "Declarative continuous delivery with k3s and Helm.",
+   "GitOps deployment workflows with Argo CD.",
+   "Integrated with self-hosted GitLab infrastructure."
+  ],
+  "roles": [
+   "devops",
+   "computer-science"
+  ]
+ },
+ {
+  "slug": "cloud-1",
+  "title": "Cloud-1",
+  "area": "Cloud & DevOps",
+  "stack": "AWS · Ansible · Docker Compose · Nginx · MariaDB",
+  "summary": "Infrastructure as code that deploys a containerized WordPress stack to a cloud VM, with Nginx SSL termination, named volumes and Ansible Vault secrets.",
+  "url": "https://gitlab.com/leet-projects/cloud-one",
+  "case": true,
+  "highlights": [
+   "Ansible playbooks deploying Docker containers on AWS.",
+   "Nginx reverse proxy with SSL termination.",
+   "MariaDB on named volumes; secrets encrypted with Ansible Vault.",
+   "phpMyAdmin and WP-CLI included in the stack."
+  ],
+  "roles": [
+   "devops"
+  ]
+ },
+ {
+  "slug": "inception-born2beroot",
+  "title": "Inception & Born2beroot",
+  "area": "Cloud & DevOps",
+  "stack": "Docker Compose · Nginx TLS · LVM · SSH · Linux",
+  "summary": "Multi-container stack (Nginx, WordPress, MariaDB) and hardened Debian servers with LVM partitioning, SSH policy and strict sudo rules.",
+  "url": "https://gitlab.com/leet-projects/Inception",
+  "case": false,
+  "highlights": [
+   "Multi-container stack with Nginx TLS, WordPress and MariaDB under Docker Compose.",
+   "Hardened Debian virtual servers with strict LVM partitioning.",
+   "SSH security policies and strict sudo rules."
+  ],
+  "roles": [
+   "devops"
+  ]
+ },
+ {
+  "slug": "ai-isolation",
+  "title": "AI Isolation",
+  "area": "Security",
+  "stack": "Bubblewrap · C · Linux namespaces · seccomp · shell",
+  "summary": "Runs AI coding tools inside a bubblewrap sandbox. Each tool's program is replaced by a wrapper.",
+  "url": "https://github.com/sdk-meb/ai-isolation",
+  "case": true,
+  "highlights": [
+   "Controls the visible filesystem and network mode (private, host, none) per tool.",
+   "Microphone and speaker access through a guard that asks first.",
+   "A transparent wrapper enforces an execution policy inside the sandbox.",
+   "Install/uninstall flow, tests and docs in English and Arabic."
+  ],
+  "roles": [
+   "computer-science",
+   "devops"
+  ]
+ },
+ {
+  "slug": "ft-irc",
+  "title": "ft_irc",
+  "area": "Systems & Networking",
+  "stack": "C++98 · sockets · non-blocking I/O · TCP/IP",
+  "summary": "RFC-compliant IRC server handling concurrent clients with I/O multiplexing.",
+  "url": "https://github.com/sdk-meb/ft_irc.42",
+  "case": true,
+  "highlights": [
+   "Concurrent client connections through non-blocking sockets and I/O multiplexing.",
+   "Built against the IRC protocol, RFC-compliant behaviour."
+  ],
+  "roles": [
+   "software",
+   "computer-science"
+  ]
+ },
+ {
+  "slug": "ft-transcendence",
+  "title": "ft_transcendence",
+  "area": "Full-stack & Software",
+  "stack": "React · NestJS · PostgreSQL · Prisma · WebSockets · OAuth 2.0 / JWT",
+  "summary": "Real-time web platform with live multiplayer game state, chat rooms, user profiles, and OAuth 2.0 / JWT authentication.",
+  "url": null,
+  "case": true,
+  "highlights": [
+   "Live multiplayer game state synchronized over WebSockets.",
+   "OAuth 2.0 and JWT authentication.",
+   "Database schema migrations with Prisma.",
+   "Chat rooms and user profiles."
+  ],
+  "roles": [
+   "software",
+   "computer-science"
+  ]
+ },
+ {
+  "slug": "qurraojos-store",
+  "title": "QurraOjos Store",
+  "area": "Full-stack & Software",
+  "stack": "Next.js · React · TypeScript · Tailwind · Supabase",
+  "summary": "Mobile-first, Arabic-first e-commerce storefront for a store in Morocco.",
+  "url": null,
+  "case": true,
+  "highlights": [
+   "Arabic-first catalogue, with four interface languages.",
+   "Order requests sent through WhatsApp.",
+   "Private product dashboard with owner auth and image uploads (Supabase).",
+   "Includes a db-server helper and migrations."
+  ],
+  "roles": [
+   "software"
+  ]
+ },
+ {
+  "slug": "ft-containers",
+  "title": "ft_containers",
+  "area": "Systems & Networking",
+  "stack": "C++98 · templates · red-black tree",
+  "summary": "STL-style vector, map, stack and set built from scratch, with custom iterators and memory management.",
+  "url": null,
+  "case": false,
+  "highlights": [
+   "Container design, iterators and memory management.",
+   "Red-black tree behind the set and map.",
+   "Compared against the STL."
+  ],
+  "roles": [
+   "computer-science",
+   "software"
+  ]
+ },
+ {
+  "slug": "philosophers",
+  "title": "Philosophers",
+  "area": "Systems & Networking",
+  "stack": "C · POSIX threads · mutexes",
+  "summary": "Multi-threaded dining-philosophers solver in C that prevents race conditions with mutex synchronization.",
+  "url": null,
+  "case": false,
+  "highlights": [
+   "Thread lifecycle and mutex synchronization.",
+   "Race conditions prevented by design."
+  ],
+  "roles": [
+   "computer-science"
+  ]
+ },
+ {
+  "slug": "ft-ping",
+  "title": "ft_ping",
+  "area": "Systems & Networking",
+  "stack": "C · ICMP · raw sockets",
+  "summary": "ICMP echo ping utility that sends requests, listens for replies and measures round-trip time.",
+  "url": null,
+  "case": false,
+  "highlights": [],
+  "roles": [
+   "computer-science"
+  ]
+ },
+ {
+  "slug": "wifi-share",
+  "title": "wifi-share",
+  "area": "Systems & Networking",
+  "stack": "Bash · NetworkManager · systemd · iw · Wi-Fi P2P",
+  "summary": "Shares a Linux laptop's internet with a phone over Wi-Fi P2P while the laptop stays on its own network.",
+  "url": null,
+  "case": false,
+  "highlights": [
+   "Checks the card's interface combinations before starting.",
+   "Generates a random WPA2 password and prints a QR code.",
+   "Restores network settings on stop or after a crash."
+  ],
+  "roles": [
+   "devops",
+   "computer-science"
+  ]
+ },
+ {
+  "slug": "bgp-lab",
+  "title": "BGP at the doors of autonomous systems",
+  "area": "Systems & Networking",
+  "stack": "FRRouting · GNS3 · Docker · Vagrant",
+  "summary": "BGP lab with FRRouting in GNS3, with Docker and Vagrant environments and step-by-step guides for parts P1 to P3.",
+  "url": null,
+  "case": false,
+  "highlights": [],
+  "roles": [
+   "computer-science",
+   "devops"
+  ]
+ },
+ {
+  "slug": "darkly",
+  "title": "Darkly: web pentest",
+  "area": "Security",
+  "stack": "Python · Playwright · Docker",
+  "summary": "Penetration test of a deliberately vulnerable local web app, limited to localhost. Each finding has a severity and reproduction steps.",
+  "url": null,
+  "case": false,
+  "highlights": [
+   "Authentication, access control, input handling and open redirects.",
+   "Client-side JavaScript and information disclosure."
+  ],
+  "roles": [
+   "computer-science"
+  ]
+ },
+ {
+  "slug": "python-data-science",
+  "title": "Python for Data Science",
+  "area": "Full-stack & Software",
+  "stack": "Python · NumPy · Pandas · packaging",
+  "summary": "Data-structure and standard-library exercises, plus a packaged sample Python library.",
+  "url": null,
+  "case": false,
+  "highlights": [],
+  "roles": [
+   "software"
+  ]
+ },
+ {
+  "slug": "sh-scripts",
+  "title": "sh-scripts",
+  "area": "Systems & Networking",
+  "stack": "Bash · C · Vagrant",
+  "summary": "Linux helper scripts: Wi-Fi hotspot, swap management, an APT URL helper, a MySQL helper, and Vagrant VMs for testing root installs.",
+  "url": null,
+  "case": false,
+  "highlights": [],
+  "roles": [
+   "embedded"
+  ]
+ }
+]

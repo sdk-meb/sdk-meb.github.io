@@ -1,6 +1,6 @@
 # Mohammed ES-SADKI
 
-> DevOps engineer and software engineer from Casablanca, Morocco, trained at 1337 Coding School (42 Network). Builds Kubernetes (k3s) clusters with GitOps delivery (Argo CD, Helm), containerized infrastructure (Docker, Compose, Nginx TLS), AWS provisioning with Ansible, and full-stack TypeScript apps (React, NestJS, Prisma, PostgreSQL). Also works on C/C++ systems projects. Open to hybrid (Casablanca) and remote roles.
+> DevOps engineer and software engineer from Casablanca, Morocco, trained at 1337 Coding School (42 Network). Builds Kubernetes (k3s) clusters with GitOps delivery (Argo CD, Helm), containerized infrastructure (Docker, Compose, Nginx TLS), AWS provisioning with Ansible, and full-stack TypeScript apps (React, NestJS, Prisma, PostgreSQL). Also works on C/C++ systems and embedded-oriented Linux. Open to hybrid (Casablanca) and remote roles.
 
 Also known as: محمد الصادقي, Mohammed Es-Sadki, mes-sadk.
 
@@ -9,12 +9,22 @@ Also known as: محمد الصادقي, Mohammed Es-Sadki, mes-sadk.
 - [Français](https://sdk-meb.github.io/fr/), [Español](https://sdk-meb.github.io/es/), [العربية](https://sdk-meb.github.io/ar/): same resume in other languages
 - [Printable one-page PDF](https://sdk-meb.github.io/en/print.pdf)
 
-## Selected work
-- [Inception of Things](https://gitlab.com/leet-projects/inception-of-things): k3s, K3d, Helm, Argo CD, GitOps
-- [Cloud-1](https://gitlab.com/leet-projects/cloud-one): AWS, Ansible, Docker Compose, Nginx, MariaDB
-- [Inception & Born2beroot](https://gitlab.com/leet-projects/Inception): Docker Compose, Nginx TLS, LVM, SSH
-- [ft_irc](https://github.com/sdk-meb/ft_irc.42): C++98 IRC server, sockets, non-blocking I/O
-- [AI Isolation](https://github.com/sdk-meb/ai-isolation): bubblewrap sandbox for AI coding tools
+## Profiles
+- [DevOps & Sysadmin](https://sdk-meb.github.io/projects/devops/): Systems Administrator · Kubernetes · Cloud automation
+- [Software Engineer](https://sdk-meb.github.io/projects/software/): Full-stack · TypeScript · React · NestJS
+- [Computer Science Engineer](https://sdk-meb.github.io/projects/computer-science/): Systems · Networking · Full-stack architecture
+- [Computer Science & Embedded Software](https://sdk-meb.github.io/projects/embedded/): C/C++ systems · Embedded-oriented Linux · Wi-Fi & networking
+
+## Projects
+- [All projects](https://sdk-meb.github.io/projects/): 15 projects grouped by area
+
+## Case studies
+- [Inception of Things](https://sdk-meb.github.io/projects/inception-of-things/): k3s · K3d · Helm · Argo CD · GitOps. Source: https://gitlab.com/leet-projects/inception-of-things
+- [Cloud-1](https://sdk-meb.github.io/projects/cloud-1/): AWS · Ansible · Docker Compose · Nginx · MariaDB. Source: https://gitlab.com/leet-projects/cloud-one
+- [AI Isolation](https://sdk-meb.github.io/projects/ai-isolation/): Bubblewrap · C · Linux namespaces · seccomp · shell. Source: https://github.com/sdk-meb/ai-isolation
+- [ft_irc](https://sdk-meb.github.io/projects/ft-irc/): C++98 · sockets · non-blocking I/O · TCP/IP. Source: https://github.com/sdk-meb/ft_irc.42
+- [ft_transcendence](https://sdk-meb.github.io/projects/ft-transcendence/): React · NestJS · PostgreSQL · Prisma · WebSockets · OAuth 2.0 / JWT.
+- [QurraOjos Store](https://sdk-meb.github.io/projects/qurraojos-store/): Next.js · React · TypeScript · Tailwind · Supabase.
 
 ## Contact
 - [LinkedIn](https://www.linkedin.com/in/sdk-meb)
