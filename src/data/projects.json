@@ -221,19 +221,6 @@
   ]
  },
  {
-  "slug": "python-data-science",
-  "title": "Python for Data Science",
-  "area": "Full-stack & Software",
-  "stack": "Python · NumPy · Pandas · packaging",
-  "summary": "Data-structure and standard-library exercises, plus a packaged sample Python library.",
-  "url": null,
-  "case": false,
-  "highlights": [],
-  "roles": [
-   "software"
-  ]
- },
- {
   "slug": "sh-scripts",
   "title": "sh-scripts",
   "area": "Systems & Networking",

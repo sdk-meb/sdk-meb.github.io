@@ -1,0 +1,242 @@
+{
+ "en": {
+  "about_title": "About",
+  "about": [
+   "I build and run cloud infrastructure on Kubernetes, and I write full-stack web applications in TypeScript.",
+   "Available for DevOps and software engineering roles, hybrid in Casablanca or remote. Trained at 1337 Coding School (42 Network)."
+  ],
+  "skills_title": "Skills",
+  "skills": [
+   [
+    "DevOps",
+    "Kubernetes, Docker, Helm, Argo CD, Ansible, AWS"
+   ],
+   [
+    "Software",
+    "TypeScript, React, NestJS, PostgreSQL, Prisma"
+   ],
+   [
+    "Systems",
+    "C, C++, Linux, Bash, TCP/IP networking"
+   ]
+  ],
+  "exp_title": "Experience",
+  "exp": {
+   "title": "Software Developer · TeachersBuddy (educational platform)",
+   "meta": "Feb 2024 – Aug 2024 · Morocco",
+   "bullets": [
+    "Built full-stack features with React, TypeScript, Prisma and tRPC.",
+    "Designed database schemas and API endpoints; set up code review and Git workflows."
+   ]
+  },
+  "featured_title": "Featured work",
+  "featured_lead": "A few projects that show what I build.",
+  "all_link": "All projects →",
+  "featured": {
+   "inception-of-things": "Kubernetes clusters set up with k3s and Helm, deployed from Git with Argo CD.",
+   "cloud-1": "A WordPress stack deployed to AWS automatically with Ansible, with HTTPS and encrypted secrets.",
+   "qurraojos-store": "An Arabic-first online store for a Moroccan business, with a product dashboard and WhatsApp orders.",
+   "ai-isolation": "A sandbox that runs AI coding tools with strict rules on files, network and microphone."
+  },
+  "edu_title": "Education",
+  "edu": [
+   {
+    "title": "1337 Coding School (42 Network), Khouribga",
+    "meta": "2021 – present",
+    "text": "Software engineering, peer-to-peer program. 50 projects, exams and work-experience milestones validated at 42."
+   },
+   {
+    "title": "Technical High School of Oujda",
+    "meta": "2020",
+    "text": "Baccalaureate in electricity technologies."
+   }
+  ],
+  "langs_title": "Languages",
+  "langs": "Arabic (native) · English (professional) · French (limited working) · Spanish (beginner)",
+  "contact": "Looking for DevOps or software engineering roles.",
+  "email": "Email",
+  "linkedin": "LinkedIn",
+  "title": "DevOps Engineer · Software Engineer",
+  "location": "Casablanca, Morocco"
+ },
+ "fr": {
+  "about_title": "À propos",
+  "about": [
+   "Je construis et fais tourner une infrastructure cloud sur Kubernetes, et j'écris des applications web full-stack en TypeScript.",
+   "Disponible pour des postes DevOps et d'ingénieur logiciel, hybride à Casablanca ou à distance. Formé à 1337 Coding School (42 Network)."
+  ],
+  "skills_title": "Compétences",
+  "skills": [
+   [
+    "DevOps",
+    "Kubernetes, Docker, Helm, Argo CD, Ansible, AWS"
+   ],
+   [
+    "Logiciel",
+    "TypeScript, React, NestJS, PostgreSQL, Prisma"
+   ],
+   [
+    "Systèmes",
+    "C, C++, Linux, Bash, réseaux TCP/IP"
+   ]
+  ],
+  "exp_title": "Expérience",
+  "exp": {
+   "title": "Développeur logiciel · TeachersBuddy (plateforme éducative)",
+   "meta": "Fév 2024 – août 2024 · Maroc",
+   "bullets": [
+    "Développement de fonctionnalités full-stack avec React, TypeScript, Prisma et tRPC.",
+    "Conception des schémas de base de données et des API ; mise en place de la revue de code et des workflows Git."
+   ]
+  },
+  "featured_title": "Projets phares",
+  "featured_lead": "Quelques projets qui montrent ce que je construis.",
+  "all_link": "Tous les projets →",
+  "featured": {
+   "inception-of-things": "Clusters Kubernetes configurés avec k3s et Helm, déployés depuis Git avec Argo CD.",
+   "cloud-1": "Une pile WordPress déployée automatiquement sur AWS avec Ansible, avec HTTPS et secrets chiffrés.",
+   "qurraojos-store": "Boutique en ligne arabophone pour une entreprise marocaine, avec tableau de bord produit et commandes WhatsApp.",
+   "ai-isolation": "Bac à sable qui exécute les outils de codage IA avec des règles strictes sur les fichiers, le réseau et le micro."
+  },
+  "edu_title": "Formation",
+  "edu": [
+   {
+    "title": "1337 Coding School (42 Network), Khouribga",
+    "meta": "2021 – aujourd'hui",
+    "text": "Génie logiciel, programme pair-à-pair. 50 projets, examens et jalons d'expérience validés à 42."
+   },
+   {
+    "title": "Lycée technique d'Oujda",
+    "meta": "2020",
+    "text": "Baccalauréat en technologies électriques."
+   }
+  ],
+  "langs_title": "Langues",
+  "langs": "Arabe (natif) · Anglais (professionnel) · Français (niveau de travail limité) · Espagnol (débutant)",
+  "contact": "Je recherche des postes DevOps ou d'ingénieur logiciel.",
+  "email": "E-mail",
+  "linkedin": "LinkedIn",
+  "title": "Ingénieur DevOps · Ingénieur logiciel",
+  "location": "Casablanca, Maroc"
+ },
+ "es": {
+  "about_title": "Sobre mí",
+  "about": [
+   "Construyo y opero infraestructura en la nube con Kubernetes, y escribo aplicaciones web full-stack en TypeScript.",
+   "Disponible para puestos de DevOps e ingeniería de software, híbrido en Casablanca o remoto. Formado en 1337 Coding School (42 Network)."
+  ],
+  "skills_title": "Habilidades",
+  "skills": [
+   [
+    "DevOps",
+    "Kubernetes, Docker, Helm, Argo CD, Ansible, AWS"
+   ],
+   [
+    "Software",
+    "TypeScript, React, NestJS, PostgreSQL, Prisma"
+   ],
+   [
+    "Sistemas",
+    "C, C++, Linux, Bash, redes TCP/IP"
+   ]
+  ],
+  "exp_title": "Experiencia",
+  "exp": {
+   "title": "Desarrollador de software · TeachersBuddy (plataforma educativa)",
+   "meta": "Feb 2024 – ago 2024 · Marruecos",
+   "bullets": [
+    "Desarrollo de funciones full-stack con React, TypeScript, Prisma y tRPC.",
+    "Diseño de esquemas de base de datos y endpoints de API; implantación de revisión de código y flujos con Git."
+   ]
+  },
+  "featured_title": "Proyectos destacados",
+  "featured_lead": "Algunos proyectos que muestran lo que construyo.",
+  "all_link": "Todos los proyectos →",
+  "featured": {
+   "inception-of-things": "Clústeres de Kubernetes configurados con k3s y Helm, desplegados desde Git con Argo CD.",
+   "cloud-1": "Una pila WordPress desplegada automáticamente en AWS con Ansible, con HTTPS y secretos cifrados.",
+   "qurraojos-store": "Tienda en línea en árabe para una empresa marroquí, con panel de productos y pedidos por WhatsApp.",
+   "ai-isolation": "Sandbox que ejecuta herramientas de programación con IA con reglas estrictas sobre archivos, red y micrófono."
+  },
+  "edu_title": "Formación",
+  "edu": [
+   {
+    "title": "1337 Coding School (42 Network), Khouribga",
+    "meta": "2021 – actualidad",
+    "text": "Ingeniería de software, programa entre pares. 50 proyectos, exámenes e hitos de experiencia validados en 42."
+   },
+   {
+    "title": "Instituto Técnico de Oujda",
+    "meta": "2020",
+    "text": "Bachillerato en tecnologías eléctricas."
+   }
+  ],
+  "langs_title": "Idiomas",
+  "langs": "Árabe (nativo) · Inglés (profesional) · Francés (nivel de trabajo limitado) · Español (principiante)",
+  "contact": "Busco puestos de DevOps o ingeniería de software.",
+  "email": "Correo",
+  "linkedin": "LinkedIn",
+  "title": "Ingeniero DevOps · Ingeniero de software",
+  "location": "Casablanca, Marruecos"
+ },
+ "ar": {
+  "about_title": "نبذة",
+  "about": [
+   "أبني البنية السحابية وأشغّلها باستخدام Kubernetes، وأكتب تطبيقات ويب متكاملة بلغة TypeScript.",
+   "متاح لوظائف DevOps وهندسة البرمجيات، بنظام هجين في الدار البيضاء أو عن بُعد. تخرّجت من 1337 Coding School (42 Network)."
+  ],
+  "skills_title": "المهارات",
+  "skills": [
+   [
+    "DevOps",
+    "Kubernetes, Docker, Helm, Argo CD, Ansible, AWS"
+   ],
+   [
+    "البرمجيات",
+    "TypeScript, React, NestJS, PostgreSQL, Prisma"
+   ],
+   [
+    "الأنظمة",
+    "C, C++, Linux, Bash, TCP/IP"
+   ]
+  ],
+  "exp_title": "الخبرة",
+  "exp": {
+   "title": "مطوّر برمجيات · TeachersBuddy (منصة تعليمية)",
+   "meta": "فبراير 2024 – أغسطس 2024 · المغرب",
+   "bullets": [
+    "تطوير ميزات متكاملة باستخدام React وTypeScript وPrisma وtRPC.",
+    "تصميم مخططات قواعد البيانات ونقاط واجهات API، وإعداد مراجعة الكود وسير عمل Git."
+   ]
+  },
+  "featured_title": "أعمال مختارة",
+  "featured_lead": "بعض المشاريع التي تُظهر ما أبنيه.",
+  "all_link": "جميع المشاريع ←",
+  "featured": {
+   "inception-of-things": "مجموعات Kubernetes مُعدّة بـ k3s وHelm، تُنشر من Git عبر Argo CD.",
+   "cloud-1": "حزمة WordPress تُنشر تلقائياً على AWS عبر Ansible، مع HTTPS وأسرار مشفّرة.",
+   "qurraojos-store": "متجر إلكتروني عربي أولاً لشركة مغربية، مع لوحة منتجات وطلبات عبر WhatsApp.",
+   "ai-isolation": "بيئة معزولة تشغّل أدوات البرمجة بالذكاء الاصطناعي بقواعد صارمة للملفات والشبكة والميكروفون."
+  },
+  "edu_title": "التعليم",
+  "edu": [
+   {
+    "title": "1337 Coding School (42 Network)",
+    "meta": "2021 – حتى الآن",
+    "text": "خريبكة · هندسة البرمجيات، برنامج تعلّم قائم على الأقران. 50 مشروعاً وامتحاناً ومحطة خبرة معتمدة في 42."
+   },
+   {
+    "title": "الثانوية التقنية بوجدة",
+    "meta": "2020",
+    "text": "بكالوريا في تقنيات الكهرباء."
+   }
+  ],
+  "langs_title": "اللغات",
+  "langs": "العربية (اللغة الأم) · الإنجليزية (احترافي) · الفرنسية (مستوى عمل محدود) · الإسبانية (مبتدئ)",
+  "contact": "أبحث عن وظائف DevOps أو هندسة برمجيات.",
+  "email": "البريد",
+  "linkedin": "LinkedIn",
+  "title": "مهندس DevOps · مهندس برمجيات",
+  "location": "الدار البيضاء، المغرب"
+ }
+}

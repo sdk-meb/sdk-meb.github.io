@@ -1,0 +1,614 @@
+{
+ "ui": {
+  "en": {
+   "home": "Home",
+   "projects": "Projects",
+   "notes": "Notes",
+   "back": "← All projects",
+   "overview": "Overview",
+   "highlights": "Highlights",
+   "stack": "Stack",
+   "source": "Source",
+   "profiles": "Profiles",
+   "selected": "Selected work",
+   "about": "About",
+   "skills": "Skills",
+   "projects_sub": "Selected work, grouped by area",
+   "projects_count": "{n} projects · sources linked where public",
+   "profiles_sub": "Four profiles, each with its own skills and selected work.",
+   "notes_title": "Notes",
+   "notes_sub": "Technical notes",
+   "notes_empty": "No notes published yet.",
+   "also": "Also available in:",
+   "areas": [
+    "Cloud &amp; DevOps",
+    "Systems &amp; Networking",
+    "Security",
+    "Full-stack &amp; Software"
+   ]
+  },
+  "fr": {
+   "home": "Accueil",
+   "projects": "Projets",
+   "notes": "Notes",
+   "back": "← Tous les projets",
+   "overview": "Aperçu",
+   "highlights": "Points forts",
+   "stack": "Stack",
+   "source": "Source",
+   "profiles": "Profils",
+   "selected": "Travaux sélectionnés",
+   "about": "À propos",
+   "skills": "Compétences",
+   "projects_sub": "Travaux sélectionnés, par domaine",
+   "projects_count": "{n} projets · sources liées lorsqu'elles sont publiques",
+   "profiles_sub": "Quatre profils, chacun avec ses compétences et ses travaux.",
+   "notes_title": "Notes",
+   "notes_sub": "Notes techniques",
+   "notes_empty": "Aucune note publiée pour le moment.",
+   "also": "Aussi disponible en :",
+   "areas": [
+    "Cloud &amp; DevOps",
+    "Systèmes &amp; réseaux",
+    "Sécurité",
+    "Full-stack &amp; logiciel"
+   ]
+  },
+  "es": {
+   "home": "Inicio",
+   "projects": "Proyectos",
+   "notes": "Notas",
+   "back": "← Todos los proyectos",
+   "overview": "Resumen",
+   "highlights": "Puntos destacados",
+   "stack": "Stack",
+   "source": "Fuente",
+   "profiles": "Perfiles",
+   "selected": "Trabajo destacado",
+   "about": "Sobre mí",
+   "skills": "Habilidades",
+   "projects_sub": "Trabajo destacado, agrupado por área",
+   "projects_count": "{n} proyectos · fuentes enlazadas cuando son públicas",
+   "profiles_sub": "Cuatro perfiles, cada uno con sus habilidades y trabajos destacados.",
+   "notes_title": "Notas",
+   "notes_sub": "Notas técnicas",
+   "notes_empty": "Aún no hay notas publicadas.",
+   "also": "También disponible en:",
+   "areas": [
+    "Cloud y DevOps",
+    "Sistemas y redes",
+    "Seguridad",
+    "Full-stack y software"
+   ]
+  },
+  "ar": {
+   "home": "الرئيسية",
+   "projects": "المشاريع",
+   "notes": "الملاحظات",
+   "back": "جميع المشاريع",
+   "overview": "نظرة عامة",
+   "highlights": "أبرز النقاط",
+   "stack": "التقنيات",
+   "source": "المصدر",
+   "profiles": "الملفات المهنية",
+   "selected": "أعمال مختارة",
+   "about": "نبذة",
+   "skills": "المهارات",
+   "projects_sub": "أعمال مختارة مجمّعة حسب المجال",
+   "projects_count": "{n} مشروعاً · المصادر مرتبطة حيثما كانت عامة",
+   "profiles_sub": "أربعة ملفات مهنية، لكل منها مهاراته وأعماله المختارة.",
+   "notes_title": "الملاحظات",
+   "notes_sub": "ملاحظات تقنية",
+   "notes_empty": "لم تُنشر أي ملاحظات بعد.",
+   "also": "متوفر أيضاً بـ:",
+   "areas": [
+    "<bdi>Cloud</bdi> و<bdi>DevOps</bdi>",
+    "الأنظمة والشبكات",
+    "الأمن",
+    "<bdi>Full-stack</bdi> والبرمجيات"
+   ]
+  }
+ },
+ "projects": {
+  "fr": {
+   "inception-of-things": {
+    "summary": "Clusters Kubernetes construits avec K3s et K3d sur des VM Vagrant, paquets Helm et livraison GitOps avec Argo CD sur GitLab auto-hébergé.",
+    "highlights": [
+     "Livraison continue déclarative avec k3s et Helm.",
+     "Déploiements GitOps avec Argo CD.",
+     "Intégré à une infrastructure GitLab auto-hébergée."
+    ]
+   },
+   "cloud-1": {
+    "summary": "Infrastructure as code qui déploie une pile WordPress conteneurisée sur une VM cloud, avec terminaison SSL Nginx, volumes nommés et secrets Ansible Vault.",
+    "highlights": [
+     "Playbooks Ansible qui déploient des conteneurs Docker sur AWS.",
+     "Proxy inverse Nginx avec terminaison SSL.",
+     "MariaDB sur volumes nommés ; secrets chiffrés avec Ansible Vault.",
+     "phpMyAdmin et WP-CLI inclus dans la pile."
+    ]
+   },
+   "inception-born2beroot": {
+    "summary": "Pile multi-conteneurs (Nginx, WordPress, MariaDB) et serveurs Debian durcis avec partitionnement LVM, politique SSH et règles sudo strictes."
+   },
+   "ai-isolation": {
+    "summary": "Exécute les outils de codage IA dans un bac à sable bubblewrap. Le programme de chaque outil est remplacé par un wrapper.",
+    "highlights": [
+     "Contrôle du système de fichiers visible et du mode réseau (privé, hôte, aucun) par outil.",
+     "Accès au micro et aux haut-parleurs via un garde qui demande d'abord.",
+     "Un wrapper transparent applique une politique d'exécution dans le sandbox.",
+     "Flux d'installation et de désinstallation, tests et documentation en anglais et en arabe."
+    ]
+   },
+   "ft-irc": {
+    "summary": "Serveur IRC conforme aux RFC, gérant des clients simultanés par multiplexage d'E/S.",
+    "highlights": [
+     "Connexions simultanées via sockets non bloquants et multiplexage d'E/S.",
+     "Comportement conforme au protocole IRC."
+    ]
+   },
+   "ft-transcendence": {
+    "summary": "Plateforme web temps réel avec état de jeu multijoueur en direct, salons de discussion, profils utilisateurs et authentification OAuth 2.0 / JWT.",
+    "highlights": [
+     "État de jeu multijoueur synchronisé en direct via WebSockets.",
+     "Authentification OAuth 2.0 et JWT.",
+     "Migrations de schéma de base de données avec Prisma.",
+     "Salons de discussion et profils utilisateurs."
+    ]
+   },
+   "qurraojos-store": {
+    "summary": "Boutique en ligne mobile-first et arabophone pour un magasin au Maroc.",
+    "highlights": [
+     "Catalogue arabophone, avec quatre langues d'interface.",
+     "Demandes de commande envoyées via WhatsApp.",
+     "Tableau de bord produit privé avec authentification du propriétaire et envoi d'images (Supabase).",
+     "Inclut un assistant db-server et des migrations."
+    ]
+   },
+   "wifi-share": {
+    "summary": "Partage la connexion Internet d'un ordinateur Linux avec un téléphone en Wi-Fi P2P, tout en restant sur son propre réseau."
+   },
+   "bgp-lab": {
+    "summary": "Laboratoire BGP avec FRRouting dans GNS3, environnements Docker et Vagrant, et guides pas à pas pour les parties P1 à P3."
+   },
+   "ft-ping": {
+    "summary": "Utilitaire ping ICMP qui envoie des requêtes echo, écoute les réponses et mesure le temps aller-retour."
+   },
+   "philosophers": {
+    "summary": "Solveur multi-thread du dîner des philosophes en C, qui évite les conditions de course par synchronisation par mutex."
+   },
+   "ft-containers": {
+    "summary": "Vector, map, stack et set de style STL, écrits de zéro, avec itérateurs et gestion mémoire propres."
+   },
+   "darkly": {
+    "summary": "Test d'intrusion d'une application web locale volontairement vulnérable, limité à localhost. Chaque constat a un niveau de gravité et des étapes de reproduction."
+   },
+   "python-data-science": {
+    "summary": "Exercices sur les structures de données et la bibliothèque standard, plus une bibliothèque Python d'exemple empaquetée."
+   },
+   "sh-scripts": {
+    "summary": "Scripts utilitaires Linux : point d'accès Wi-Fi, gestion du swap, assistant d'URL APT, assistant MySQL, et VM Vagrant pour tester les installations root."
+   }
+  },
+  "es": {
+   "inception-of-things": {
+    "summary": "Clústeres de Kubernetes construidos con K3s y K3d sobre VMs de Vagrant, paquetes Helm y entrega GitOps con Argo CD en GitLab autoalojado.",
+    "highlights": [
+     "Entrega continua declarativa con k3s y Helm.",
+     "Flujos de despliegue GitOps con Argo CD.",
+     "Integrado con infraestructura de GitLab autoalojada."
+    ]
+   },
+   "cloud-1": {
+    "summary": "Infraestructura como código que despliega una pila WordPress en contenedores en una VM en la nube, con terminación SSL en Nginx, volúmenes con nombre y secretos cifrados con Ansible Vault.",
+    "highlights": [
+     "Playbooks de Ansible que despliegan contenedores Docker en AWS.",
+     "Proxy inverso Nginx con terminación SSL.",
+     "MariaDB en volúmenes con nombre; secretos cifrados con Ansible Vault.",
+     "phpMyAdmin y WP-CLI incluidos en la pila."
+    ]
+   },
+   "inception-born2beroot": {
+    "summary": "Pila multicontenedor (Nginx, WordPress, MariaDB) y servidores Debian endurecidos con particionado LVM, política SSH y reglas sudo estrictas."
+   },
+   "ai-isolation": {
+    "summary": "Ejecuta herramientas de programación con IA dentro de un sandbox bubblewrap. El programa de cada herramienta se sustituye por un wrapper.",
+    "highlights": [
+     "Control del sistema de archivos visible y del modo de red (privado, host, ninguno) por herramienta.",
+     "Acceso al micrófono y a los altavoces mediante un guardián que pregunta primero.",
+     "Un wrapper transparente aplica una política de ejecución dentro del sandbox.",
+     "Flujo de instalación y desinstalación, pruebas y documentación en inglés y árabe."
+    ]
+   },
+   "ft-irc": {
+    "summary": "Servidor IRC conforme a las RFC que atiende clientes concurrentes mediante multiplexación de E/S.",
+    "highlights": [
+     "Conexiones concurrentes con sockets no bloqueantes y multiplexación de E/S.",
+     "Comportamiento conforme al protocolo IRC."
+    ]
+   },
+   "ft-transcendence": {
+    "summary": "Plataforma web en tiempo real con estado de partidas multijugador en vivo, salas de chat, perfiles de usuario y autenticación OAuth 2.0 / JWT.",
+    "highlights": [
+     "Estado de partidas multijugador sincronizado en vivo por WebSockets.",
+     "Autenticación OAuth 2.0 y JWT.",
+     "Migraciones de esquema de base de datos con Prisma.",
+     "Salas de chat y perfiles de usuario."
+    ]
+   },
+   "qurraojos-store": {
+    "summary": "Tienda en línea mobile-first y en árabe primero, para una tienda en Marruecos.",
+    "highlights": [
+     "Catálogo en árabe primero, con cuatro idiomas de interfaz.",
+     "Pedidos enviados por WhatsApp.",
+     "Panel privado de productos con autenticación del propietario y subida de imágenes (Supabase).",
+     "Incluye un asistente db-server y migraciones."
+    ]
+   },
+   "wifi-share": {
+    "summary": "Comparte la conexión a Internet de un portátil Linux con un teléfono por Wi-Fi P2P, manteniéndose en su propia red Wi-Fi."
+   },
+   "bgp-lab": {
+    "summary": "Laboratorio de BGP con FRRouting en GNS3, entornos Docker y Vagrant, y guías paso a paso para las partes P1 a P3."
+   },
+   "ft-ping": {
+    "summary": "Utilidad ping ICMP que envía solicitudes echo, escucha las respuestas y mide el tiempo de ida y vuelta."
+   },
+   "philosophers": {
+    "summary": "Solucionador multihilo de la cena de los filósofos en C, que evita las condiciones de carrera con sincronización por mutex."
+   },
+   "ft-containers": {
+    "summary": "Vector, map, stack y set al estilo STL, construidos desde cero, con iteradores y gestión de memoria propios."
+   },
+   "darkly": {
+    "summary": "Prueba de penetración de una aplicación web local deliberadamente vulnerable, limitada a localhost. Cada hallazgo tiene gravedad y pasos de reproducción."
+   },
+   "python-data-science": {
+    "summary": "Ejercicios de estructuras de datos y biblioteca estándar, más una biblioteca Python de ejemplo empaquetada."
+   },
+   "sh-scripts": {
+    "summary": "Scripts auxiliares de Linux: punto de acceso Wi-Fi, gestión de swap, asistente de URL de APT, asistente de MySQL, y VM de Vagrant para probar instalaciones como root."
+   }
+  },
+  "ar": {
+   "inception-of-things": {
+    "summary": "مجموعات Kubernetes مبنية بـ k3s وK3d على آلات Vagrant، وحزم Helm، ونشر GitOps عبر Argo CD على GitLab مستضاف ذاتياً.",
+    "highlights": [
+     "نشر مستمر تصريحي باستخدام k3s وHelm.",
+     "مسارات نشر GitOps عبر Argo CD.",
+     "متكامل مع بنية GitLab مستضافة ذاتياً."
+    ]
+   },
+   "cloud-1": {
+    "summary": "بنية تحتية كرمز تنشر حزمة WordPress في حاويات على خادم سحابي، مع إنهاء SSL عبر Nginx ووحدات تخزين مسماة وأسرار مشفّرة بـ Ansible Vault.",
+    "highlights": [
+     "دفاتر Ansible تنشر حاويات Docker على AWS.",
+     "وكيل عكسي Nginx مع إنهاء SSL.",
+     "MariaDB على وحدات تخزين مسماة؛ أسرار مشفّرة بـ Ansible Vault.",
+     "تتضمن الحزمة phpMyAdmin وWP-CLI."
+    ]
+   },
+   "inception-born2beroot": {
+    "summary": "حزمة متعددة الحاويات (Nginx وWordPress وMariaDB) وخوادم Debian مُحصّنة بتقسيم LVM وسياسة SSH وقواعد sudo صارمة."
+   },
+   "ai-isolation": {
+    "summary": "يشغّل أدوات البرمجة بالذكاء الاصطناعي داخل بيئة معزولة bubblewrap. يُستبدل برنامج كل أداة بغلاف (wrapper).",
+    "highlights": [
+     "التحكم في نظام الملفات المرئي ووضع الشبكة (خاص، مضيف، بلا) لكل أداة.",
+     "الوصول إلى الميكروفون والسماعات عبر حارس يسأل أولاً.",
+     "غلاف شفاف يفرض سياسة تنفيذ داخل البيئة المعزولة.",
+     "تدفق تثبيت وإزالة، واختبارات ووثائق بالإنجليزية والعربية."
+    ]
+   },
+   "ft-irc": {
+    "summary": "خادم IRC متوافق مع معايير RFC يخدم عملاء متزامنين عبر تعدد قنوات الإدخال والإخراج.",
+    "highlights": [
+     "اتصالات متزامنة عبر مقابس غير متزامنة وتعدد قنوات الإدخال والإخراج.",
+     "سلوك متوافق مع بروتوكول IRC."
+    ]
+   },
+   "ft-transcendence": {
+    "summary": "منصة ويب فورية تضم حالة لعب متعدد اللاعبين مباشرة، وغرف دردشة، وملفات مستخدمين، ومصادقة OAuth 2.0 / JWT.",
+    "highlights": [
+     "حالة لعب متعدد اللاعبين متزامنة مباشرة عبر WebSockets.",
+     "مصادقة OAuth 2.0 وJWT.",
+     "ترحيلات مخطط قاعدة البيانات عبر Prisma.",
+     "غرف دردشة وملفات مستخدمين."
+    ]
+   },
+   "qurraojos-store": {
+    "summary": "متجر إلكتروني يعطي الأولوية للهاتف وعربي أولاً، لمتجر في المغرب.",
+    "highlights": [
+     "كتالوج عربي أولاً، مع أربع لغات للواجهة.",
+     "طلبات الشراء تُرسل عبر WhatsApp.",
+     "لوحة منتجات خاصة مع مصادقة المالك ورفع الصور (Supabase).",
+     "يتضمن مساعد db-server وترحيلات."
+    ]
+   },
+   "wifi-share": {
+    "summary": "يشارك اتصال الإنترنت لحاسوب Linux مع هاتف عبر Wi-Fi P2P، مع بقاء الحاسوب على شبكته الخاصة."
+   },
+   "bgp-lab": {
+    "summary": "مختبر BGP باستخدام FRRouting في GNS3، مع بيئات Docker وVagrant، وأدلة خطوة بخطوة للأجزاء P1 إلى P3."
+   },
+   "ft-ping": {
+    "summary": "أداة ping عبر ICMP ترسل طلبات echo وتستمع للردود وتقيس زمن الذهاب والإياب."
+   },
+   "philosophers": {
+    "summary": "حلّ متعدد الخيوط لمشكلة الفلاسفة المتعشّين بلغة C، يمنع حالات السباق بمزامنة mutex."
+   },
+   "ft-containers": {
+    "summary": "حاويات vector وmap وstack وset بأسلوب STL، مبنية من الصفر، مع مكررات وإدارة ذاكرة خاصة."
+   },
+   "darkly": {
+    "summary": "اختبار اختراق لتطبيق ويب محلي ضعيف عمداً، مقيّد بـ localhost. لكل نتيجة درجة خطورة وخطوات إعادة إنتاج."
+   },
+   "python-data-science": {
+    "summary": "تمارين على هياكل البيانات والمكتبة القياسية، إضافة إلى مكتبة Python نموذجية مُعبّأة."
+   },
+   "sh-scripts": {
+    "summary": "سكربتات مساعدة لنظام Linux: نقطة وصول Wi-Fi، وإدارة swap، ومساعد روابط APT، ومساعد MySQL، وآلات Vagrant لاختبار التثبيت بصلاحيات root."
+   }
+  }
+ },
+ "roles": {
+  "fr": {
+   "devops": {
+    "title": "DevOps & Sysadmin",
+    "subtitle": "Administrateur système · Kubernetes · automatisation cloud",
+    "description": "DevOps et administration système : Kubernetes avec GitOps, automatisation cloud avec Ansible, et serveurs Linux durcis.",
+    "intro": "Je construis et exploite des clusters Kubernetes avec livraison GitOps, j'automatise l'infrastructure AWS avec Ansible et je durcis les serveurs Linux. Formé à 1337 Coding School (42 Network).",
+    "skills": [
+     [
+      "Orchestration & DevOps",
+      "Kubernetes (k3s, kubectl), Docker, Docker Compose, Helm, Argo CD, GitOps, pipelines CI/CD"
+     ],
+     [
+      "Cloud & automatisation",
+      "AWS, Ansible, Infrastructure as Code, virtualisation (VirtualBox, LVM)"
+     ],
+     [
+      "Systèmes & réseaux",
+      "Durcissement Linux, politiques SSH, Nginx, TCP/IP, sous-réseaux, tables de routage, threads POSIX"
+     ],
+     [
+      "Langages",
+      "Shell (Bash), Python, C, SQL"
+     ]
+    ]
+   },
+   "software": {
+    "title": "Ingénieur logiciel",
+    "subtitle": "Full-stack · TypeScript · React · NestJS",
+    "description": "Ingénierie logicielle full-stack : interfaces React et Next.js, back-ends NestJS et Prisma, fonctionnalités temps réel.",
+    "intro": "Je construis des applications TypeScript full-stack avec des API typées, PostgreSQL et des fonctionnalités temps réel, et j'apporte la rigueur des systèmes C/C++ au code.",
+    "skills": [
+     [
+      "Frontend",
+      "React.js, Next.js, Vue.js, Tailwind CSS, HTML5/CSS3, gestion d'état (Zustand, Redux)"
+     ],
+     [
+      "Back-end & données",
+      "NestJS, Prisma ORM, Node.js, API REST, WebSockets, PostgreSQL, MariaDB"
+     ],
+     [
+      "Langages",
+      "TypeScript, JavaScript (ES6+), C++, C, Python, SQL, Shell"
+     ]
+    ]
+   },
+   "computer-science": {
+    "title": "Ingénieur en informatique",
+    "subtitle": "Systèmes · réseaux · architecture full-stack",
+    "description": "Informatique de bout en bout : algorithmes, concurrence et réseaux en C/C++, plus web full-stack et cloud.",
+    "intro": "Mon travail relie systèmes bas niveau, réseaux et web full-stack. Algorithmes, concurrence et conception réseau en sont le fil conducteur.",
+    "skills": [
+     [
+      "Informatique fondamentale",
+      "Algorithmes, structures de données, POO, systèmes concurrents, programmation par sockets, topologies réseau"
+     ],
+     [
+      "Langages",
+      "C, C++, Python, TypeScript, JavaScript (ES6+), SQL, Shell (Bash)"
+     ],
+     [
+      "Full-stack & cloud",
+      "React.js, Next.js, NestJS, Node.js, Prisma ORM, WebSockets, API REST, PostgreSQL, Kubernetes (k3s), Docker, AWS, Ansible"
+     ]
+    ]
+   },
+   "embedded": {
+    "title": "Informatique & logiciel embarqué",
+    "subtitle": "Systèmes C/C++ · Linux orienté embarqué · Wi-Fi & réseaux",
+    "description": "Systèmes C et C++ bas niveau, Linux orienté embarqué, et outils Wi-Fi et réseau.",
+    "intro": "Travail système à la frontière du logiciel et du matériel : concurrence et sockets en C et C++, Linux orienté embarqué, outils Wi-Fi et réseau, et laboratoires de routage.",
+    "skills": [
+     [
+      "C / C++ bas niveau",
+      "C, C++98, threads POSIX, mutex, sockets, sockets raw ICMP, templates de style STL"
+     ],
+     [
+      "Linux embarqué & Wi-Fi",
+      "Bash, NetworkManager, systemd, iw, Wi-Fi P2P, Bubblewrap, Vagrant"
+     ],
+     [
+      "Réseaux",
+      "TCP/IP, sous-réseaux, BGP, FRRouting, GNS3, Docker"
+     ]
+    ]
+   }
+  },
+  "es": {
+   "devops": {
+    "title": "DevOps y sysadmin",
+    "subtitle": "Administrador de sistemas · Kubernetes · automatización en la nube",
+    "description": "Trabajo de DevOps y sistemas: Kubernetes con GitOps, automatización en la nube con Ansible y servidores Linux endurecidos.",
+    "intro": "Construyo y opero clústeres de Kubernetes con entrega GitOps, automatizo la infraestructura de AWS con Ansible y endurezco servidores Linux. Formado en 1337 Coding School (42 Network).",
+    "skills": [
+     [
+      "Orquestación y DevOps",
+      "Kubernetes (k3s, kubectl), Docker, Docker Compose, Helm, Argo CD, GitOps, pipelines de CI/CD"
+     ],
+     [
+      "Nube y automatización",
+      "AWS, Ansible, infraestructura como código, virtualización (VirtualBox, LVM)"
+     ],
+     [
+      "Sistemas y redes",
+      "Endurecimiento de Linux, políticas SSH, Nginx, TCP/IP, subredes, tablas de enrutamiento, hilos POSIX"
+     ],
+     [
+      "Lenguajes",
+      "Shell (Bash), Python, C, SQL"
+     ]
+    ]
+   },
+   "software": {
+    "title": "Ingeniero de software",
+    "subtitle": "Full-stack · TypeScript · React · NestJS",
+    "description": "Ingeniería de software full-stack: interfaces con React y Next.js, back-ends con NestJS y Prisma, y funciones en tiempo real.",
+    "intro": "Construyo aplicaciones TypeScript full-stack con API tipadas, PostgreSQL y funciones en tiempo real, y aporto la disciplina de los sistemas C/C++ al código.",
+    "skills": [
+     [
+      "Frontend",
+      "React.js, Next.js, Vue.js, Tailwind CSS, HTML5/CSS3, gestión de estado (Zustand, Redux)"
+     ],
+     [
+      "Back-end y datos",
+      "NestJS, Prisma ORM, Node.js, API REST, WebSockets, PostgreSQL, MariaDB"
+     ],
+     [
+      "Lenguajes",
+      "TypeScript, JavaScript (ES6+), C++, C, Python, SQL, Shell"
+     ]
+    ]
+   },
+   "computer-science": {
+    "title": "Ingeniero en informática",
+    "subtitle": "Sistemas · redes · arquitectura full-stack",
+    "description": "Informática de principio a fin: algoritmos, concurrencia y redes en C/C++, además de web full-stack y nube.",
+    "intro": "Mi trabajo une sistemas de bajo nivel, redes y web full-stack. Los algoritmos, la concurrencia y el diseño de redes son el hilo conductor.",
+    "skills": [
+     [
+      "Informática fundamental",
+      "Algoritmos, estructuras de datos, POO, sistemas concurrentes, programación con sockets, topologías de red"
+     ],
+     [
+      "Lenguajes",
+      "C, C++, Python, TypeScript, JavaScript (ES6+), SQL, Shell (Bash)"
+     ],
+     [
+      "Full-stack y nube",
+      "React.js, Next.js, NestJS, Node.js, Prisma ORM, WebSockets, API REST, PostgreSQL, Kubernetes (k3s), Docker, AWS, Ansible"
+     ]
+    ]
+   },
+   "embedded": {
+    "title": "Informática y software embebido",
+    "subtitle": "Sistemas C/C++ · Linux para sistemas embebidos · Wi-Fi y redes",
+    "description": "Sistemas de bajo nivel en C y C++, Linux orientado a sistemas embebidos, y herramientas de Wi-Fi y red.",
+    "intro": "Trabajo de sistemas en la frontera entre software y hardware: concurrencia y sockets en C y C++, Linux para sistemas embebidos, herramientas de Wi-Fi y red, y laboratorios de enrutamiento.",
+    "skills": [
+     [
+      "C / C++ de bajo nivel",
+      "C, C++98, hilos POSIX, mutex, sockets, sockets raw ICMP, plantillas al estilo STL"
+     ],
+     [
+      "Linux embebido y Wi-Fi",
+      "Bash, NetworkManager, systemd, iw, Wi-Fi P2P, Bubblewrap, Vagrant"
+     ],
+     [
+      "Redes",
+      "TCP/IP, subredes, BGP, FRRouting, GNS3, Docker"
+     ]
+    ]
+   }
+  },
+  "ar": {
+   "devops": {
+    "title": "DevOps وSysadmin",
+    "subtitle": "مدير أنظمة · Kubernetes · أتمتة السحابة",
+    "description": "عمل في DevOps وإدارة الأنظمة: Kubernetes مع GitOps، وأتمتة السحابة بـ Ansible، وخوادم Linux مُحصّنة.",
+    "intro": "أبني وأشغّل مجموعات Kubernetes مع نشر GitOps، وأؤتمت بنية AWS بـ Ansible، وأحصّن خوادم Linux. تخرّجت من 1337 Coding School (42 Network).",
+    "skills": [
+     [
+      "التنسيق وDevOps",
+      "Kubernetes (k3s، kubectl)، Docker، Docker Compose، Helm، Argo CD، GitOps، خطوط CI/CD"
+     ],
+     [
+      "السحابة والأتمتة",
+      "AWS، Ansible، البنية التحتية كرمز، الافتراض (VirtualBox، LVM)"
+     ],
+     [
+      "الأنظمة والشبكات",
+      "تحصين Linux، سياسات SSH، Nginx، TCP/IP، الشبكات الفرعية، جداول التوجيه، خيوط POSIX"
+     ],
+     [
+      "اللغات",
+      "Shell (Bash)، Python، C، SQL"
+     ]
+    ]
+   },
+   "software": {
+    "title": "مهندس برمجيات",
+    "subtitle": "Full-stack · TypeScript · React · NestJS",
+    "description": "هندسة برمجيات متكاملة: واجهات React وNext.js، وخلفيات NestJS وPrisma، وميزات فورية.",
+    "intro": "أبني تطبيقات TypeScript متكاملة مع واجهات برمجية مُنمّطة وPostgreSQL وميزات فورية، وأضيف إلى الكود صرامة برمجة الأنظمة بلغتي C/C++.",
+    "skills": [
+     [
+      "الواجهة الأمامية",
+      "React.js، Next.js، Vue.js، Tailwind CSS، HTML5/CSS3، إدارة الحالة (Zustand، Redux)"
+     ],
+     [
+      "الخلفية والبيانات",
+      "NestJS، Prisma ORM، Node.js، واجهات REST، WebSockets، PostgreSQL، MariaDB"
+     ],
+     [
+      "اللغات",
+      "TypeScript، JavaScript (ES6+)، C++، C، Python، SQL، Shell"
+     ]
+    ]
+   },
+   "computer-science": {
+    "title": "مهندس علوم حاسوب",
+    "subtitle": "الأنظمة · الشبكات · بنية متكاملة",
+    "description": "علوم الحاسوب من البداية إلى النهاية: الخوارزميات والتزامن والشبكات بلغتي C/C++، إضافة إلى الويب المتكامل والسحابة.",
+    "intro": "يربط عملي بين الأنظمة منخفضة المستوى والشبكات والويب المتكامل. الخوارزميات والتزامن وتصميم الشبكات هي الخيط المشترك.",
+    "skills": [
+     [
+      "أساسيات علوم الحاسوب",
+      "الخوارزميات، هياكل البيانات، البرمجة الكائنية، الأنظمة المتزامنة، برمجة المقابس، طوبولوجيات الشبكات"
+     ],
+     [
+      "اللغات",
+      "C، C++، Python، TypeScript، JavaScript (ES6+)، SQL، Shell (Bash)"
+     ],
+     [
+      "المتكامل والسحابة",
+      "React.js، Next.js، NestJS، Node.js، Prisma ORM، WebSockets، واجهات REST، PostgreSQL، Kubernetes (k3s)، Docker، AWS، Ansible"
+     ]
+    ]
+   },
+   "embedded": {
+    "title": "علوم الحاسوب والبرمجيات المدمجة",
+    "subtitle": "أنظمة C/C++ · Linux للأنظمة المدمجة · Wi-Fi والشبكات",
+    "description": "أنظمة C وC++ منخفضة المستوى، وLinux موجّه للأنظمة المدمجة، وأدوات Wi-Fi والشبكات.",
+    "intro": "عمل في الأنظمة عند الحد الفاصل بين البرمجيات والعتاد: التزامن والمقابس بلغتي C وC++، وLinux للأنظمة المدمجة، وأدوات Wi-Fi والشبكات، ومختبرات التوجيه.",
+    "skills": [
+     [
+      "C / C++ منخفض المستوى",
+      "C، C++98، خيوط POSIX، mutex، المقابس، مقابس ICMP الخام، قوالب بأسلوب STL"
+     ],
+     [
+      "Linux المدمج وWi-Fi",
+      "Bash، NetworkManager، systemd، iw، Wi-Fi P2P، Bubblewrap، Vagrant"
+     ],
+     [
+      "الشبكات",
+      "TCP/IP، الشبكات الفرعية، BGP، FRRouting، GNS3، Docker"
+     ]
+    ]
+   }
+  }
+ }
+}

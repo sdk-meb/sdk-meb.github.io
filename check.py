@@ -21,7 +21,7 @@ APPROVED_EXTERNAL = {
 
 errors = []
 warnings = []
-GENERATED_DIRS = {"projects", "notes"}
+GENERATED_DIRS = {"projects", "notes"}  # per-language folders: en/projects, fr/projects, ...
 
 
 class Collect(HTMLParser):
@@ -96,7 +96,7 @@ for f in files:
             continue
         elif not route_exists(href):
             errors.append(f"{rel}: broken internal link {href}")
-    generated = rel.parts[0] in GENERATED_DIRS or rel.parts[0] == "index.html"
+    generated = bool(GENERATED_DIRS.intersection(rel.parts)) or rel.parts == ("404.html",)
     for word in PRIVATE:
         if word.lower() in text.lower():
             if generated:

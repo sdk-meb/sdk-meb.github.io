@@ -296,11 +296,37 @@
   .card .tech { margin:4px 0 6px; font-size:.84rem; }
   .card p { margin:0; font-size:.9rem; color:var(--muted); }
   .lead { margin:0 0 10px; color:var(--muted); }
+
+
+
+
+
+
+
+
+
+
+
+
+  .site-nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+  .site-nav a { font-size:.85rem; text-decoration:none; padding:4px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--brand); font-weight:600; }
+  .site-nav a[aria-current="page"] { background:var(--hero); color:#fff; border-color:transparent; }
+  .back { display:inline-block; margin-top:16px; font-weight:700; }
+  .empty { color:var(--muted); margin:0; }
+  .lang-footer { text-align:center; margin:28px 0 0; color:var(--muted); font-size:.9rem; }
+  .lang-footer p { margin:0 0 10px; }
+  .lang-links { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .lang-links a { font-weight:700; text-decoration:none; padding:6px 16px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--brand); }
+  .lang-links a:hover { background:var(--hero); color:#fff; border-color:transparent; }
 </style>
 </head>
 <body>
 <main>
 <div class="theme-wrap"><button type="button" class="theme-btn" data-theme-cycle aria-label="Thème" title="Thème"><span data-m="auto"><span aria-hidden="true">◐</span> Auto</span><span data-m="light"><span aria-hidden="true">☀</span> Clair</span><span data-m="dark"><span aria-hidden="true">☾</span> Sombre</span></button></div>
+
+<!-- gen:nav -->
+<nav class="site-nav" aria-label="Site"><a href="/fr/" aria-current="page">Accueil</a><a href="/fr/projects/">Projets</a></nav>
+<!-- /gen:nav -->
 
 <header class="hero">
   <h1>MOHAMMED ES-SADKI</h1>
@@ -308,81 +334,24 @@
   <div class="loc">Casablanca, Maroc · ouvert au poste hybride (Casablanca) et au télétravail</div>
   <nav class="links" aria-label="Contact">
     <a href="https://www.linkedin.com/in/sdk-meb">LinkedIn</a>
-    <a href="https://sdk-meb.github.io">Portfolio</a>
     <a href="https://github.com/sdk-meb">GitHub</a>
     <a href="mailto:sadki.cs@gmail.com">E-mail</a>
     <a href="print.pdf">CV &amp; carte (PDF)</a>
   </nav>
 </header>
 
-<section class="open">
-  <h2>À propos</h2>
-  <p>Ingénieur DevOps et logiciel formé à 1337 Coding School (42 Network). Je conçois et exploite des clusters Kubernetes (k3s) avec une livraison GitOps (Argo CD, Helm), une infrastructure conteneurisée (Docker, Compose, Nginx TLS) et le provisionnement AWS avec Ansible.</p>
-  <p>Je développe aussi des applications full-stack en TypeScript (React, NestJS, Prisma, PostgreSQL) et des projets systèmes en C/C++, donc je comprends à la fois la plateforme et le code qui s&#x27;y exécute.</p>
-</section>
-
-<section>
-  <h2>Compétences techniques</h2>
-  <dl class="skills"><dt>DevOps &amp; Cloud</dt><dd>Kubernetes (k3s, kubectl), Helm, Argo CD (GitOps), Docker, Docker Compose, AWS, Ansible, Infrastructure as Code, CI/CD (GitLab), durcissement Linux, SSH, Nginx TLS, LVM</dd><dt>Systèmes &amp; Réseaux</dt><dd>C, C++98, threads POSIX, sockets, E/S non bloquantes, TCP/IP, sous-réseaux, routage, Bash</dd><dt>Logiciel</dt><dd>TypeScript, JavaScript (ES6+), React, Next.js, NestJS, Prisma, tRPC, API REST, WebSockets, PostgreSQL, MariaDB, SQL, Python (NumPy, Pandas)</dd><dt>Outils IA</dt><dd>Claude, GitHub Copilot, intégration MCP</dd></dl>
-</section>
-
-<section>
-  <h2>Expérience</h2>
-  <div class="item">
-    <div class="row"><h3><a href="https://webmastry.com/case-studies/teachersbuddy">Développeur logiciel — TeachersBuddy (plateforme éducative)</a></h3><span class="meta">Févr. 2024 – Août 2024 · Maroc</span></div>
-    <ul><li>Livraison de fonctionnalités full-stack avec React, TypeScript, Prisma et tRPC (stack T3), avec une sûreté de types de bout en bout entre client et serveur.</li><li>Conception de schémas relationnels, optimisation de requêtes SQL et structuration des endpoints API pour des flux de données dynamiques.</li><li>Contribution aux standards de revue de code, aux workflows Git et aux pipelines de déploiement automatisés.</li></ul>
-  </div>
-</section>
-
-<section class="portfolio">
-  <h2>Travaux sélectionnés</h2>
-  <p class="lead">Projets regroupés par domaine. Chaque carte renvoie vers le code source lorsqu'il est public.</p>
-  <div class="stats">
-    <div><strong>50</strong><span>éléments validés à 42 (projets, examens, expérience professionnelle)</span></div>
-    <div><strong>k3s · Argo CD</strong><span>Livraison Kubernetes GitOps</span></div>
-    <div><strong>C/C++ → TypeScript</strong><span>du code système au web full-stack</span></div>
-  </div>
-  <h3 class="cat">Cloud &amp; DevOps</h3>
-  <div class="grid">
-    <article class="card"><h4><a href="https://gitlab.com/leet-projects/inception-of-things">Inception of Things</a></h4><div class="tech">k3s · K3d · Helm · Argo CD · GitOps</div><p>Clusters Kubernetes construits avec K3s et K3d sur des VM Vagrant, paquets Helm et livraison GitOps avec Argo CD sur GitLab auto-hébergé.</p></article>
-    <article class="card"><h4><a href="https://gitlab.com/leet-projects/cloud-one">Cloud-1</a></h4><div class="tech">AWS · Ansible · Docker Compose · Nginx · MariaDB</div><p>Infrastructure as code qui déploie une pile WordPress conteneurisée sur une VM cloud, avec terminaison SSL Nginx, volumes nommés et secrets Ansible Vault.</p></article>
-    <article class="card"><h4><a href="https://gitlab.com/leet-projects/Inception">Inception &amp; Born2beroot</a></h4><div class="tech">Docker Compose · Nginx TLS · LVM · SSH · Linux</div><p>Pile multi-conteneurs (Nginx, WordPress, MariaDB) et serveurs Debian durcis avec partitionnement LVM, politique SSH et règles sudo strictes.</p></article>
-  </div>
-  <h3 class="cat">Systèmes &amp; réseaux</h3>
-  <div class="grid">
-    <article class="card"><h4><a href="https://github.com/sdk-meb/ft_irc.42">ft_irc</a></h4><div class="tech">C++98 · sockets · non-blocking I/O · TCP/IP</div><p>Serveur IRC conforme aux RFC, gérant des clients simultanés par multiplexage d'E/S.</p></article>
-    <article class="card"><h4>wifi-share</h4><div class="tech">Bash · NetworkManager · systemd · Wi-Fi P2P</div><p>Partage la connexion Internet d'un ordinateur Linux avec un téléphone en Wi-Fi P2P, avec QR code d'appairage et rétablissement automatique du réseau après un plantage.</p></article>
-    <article class="card"><h4>BGP lab</h4><div class="tech">FRRouting · GNS3 · Docker · Vagrant</div><p>Laboratoire BGP (Border Gateway Protocol) avec FRRouting dans GNS3, environnements Docker et Vagrant et guides pas à pas.</p></article>
-    <article class="card"><h4>ft_ping &amp; Philosophers</h4><div class="tech">C · ICMP raw sockets · POSIX threads</div><p>Un utilitaire ping ICMP qui mesure le temps aller-retour, et un solveur multi-thread du dîner des philosophes qui empêche les conditions de course.</p></article>
-    <article class="card"><h4>ft_containers</h4><div class="tech">C++98 · templates · red-black tree</div><p>Vector, map, stack et set de style STL, écrits de zéro, avec itérateurs et gestion mémoire propres.</p></article>
-  </div>
-  <h3 class="cat">Sécurité</h3>
-  <div class="grid">
-    <article class="card"><h4><a href="https://github.com/sdk-meb/ai-isolation">AI Isolation</a></h4><div class="tech">Bubblewrap · C · Linux namespaces · shell</div><p>Exécute les outils de codage IA dans un bac à sable bubblewrap, en contrôlant le système de fichiers visible, le mode réseau et l'accès au micro via un garde qui demande d'abord.</p></article>
-    <article class="card"><h4>Darkly: web pentest</h4><div class="tech">Python · Playwright · Docker</div><p>Test d'intrusion d'une application web locale volontairement vulnérable : authentification, contrôle d'accès, redirections ouvertes et JavaScript côté client, avec niveaux de gravité et étapes de reproduction.</p></article>
-  </div>
-  <h3 class="cat">Full-stack &amp; logiciel</h3>
-  <div class="grid">
-    <article class="card"><h4>QurraOjos Store</h4><div class="tech">Next.js · React · TypeScript · Tailwind · Supabase</div><p>Boutique en ligne mobile-first et arabophone pour un magasin au Maroc : quatre langues d'interface, demandes de commande via WhatsApp et tableau de bord produit privé avec authentification du propriétaire et envoi d'images.</p></article>
-    <article class="card"><h4>ft_transcendence</h4><div class="tech">React · NestJS · PostgreSQL · Prisma · WebSockets · OAuth 2.0 / JWT</div><p>Plateforme web temps réel avec état de jeu multijoueur en direct, salons de discussion, profils utilisateurs et authentification OAuth 2.0 / JWT.</p></article>
-    <article class="card"><h4>Python for Data Science</h4><div class="tech">Python · NumPy · Pandas · packaging</div><p>Exercices sur les structures de données et la bibliothèque standard, plus une bibliothèque Python d'exemple empaquetée.</p></article>
-  </div>
-</section>
-
-<section>
-  <h2>Formation</h2>
-  <div class="item"><div class="row"><h3>1337 Coding School (42 Network), Khouribga</h3><span class="meta">2021 – à ce jour</span></div><p>Équivalent master en génie logiciel. Programme pair-à-pair axé sur les systèmes, les algorithmes, UNIX, les réseaux et les systèmes distribués.</p></div><div class="item"><div class="row"><h3>Lycée technique d&#x27;Oujda</h3><span class="meta">2020</span></div><p>Baccalauréat en technologies de l&#x27;électricité</p></div>
-</section>
-
-<section>
-  <h2>Langues</h2>
-  <p>Arabe (langue maternelle) · Anglais (professionnel) · Français (niveau de travail limité) · Espagnol (débutant)</p>
-</section>
-
-<footer>
-  <p>Je recherche un poste d&#x27;ingénieur DevOps ou logiciel, en hybride à Casablanca ou en télétravail. <a href="mailto:sadki.cs@gmail.com">Me contacter</a>.</p>
-</footer>
-<nav class="lang-picker" aria-label="Langue"><label for="lang-select">Langue</label><div class="select-wrap"><select id="lang-select"><option value="../ar/" lang="ar">العربية</option><option value="../en/" lang="en">English</option><option value="../fr/" lang="fr" selected>Français</option><option value="../es/" lang="es">Español</option></select></div><noscript><p><a href="../ar/" hreflang="ar" lang="ar">العربية</a> · <a href="../en/" hreflang="en" lang="en">English</a> · <a href="../fr/" hreflang="fr" lang="fr">Français</a> · <a href="../es/" hreflang="es" lang="es">Español</a></p></noscript></nav>
+<!-- gen:home -->
+<section class="open"><h2>À propos</h2><p>Je construis et fais tourner une infrastructure cloud sur Kubernetes, et j'écris des applications web full-stack en TypeScript.</p><p>Disponible pour des postes DevOps et d'ingénieur logiciel, hybride à Casablanca ou à distance. Formé à 1337 Coding School (42 Network).</p></section>
+<section><h2>Compétences</h2><dl class="skills"><dt>DevOps</dt><dd>Kubernetes, Docker, Helm, Argo CD, Ansible, AWS</dd><dt>Logiciel</dt><dd>TypeScript, React, NestJS, PostgreSQL, Prisma</dd><dt>Systèmes</dt><dd>C, C++, Linux, Bash, réseaux TCP/IP</dd></dl></section>
+<section><h2>Expérience</h2><div class="item"><div class="row"><h3>Développeur logiciel · TeachersBuddy (plateforme éducative)</h3><span class="meta">Fév 2024 – août 2024 · Maroc</span></div><ul><li>Développement de fonctionnalités full-stack avec React, TypeScript, Prisma et tRPC.</li><li>Conception des schémas de base de données et des API ; mise en place de la revue de code et des workflows Git.</li></ul></div></section>
+<section><h2>Projets phares</h2><p class="lead">Quelques projets qui montrent ce que je construis. <a href="/fr/projects/">Tous les projets →</a></p><div class="grid"><article class="card"><h4 dir="ltr"><a href="/fr/projects/inception-of-things/">Inception of Things</a></h4><div class="tech" dir="ltr">k3s · K3d · Helm · Argo CD · GitOps</div><p>Clusters Kubernetes configurés avec k3s et Helm, déployés depuis Git avec Argo CD.</p></article><article class="card"><h4 dir="ltr"><a href="/fr/projects/cloud-1/">Cloud-1</a></h4><div class="tech" dir="ltr">AWS · Ansible · Docker Compose · Nginx · MariaDB</div><p>Une pile WordPress déployée automatiquement sur AWS avec Ansible, avec HTTPS et secrets chiffrés.</p></article><article class="card"><h4 dir="ltr"><a href="/fr/projects/qurraojos-store/">QurraOjos Store</a></h4><div class="tech" dir="ltr">Next.js · React · TypeScript · Tailwind · Supabase</div><p>Boutique en ligne arabophone pour une entreprise marocaine, avec tableau de bord produit et commandes WhatsApp.</p></article><article class="card"><h4 dir="ltr"><a href="/fr/projects/ai-isolation/">AI Isolation</a></h4><div class="tech" dir="ltr">Bubblewrap · C · Linux namespaces · seccomp · shell</div><p>Bac à sable qui exécute les outils de codage IA avec des règles strictes sur les fichiers, le réseau et le micro.</p></article></div></section>
+<section><h2>Formation</h2><div class="item"><div class="row"><h3>1337 Coding School (42 Network), Khouribga</h3><span class="meta">2021 – aujourd'hui</span></div><p>Génie logiciel, programme pair-à-pair. 50 projets, examens et jalons d'expérience validés à 42.</p></div><div class="item"><div class="row"><h3>Lycée technique d'Oujda</h3><span class="meta">2020</span></div><p>Baccalauréat en technologies électriques.</p></div></section>
+<section><h2>Langues</h2><p>Arabe (natif) · Anglais (professionnel) · Français (niveau de travail limité) · Espagnol (débutant)</p></section>
+<footer><p>Je recherche des postes DevOps ou d'ingénieur logiciel. <a href="mailto:sadki.cs@gmail.com">E-mail</a> · <a href="https://www.linkedin.com/in/sdk-meb">LinkedIn</a></p></footer>
+<!-- /gen:home -->
+<!-- gen:footer -->
+<footer class="lang-footer"><p>Aussi disponible en :</p><nav class="lang-links" aria-label="Aussi disponible en :"><a href="/en/" hreflang="en" lang="en">English</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a></nav></footer>
+<!-- /gen:footer -->
 </main>
 <script>(function(){var r=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),btn=document.querySelector('[data-theme-cycle]');
 function apply(p){var d=p==='auto'?(m.matches?'dark':'light'):p;r.setAttribute('data-theme',d);r.setAttribute('data-pref',p);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute('content',d==='dark'?'#0a0820':'#6d28d9');}

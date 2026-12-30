@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Infrastructure as code that deploys a containerized WordPress stack to a cloud VM, with Nginx SSL termination, named volumes and Ansible Vault secrets.">
+<link rel="canonical" href="https://sdk-meb.github.io/en/projects/cloud-1/">
+<link rel="alternate" hreflang="en" href="https://sdk-meb.github.io/en/projects/cloud-1/"><link rel="alternate" hreflang="fr" href="https://sdk-meb.github.io/fr/projects/cloud-1/"><link rel="alternate" hreflang="es" href="https://sdk-meb.github.io/es/projects/cloud-1/"><link rel="alternate" hreflang="ar" href="https://sdk-meb.github.io/ar/projects/cloud-1/"><link rel="alternate" hreflang="x-default" href="https://sdk-meb.github.io/en/projects/cloud-1/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Mohammed ES-SADKI">
+<meta name="theme-color" content="#6d28d9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f3a5f'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EMS%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohammed ES-SADKI">
+<meta property="og:title" content="Cloud-1 — Mohammed ES-SADKI">
+<meta property="og:description" content="Infrastructure as code that deploys a containerized WordPress stack to a cloud VM, with Nginx SSL termination, named volumes and Ansible Vault secrets.">
+<meta property="og:url" content="https://sdk-meb.github.io/en/projects/cloud-1/">
+<meta property="og:image" content="https://sdk-meb.github.io/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cloud-1 — Mohammed ES-SADKI">
+<meta name="twitter:description" content="Infrastructure as code that deploys a containerized WordPress stack to a cloud VM, with Nginx SSL termination, named volumes and Ansible Vault secrets.">
+<meta name="twitter:image" content="https://sdk-meb.github.io/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sdk-meb.github.io/en/projects/cloud-1/",
+   "url": "https://sdk-meb.github.io/en/projects/cloud-1/",
+   "name": "Cloud-1 — Mohammed ES-SADKI",
+   "description": "Infrastructure as code that deploys a containerized WordPress stack to a cloud VM, with Nginx SSL termination, named volumes and Ansible Vault secrets.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sdk-meb.github.io/#website"
+   },
+   "author": {
+    "@id": "https://sdk-meb.github.io/#person"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://sdk-meb.github.io/en/projects/cloud-1/#work",
+   "name": "Cloud-1",
+   "description": "Infrastructure as code that deploys a containerized WordPress stack to a cloud VM, with Nginx SSL termination, named volumes and Ansible Vault secrets.",
+   "author": {
+    "@id": "https://sdk-meb.github.io/#person"
+   },
+   "inLanguage": "en",
+   "url": "https://gitlab.com/leet-projects/cloud-one"
+  }
+ ]
+}
+</script>
+<title>Cloud-1 — Mohammed ES-SADKI</title>
+<script>(function(){var r=document.documentElement,p='auto';try{localStorage.removeItem('theme');}catch(e){}var mm=document.cookie.match(/(?:^|; )theme=(light|dark)/);var v=mm?mm[1]:null;if(v==='light'||v==='dark')p=v;var d=p==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;r.setAttribute('data-theme',d);r.setAttribute('data-pref',p);})();</script>
+<style>
+  :root { color-scheme: light;
+    --bg-grad: radial-gradient(900px 520px at -5% -10%, #ddd6fe 0%, transparent 60%), radial-gradient(800px 480px at 105% 0%, #fecdd3 0%, transparent 55%), radial-gradient(700px 500px at 50% 115%, #a5f3fc 0%, transparent 60%), #fdf7ff;
+    --surface: rgba(255,255,255,.88);
+    --ink: #1e1b3a; --muted: #55507a;
+    --brand: #6d28d9; --brand-2: #db2777; --accent: #0e7490; --accent-3: #b45309; --open: #047857;
+    --line: #e4dcfb; --on-c: #ffffff;
+    --hero: linear-gradient(120deg,#6d28d9 0%,#db2777 55%,#f97316 100%);
+    --shadow: 0 14px 34px -16px rgba(109,40,217,.45);
+  }
+  html[data-theme="dark"] { color-scheme: dark;
+    --bg-grad: radial-gradient(900px 520px at -5% -10%, #4c1d95 0%, transparent 60%), radial-gradient(800px 480px at 105% 0%, #831843 0%, transparent 55%), radial-gradient(700px 500px at 50% 115%, #164e63 0%, transparent 60%), #0a0820;
+    --surface: rgba(30,27,62,.78);
+    --ink: #f5f3ff; --muted: #c4bfe6;
+    --brand: #c4b5fd; --brand-2: #f9a8d4; --accent: #67e8f9; --accent-3: #fcd34d; --open: #6ee7b7;
+    --line: #3b3670; --on-c: #120e2e;
+    --shadow: 0 14px 40px -14px rgba(168,85,247,.55);
+  }
+
+  * { box-sizing: border-box; }
+  a { color: var(--brand); text-underline-offset: 3px; transition: color .2s; }
+  a:hover { color: var(--brand-2); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-3); outline-offset: 3px; }
+  body { margin:0; color: var(--ink); background: var(--bg-grad); background-attachment: fixed; transition: background-color .4s, color .4s; }
+  .grad { background: linear-gradient(90deg, var(--c, var(--brand)), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .theme-wrap { display:flex; margin-bottom:14px; }
+  .theme-btn { font:inherit; font-size:.9rem; font-weight:800; border:0; color:#fff; background: var(--hero); padding:8px 18px; border-radius:999px; cursor:pointer; box-shadow: 0 8px 20px -10px rgba(219,39,119,.7); transition: transform .15s, box-shadow .2s; }
+  .theme-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 26px -10px rgba(219,39,119,.8); }
+  .theme-btn [data-m] { display:none; }
+  html[data-pref="auto"] .theme-btn [data-m="auto"], html[data-pref="light"] .theme-btn [data-m="light"], html[data-pref="dark"] .theme-btn [data-m="dark"] { display:inline; }
+  .lang { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .lang a { font-size:.85rem; text-decoration:none; padding:4px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--brand); font-weight:600; transition: transform .15s, background .2s; }
+  .lang a:hover { transform: translateY(-1px); }
+  .lang a.on { background:var(--hero); color:#fff; border-color:transparent; }
+  [dir=rtl] ul { padding-left:0; padding-right:20px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none !important; animation:none !important; } }
+  @media print {
+    :root, html[data-theme="dark"] { --ink:#000; --muted:#333; --surface:#fff; --bg-grad:#fff; }
+    body { background:#fff; color:#000; }
+    .theme-wrap { display:none; }
+    section, header.hero { box-shadow:none; transform:none; }
+    header.hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; line-height:1.55; }
+  main { max-width: 860px; margin: 0 auto; padding: 16px 20px 56px; }
+  .theme-wrap { justify-content:flex-end; }
+  header.hero { position:relative; overflow:hidden; background: var(--hero); color:#fff; border-radius:18px; padding:30px 28px 26px; box-shadow: var(--shadow); }
+  header.hero::after { content:""; position:absolute; inset-inline-end:-70px; top:-70px; width:240px; height:240px; border-radius:50%; background: radial-gradient(circle, rgba(255,255,255,.35), transparent 70%); pointer-events:none; }
+  header.hero .lang a { background:transparent; color:#fff; border-color: rgba(255,255,255,.6); }
+  header.hero .lang a:hover { background: rgba(255,255,255,.18); }
+  header.hero .lang a.on { background:#fff; color:#5b21b6; border-color:#fff; }
+  header.hero h1 { margin:0; font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing:.02em; text-shadow: 0 2px 14px rgba(0,0,0,.18); }
+  header.hero .title { margin-top:6px; font-weight:700; color:#fff; font-size:1.05rem; }
+  header.hero .loc { margin-top:4px; color:rgba(255,255,255,.9); font-size:.95rem; }
+  .links { margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; }
+  .links a { color:#fff; text-decoration:none; border:1px solid rgba(255,255,255,.6); padding:7px 14px; border-radius:999px; font-size:.92rem; font-weight:600; transition: background .2s, color .2s, transform .15s; }
+  .links a:hover, .links a:focus-visible { background:#fff; color:#5b21b6; transform: translateY(-2px); }
+  section { --c: var(--brand); position:relative; background: var(--surface); backdrop-filter: blur(6px); border:1px solid var(--line); border-inline-start:5px solid var(--c); border-radius:16px; padding:20px 22px; margin-top:16px; box-shadow: 0 6px 20px -14px rgba(0,0,0,.2); transition: transform .25s ease, box-shadow .25s ease; }
+  section:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  section:nth-of-type(2) { --c: var(--accent); }
+  section:nth-of-type(3) { --c: var(--brand-2); }
+  section:nth-of-type(4) { --c: var(--accent-3); }
+  section:nth-of-type(5) { --c: var(--open); }
+  section:nth-of-type(6) { --c: var(--brand); }
+  section.open { --c: var(--open); }
+  h2 { display:inline-block; margin:0 0 12px; font-size:1.05rem; text-transform:uppercase; letter-spacing:.08em; font-weight:800; background: linear-gradient(90deg, var(--c), var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  p { margin:0 0 8px; }
+  .skills dt { font-weight:800; color:var(--c); margin-top:8px; }
+  .skills dd { margin:2px 0 0; }
+  .item { padding:12px 0; border-top:1px solid var(--line); }
+  .item:first-of-type { border-top:none; padding-top:0; }
+  .item .row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; align-items:baseline; }
+  .item h3 { margin:0; font-size:1rem; }
+  .item h3 a { color:var(--ink); }
+  .item h3 a:hover { color:var(--c); }
+  .meta { color:var(--muted); font-size:.9rem; }
+  .tech { color:var(--accent); font-size:.9rem; font-style:italic; margin:2px 0 4px; }
+  ul { margin:4px 0 0; padding-left:20px; }
+  ul li::marker { color: var(--c); }
+  li { margin-bottom:4px; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:24px; }
+  footer a { font-weight:700; }
+  .lang-picker { margin:28px auto 0; max-width:320px; display:flex; flex-direction:column; gap:8px; }
+  .lang-picker label { font-size:.8rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .select-wrap { position:relative; }
+  .select-wrap::after { content:"▾"; position:absolute; inset-inline-end:16px; top:50%; transform:translateY(-50%); color:var(--brand); pointer-events:none; font-size:1rem; }
+  #lang-select { appearance:none; -webkit-appearance:none; width:100%; font:inherit; font-weight:700; font-size:1rem; color:var(--ink); background:var(--surface); border:2px solid var(--line); border-radius:14px; padding:12px 16px; padding-inline-end:44px; cursor:pointer; box-shadow:var(--shadow); transition: border-color .2s, box-shadow .2s; }
+  #lang-select:hover { border-color: var(--brand); }
+  #lang-select:focus-visible { outline:3px solid var(--accent-3); outline-offset:3px; }
+  #lang-select option { background: Canvas; color: CanvasText; }
+  .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin:4px 0 6px; }
+  .stats div { border-radius:12px; padding:12px 14px; background: var(--hero); color:#fff; box-shadow: var(--shadow); }
+  .stats strong { display:block; font-size:1.15rem; letter-spacing:.01em; }
+  .stats span { font-size:.85rem; opacity:.92; }
+  .cat { display:block; font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; font-weight:800; color:var(--c); margin:20px 0 8px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:12px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:14px 16px; background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .card h4 { margin:0; font-size:.98rem; }
+  .card h4 a { color:var(--ink); text-decoration:none; }
+  .card h4 a:hover { color:var(--c); }
+  .card .tech { margin:4px 0 6px; font-size:.84rem; }
+  .card p { margin:0; font-size:.9rem; color:var(--muted); }
+  .lead { margin:0 0 10px; color:var(--muted); }
+
+  .site-nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+  .site-nav a { font-size:.85rem; text-decoration:none; padding:4px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--brand); font-weight:600; }
+  .site-nav a[aria-current="page"] { background:var(--hero); color:#fff; border-color:transparent; }
+  .back { display:inline-block; margin-top:16px; font-weight:700; }
+  .empty { color:var(--muted); margin:0; }
+  .lang-footer { text-align:center; margin:28px 0 0; color:var(--muted); font-size:.9rem; }
+  .lang-footer p { margin:0 0 10px; }
+  .lang-links { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .lang-links a { font-weight:700; text-decoration:none; padding:6px 16px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--brand); }
+  .lang-links a:hover { background:var(--hero); color:#fff; border-color:transparent; }
+</style>
+</head>
+<body>
+<main>
+<div class="theme-wrap"><button type="button" class="theme-btn" data-theme-cycle aria-label="Theme" title="Theme"><span data-m="auto"><span aria-hidden="true">◐</span> Auto</span><span data-m="light"><span aria-hidden="true">☀</span> Light</span><span data-m="dark"><span aria-hidden="true">☾</span> Dark</span></button></div>
+<nav class="site-nav" aria-label="Site"><a href="/en/">Home</a><a href="/en/projects/" aria-current="page">Projects</a></nav>
+<header class="hero"><h1>Cloud-1</h1><div class="title">AWS · Ansible · Docker Compose · Nginx · MariaDB</div><div class="loc">Cloud &amp; DevOps</div></header>
+<section><h2>Overview</h2><p>Infrastructure as code that deploys a containerized WordPress stack to a cloud VM, with Nginx SSL termination, named volumes and Ansible Vault secrets.</p></section>
+<section><h2>Highlights</h2><ul><li>Ansible playbooks deploying Docker containers on AWS.</li><li>Nginx reverse proxy with SSL termination.</li><li>MariaDB on named volumes; secrets encrypted with Ansible Vault.</li><li>phpMyAdmin and WP-CLI included in the stack.</li></ul></section>
+<section><h2>Stack</h2><p dir="ltr">AWS · Ansible · Docker Compose · Nginx · MariaDB</p></section>
+<section><h2>Source</h2><p dir="ltr"><a href="https://gitlab.com/leet-projects/cloud-one">https://gitlab.com/leet-projects/cloud-one</a></p></section>
+<a class="back" href="/en/projects/">← All projects</a>
+<footer class="lang-footer"><p>Also available in:</p><nav class="lang-links" aria-label="Also available in:"><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a></nav></footer>
+</main>
+<script>(function(){var r=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),btn=document.querySelector('[data-theme-cycle]');
+function apply(p){var d=p==='auto'?(m.matches?'dark':'light'):p;r.setAttribute('data-theme',d);r.setAttribute('data-pref',p);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute('content',d==='dark'?'#0a0820':'#6d28d9');}
+if(btn)btn.addEventListener('click',function(){var next=r.getAttribute('data-theme')==='dark'?'light':'dark';document.cookie='theme='+next+'; path=/; max-age=31536000; SameSite=Lax';apply(next);});
+var onChange=function(){if(r.getAttribute('data-pref')==='auto')apply('auto');};
+if(m.addEventListener)m.addEventListener('change',onChange);else if(m.addListener)m.addListener(onChange);
+apply(r.getAttribute('data-pref')||'auto');})();</script>
+</body>
+</html>

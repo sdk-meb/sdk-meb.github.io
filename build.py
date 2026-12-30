@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Build the portfolio pages from src/. Standard library only.
+"""Build the portfolio from src/. Standard library only.
 
 Run from the repository root:  python3 build.py
 
-Writes: projects/ (index, profiles, case studies), notes/ only when src/notes has posts,
-the shared navigation block in en/index.html, sitemap.xml and llms.txt.
+For each language (en, fr, es, ar) it writes:
+  {lang}/projects/            projects index, profile pages and case studies
+  {lang}/notes/               only when src/notes has at least one .html post
+  {lang}/index.html           shared navigation and language footer blocks (between markers)
+It also writes 404.html, sitemap.xml and llms.txt (English).
 Running it twice produces no diff.
 """
 import datetime
@@ -19,7 +22,11 @@ SRC = ROOT / "src"
 SITE = "https://sdk-meb.github.io"
 PERSON_ID = SITE + "/#person"
 TODAY = datetime.date.today().isoformat()
-AREAS = ["Cloud & DevOps", "Systems & Networking", "Security", "Full-stack & Software"]
+
+LANGS = ["en", "fr", "es", "ar"]
+LANG_NAMES = {"en": "English", "fr": "Français", "es": "Español", "ar": "العربية"}
+LOCALE = {"en": "en_US", "fr": "fr_FR", "es": "es_ES", "ar": "ar_MA"}
+AREA_KEYS = ["Cloud & DevOps", "Systems & Networking", "Security", "Full-stack & Software"]
 
 ICON = ("<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "
         "viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f3a5f'/%3E%3Ctext "
@@ -47,46 +54,99 @@ THEME_BUTTON = ('<div class="theme-wrap"><button type="button" class="theme-btn"
                 '<span data-m="light"><span aria-hidden="true">☀</span> Light</span><span data-m="dark">'
                 '<span aria-hidden="true">☾</span> Dark</span></button></div>')
 
-# Added to the shared stylesheet copy for navigation and the new page parts.
+# Added to the shared stylesheet copy for navigation, the language footer and the new page parts.
 EXTRA_CSS = """
   .site-nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
   .site-nav a { font-size:.85rem; text-decoration:none; padding:4px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--brand); font-weight:600; }
   .site-nav a[aria-current="page"] { background:var(--hero); color:#fff; border-color:transparent; }
   .back { display:inline-block; margin-top:16px; font-weight:700; }
-  .timeline { list-style:none; margin:0; padding:0; }
-  .timeline li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; padding:8px 0; border-top:1px solid var(--line); }
-  .timeline li:first-child { border-top:none; padding-top:0; }
-  .timeline .mark { font-weight:800; color:var(--accent); }
-  .timeline .when { color:var(--muted); font-size:.9rem; }
-  .year { display:block; font-weight:800; color:var(--c); margin:18px 0 4px; }
-  .year:first-child { margin-top:0; }
   .empty { color:var(--muted); margin:0; }
+  .lang-footer { text-align:center; margin:28px 0 0; color:var(--muted); font-size:.9rem; }
+  .lang-footer p { margin:0 0 10px; }
+  .lang-links { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .lang-links a { font-weight:700; text-decoration:none; padding:6px 16px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--brand); }
+  .lang-links a:hover { background:var(--hero); color:#fff; border-color:transparent; }
 """
 
-NOTES_ENABLED = False
-
-
-def nav_links():
-    links = [("/en/", "Home"), ("/projects/", "Projects")]
-    if NOTES_ENABLED:
-        links.append(("/notes/", "Notes"))
-    return links
-
-
-def esc(value):
-    return html.escape(str(value), quote=True)
+LATIN = re.compile(r"[A-Za-z][A-Za-z0-9 .:/+&()\-]*[A-Za-z0-9)]")
 
 
 def load(name):
     return json.loads((SRC / "data" / name).read_text(encoding="utf-8"))
 
 
-def nav_html(current):
+I18N = load("i18n.json")
+PROJECTS = load("projects.json")
+HOME = load("home.json")
+ROLES = load("roles.json")
+NOTES_ENABLED = False
+
+
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def ui(lang, key, **kw):
+    text = I18N["ui"].get(lang, {}).get(key) or I18N["ui"]["en"][key]
+    return text.format(**kw) if kw else text
+
+
+def txt(lang, text):
+    """Escape running text. In Arabic, wrap English runs in <bdi> so their order stays correct."""
+    if lang != "ar":
+        return html.escape(text, quote=False)
+    out, pos = [], 0
+    for m in LATIN.finditer(text):
+        out.append(html.escape(text[pos:m.start()], quote=False))
+        out.append("<bdi>" + html.escape(m.group(0), quote=False) + "</bdi>")
+        pos = m.end()
+    out.append(html.escape(text[pos:], quote=False))
+    return "".join(out)
+
+
+def area_label(lang, area):
+    """Area labels are stored as HTML (entities or <bdi>) in i18n.json."""
+    return I18N["ui"].get(lang, {}).get("areas", I18N["ui"]["en"]["areas"])[AREA_KEYS.index(area)]
+
+
+def project_text(lang, project):
+    over = I18N["projects"].get(lang, {}).get(project["slug"], {})
+    return {"summary": over.get("summary", project["summary"]),
+            "highlights": over.get("highlights", project["highlights"])}
+
+
+def role_text(lang, key, role):
+    over = I18N["roles"].get(lang, {}).get(key)
+    if not over:
+        return role
+    merged = dict(role)
+    merged.update({k: v for k, v in over.items() if k != "skills"})
+    merged["skills"] = over.get("skills", role["skills"])
+    return merged
+
+
+def nav_html(lang, current):
+    links = [(f"/{lang}/", ui(lang, "home")), (f"/{lang}/projects/", ui(lang, "projects"))]
+    if NOTES_ENABLED:
+        links.append((f"/{lang}/notes/", ui(lang, "notes")))
     parts = []
-    for href, label in nav_links():
+    for href, label in links:
         attr = ' aria-current="page"' if href == current else ""
         parts.append(f'<a href="{href}"{attr}>{esc(label)}</a>')
     return '<nav class="site-nav" aria-label="Site">' + "".join(parts) + "</nav>"
+
+
+def footer_html(lang):
+    others = "".join(f'<a href="/{l}/" hreflang="{l}" lang="{l}">{LANG_NAMES[l]}</a>'
+                     for l in LANGS if l != lang)
+    label = ui(lang, "also")
+    return ('<footer class="lang-footer"><p>' + txt(lang, label) + '</p>'
+            '<nav class="lang-links" aria-label="' + esc(label) + '">' + others + "</nav></footer>")
+
+
+def hero(title, subtitle, detail_html=""):
+    loc = f'<div class="loc">{detail_html}</div>' if detail_html else ""
+    return f'<header class="hero"><h1>{esc(title)}</h1><div class="title">{esc(subtitle)}</div>{loc}</header>'
 
 
 def ld_script(data):
@@ -94,21 +154,29 @@ def ld_script(data):
     return f'<script type="application/ld+json">\n{text}\n</script>'
 
 
-def page(path, title, description, body, current, ld=None):
-    """Full HTML document for a generated page. path is the URL path, e.g. /projects/."""
-    canonical = SITE + path
+def alternates(suffix):
+    links = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{l}{suffix}">' for l in LANGS)
+    return links + f'<link rel="alternate" hreflang="x-default" href="{SITE}/en{suffix}">'
+
+
+def page(lang, suffix, title, description, body, ld=None):
+    """Full HTML document for a generated page. suffix is the path after the language, e.g. /projects/."""
+    canonical = f"{SITE}/{lang}{suffix}"
+    direction = "rtl" if lang == "ar" else "ltr"
     graph = [{"@type": "WebPage", "@id": canonical, "url": canonical, "name": title,
-              "description": description, "inLanguage": "en", "isPartOf": {"@id": SITE + "/#website"},
+              "description": description, "inLanguage": lang, "isPartOf": {"@id": SITE + "/#website"},
               "author": {"@id": PERSON_ID}}]
     if ld:
         graph.append(ld)
+    css = (SRC / "assets/site.css").read_text(encoding="utf-8") + EXTRA_CSS
     return f"""<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="{lang}" dir="{direction}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canonical)}">
+{alternates(suffix)}
 <meta name="robots" content="index, follow">
 <meta name="author" content="Mohammed ES-SADKI">
 <meta name="theme-color" content="#6d28d9">
@@ -119,7 +187,7 @@ def page(path, title, description, body, current, ld=None):
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:image" content="{SITE}/og.png">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="{LOCALE[lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
@@ -128,13 +196,14 @@ def page(path, title, description, body, current, ld=None):
 <title>{esc(title)}</title>
 <script>{THEME_HEAD}</script>
 <style>
-{(SRC / "assets/site.css").read_text(encoding="utf-8")}{EXTRA_CSS}</style>
+{css}</style>
 </head>
 <body>
 <main>
 {THEME_BUTTON}
-{nav_html(current)}
+{nav_html(lang, f"/{lang}/projects/" if suffix.startswith("/projects/") else f"/{lang}{suffix}")}
 {body}
+{footer_html(lang)}
 </main>
 <script>{THEME_JS}</script>
 </body>
@@ -142,95 +211,98 @@ def page(path, title, description, body, current, ld=None):
 """
 
 
-def hero(title, subtitle, detail=""):
-    loc = f'<div class="loc">{esc(detail)}</div>' if detail else ""
-    return (f'<header class="hero"><h1>{esc(title)}</h1><div class="title">{esc(subtitle)}</div>{loc}</header>')
-
-
-def project_card(project, projects_by_slug):
+def project_card(lang, project, by_slug):
+    text = project_text(lang, project)
     if project["case"]:
-        title = f'<a href="/projects/{esc(project["slug"])}/">{esc(project["title"])}</a>'
+        title = f'<a href="/{lang}/projects/{esc(project["slug"])}/">{esc(project["title"])}</a>'
     elif project["url"]:
         title = f'<a href="{esc(project["url"])}">{esc(project["title"])}</a>'
     else:
         title = esc(project["title"])
-    return (f'<article class="card"><h4>{title}</h4><div class="tech">{esc(project["stack"])}</div>'
-            f'<p>{esc(project["summary"])}</p></article>')
+    return (f'<article class="card"><h4 dir="ltr">{title}</h4>'
+            f'<div class="tech" dir="ltr">{esc(project["stack"])}</div>'
+            f'<p>{txt(lang, text["summary"])}</p></article>')
 
 
-def build_projects(projects, roles):
-    by_slug = {p["slug"]: p for p in projects}
+def build_projects(lang):
+    by_slug = {p["slug"]: p for p in PROJECTS}
     pages = {}
 
-    body = [hero("Projects", "Selected work, grouped by area",
-                 f"{len(projects)} projects · sources linked where public")]
-    profile_cards = "".join(
-        f'<article class="card"><h4><a href="/projects/{esc(k)}/">{esc(r["title"])}</a></h4>'
-        f'<div class="tech">{esc(r["subtitle"])}</div><p>{esc(r["description"])}</p></article>'
-        for k, r in roles.items())
-    body.append(f'<section><h2>Profiles</h2><div class="grid">{profile_cards}</div></section>')
-    body.append('<section>')
-    for area in AREAS:
-        group = [p for p in projects if p["area"] == area]
+    profile_cards = []
+    for key, role in ROLES.items():
+        r = role_text(lang, key, role)
+        profile_cards.append(
+            f'<article class="card"><h4><a href="/{lang}/projects/{esc(key)}/">{esc(r["title"])}</a></h4>'
+            f'<div class="tech" dir="ltr">{esc(r["subtitle"])}</div><p>{txt(lang, r["description"])}</p></article>')
+
+    body = [hero(ui(lang, "projects"), ui(lang, "projects_sub"),
+                 esc(ui(lang, "projects_count", n=len(PROJECTS))))]
+    body.append(f'<section><h2>{esc(ui(lang, "profiles"))}</h2>'
+                f'<p class="lead">{txt(lang, ui(lang, "profiles_sub"))}</p>'
+                f'<div class="grid">{"".join(profile_cards)}</div></section>')
+    body.append(f'<section><h2>{esc(ui(lang, "selected"))}</h2>')
+    for index, area in enumerate(AREA_KEYS):
+        group = [p for p in PROJECTS if p["area"] == area]
         if not group:
             continue
-        body.append(f'<h3 class="cat">{esc(area)}</h3><div class="grid">')
-        body.extend(project_card(p, by_slug) for p in group)
-        body.append("</div>")
+        cards = "".join(project_card(lang, p, by_slug) for p in group)
+        body.append(f'<h3 class="cat">{area_label(lang, area)}</h3><div class="grid">{cards}</div>')
     body.append("</section>")
-    pages["/projects/"] = page(
-        "/projects/", "Projects — Mohammed ES-SADKI",
+    pages[f"/{lang}/projects/"] = page(
+        lang, "/projects/", f'{ui(lang, "projects")} — Mohammed ES-SADKI',
         "Projects by Mohammed ES-SADKI: Kubernetes and GitOps, cloud automation, C/C++ systems, networking, "
         "security labs and full-stack TypeScript.",
-        "\n".join(body), "/projects/")
+        "\n".join(body))
 
-    for p in projects:
+    for p in PROJECTS:
         if not p["case"]:
             continue
-        sections = [f'<section><h2>Overview</h2><p>{esc(p["summary"])}</p></section>']
-        if p["highlights"]:
-            items = "".join(f"<li>{esc(h)}</li>" for h in p["highlights"])
-            sections.append(f'<section><h2>Highlights</h2><ul>{items}</ul></section>')
-        sections.append(f'<section><h2>Stack</h2><p>{esc(p["stack"])}</p></section>')
+        text = project_text(lang, p)
+        sections = [f'<section><h2>{esc(ui(lang, "overview"))}</h2><p>{txt(lang, text["summary"])}</p></section>']
+        if text["highlights"]:
+            items = "".join(f"<li>{txt(lang, h)}</li>" for h in text["highlights"])
+            sections.append(f'<section><h2>{esc(ui(lang, "highlights"))}</h2><ul>{items}</ul></section>')
+        sections.append(f'<section><h2>{esc(ui(lang, "stack"))}</h2><p dir="ltr">{esc(p["stack"])}</p></section>')
         if p["url"]:
-            sections.append(f'<section><h2>Source</h2><p><a href="{esc(p["url"])}">{esc(p["url"])}</a></p></section>')
-        sections.append('<a class="back" href="/projects/">← All projects</a>')
-        body = [hero(p["title"], p["stack"], p["area"])] + sections
-        path = f'/projects/{p["slug"]}/'
-        ld = {"@type": "CreativeWork", "@id": SITE + path + "#work", "name": p["title"],
-              "description": p["summary"], "author": {"@id": PERSON_ID}, "inLanguage": "en"}
+            sections.append(f'<section><h2>{esc(ui(lang, "source"))}</h2>'
+                            f'<p dir="ltr"><a href="{esc(p["url"])}">{esc(p["url"])}</a></p></section>')
+        sections.append(f'<a class="back" href="/{lang}/projects/">{esc(ui(lang, "back"))}</a>')
+        body = [hero(p["title"], p["stack"], area_label(lang, p["area"]))] + sections
+        suffix = f'/projects/{p["slug"]}/'
+        ld = {"@type": "CreativeWork", "@id": f"{SITE}/{lang}{suffix}#work", "name": p["title"],
+              "description": text["summary"], "author": {"@id": PERSON_ID}, "inLanguage": lang}
         if p["url"]:
             ld["url"] = p["url"]
-        pages[path] = page(path, f'{p["title"]} — Mohammed ES-SADKI', p["summary"],
-                           "\n".join(body), "/projects/", ld=ld)
+        pages[f"/{lang}{suffix}"] = page(lang, suffix, f'{p["title"]} — Mohammed ES-SADKI',
+                                         text["summary"], "\n".join(body), ld=ld)
     return pages
 
 
-def build_roles(roles, projects):
-    by_slug = {p["slug"]: p for p in projects}
+def build_roles(lang):
+    by_slug = {p["slug"]: p for p in PROJECTS}
     pages = {}
-    for key, role in roles.items():
-        path = f"/projects/{key}/"
-        skills = "".join(f"<dt>{esc(label)}</dt><dd>{esc(text)}</dd>" for label, text in role["skills"])
-        featured = "".join(project_card(by_slug[s], by_slug) for s in role["featured"])
+    for key, role in ROLES.items():
+        r = role_text(lang, key, role)
+        suffix = f"/projects/{key}/"
+        skills = "".join(f"<dt>{txt(lang, label)}</dt><dd>{txt(lang, text)}</dd>" for label, text in r["skills"])
+        featured = "".join(project_card(lang, by_slug[s], by_slug) for s in role["featured"])
         body = [
-            hero(role["title"], role["subtitle"], role["description"]),
-            f'<section><h2>About</h2><p>{esc(role["intro"])}</p></section>',
-            f'<section><h2>Skills</h2><dl class="skills">{skills}</dl></section>',
-            f'<section><h2>Selected work</h2><div class="grid">{featured}</div></section>',
-            '<a class="back" href="/projects/">← All projects</a>',
+            hero(r["title"], r["subtitle"], esc(r["description"])),
+            f'<section><h2>{esc(ui(lang, "about"))}</h2><p>{txt(lang, r["intro"])}</p></section>',
+            f'<section><h2>{esc(ui(lang, "skills"))}</h2><dl class="skills">{skills}</dl></section>',
+            f'<section><h2>{esc(ui(lang, "selected"))}</h2><div class="grid">{featured}</div></section>',
+            f'<a class="back" href="/{lang}/projects/">{esc(ui(lang, "back"))}</a>',
         ]
-        ld = {"@type": "ProfilePage", "@id": SITE + path + "#profile", "url": SITE + path,
-              "name": f'{role["title"]} — Mohammed ES-SADKI', "mainEntity": {"@id": PERSON_ID},
-              "inLanguage": "en"}
-        pages[path] = page(path, f'{role["title"]} — Mohammed ES-SADKI', role["description"],
-                           "\n".join(body), "/projects/", ld=ld)
+        ld = {"@type": "ProfilePage", "@id": f"{SITE}/{lang}{suffix}#profile", "url": f"{SITE}/{lang}{suffix}",
+              "name": f'{r["title"]} — Mohammed ES-SADKI', "mainEntity": {"@id": PERSON_ID},
+              "inLanguage": lang}
+        pages[f"/{lang}{suffix}"] = page(lang, suffix, f'{r["title"]} — Mohammed ES-SADKI', r["description"],
+                                         "\n".join(body), ld=ld)
     return pages
 
 
-def build_notes():
-    """Notes are published only when src/notes/ holds at least one .html fragment.
-    With none, no page is written, the nav link is hidden and the sitemap skips it."""
+def build_notes(lang):
+    """Notes are published only when src/notes/ holds at least one .html fragment."""
     fragments = sorted((SRC / "notes").glob("*.html"))
     if not fragments:
         return {}
@@ -238,100 +310,14 @@ def build_notes():
     for f in fragments:
         m = re.search(r"<h1>(.*?)</h1>", f.read_text(encoding="utf-8"), re.S)
         items.append("<li>" + esc(m.group(1).strip() if m else f.stem) + "</li>")
-    body = [hero("Notes", "Technical notes", ""),
-            "<section><h2>Notes</h2><ul>" + "".join(items) + "</ul></section>"]
-    return {"/notes/": page("/notes/", "Notes — Mohammed ES-SADKI",
-                            "Technical notes by Mohammed ES-SADKI.", "\n".join(body), "/notes/")}
-
-
-def write_pages(pages):
-    for path, content in pages.items():
-        target = ROOT / path.strip("/") / "index.html"
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(content, encoding="utf-8")
-    return sorted(pages)
-
-
-def update_en_home():
-    """Put the shared nav and the stylesheet additions into en/index.html (idempotent)."""
-    path = ROOT / "en/index.html"
-    text = path.read_text(encoding="utf-8")
-    block = f"<!-- gen:nav -->\n{nav_html('/en/')}\n<!-- /gen:nav -->"
-    if "<!-- gen:nav -->" in text:
-        text = re.sub(r"<!-- gen:nav -->.*?<!-- /gen:nav -->", lambda _: block, text, flags=re.S)
-    else:
-        text = text.replace('<header class="hero">', block + '\n\n<header class="hero">', 1)
-    if ".site-nav" not in text:
-        text = text.replace("</style>", EXTRA_CSS + "</style>", 1)
-    path.write_text(text, encoding="utf-8")
-
-
-def build_sitemap(new_paths):
-    langs = [("ar", "/ar/"), ("en", "/en/"), ("fr", "/fr/"), ("es", "/es/")]
-    alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{h}"/>' for l, h in langs)
-    alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/en/"/>'
-    urls = [f'<url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq>'
-            f'<priority>1.0</priority>{alts}</url>']
-    for h in ["/ar/", "/en/", "/fr/", "/es/"]:
-        urls.append(f'<url><loc>{SITE}{h}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq>'
-                    f'<priority>0.9</priority>{alts}</url>')
-    for h in new_paths:
-        prio = "0.8" if h == "/projects/" else "0.7"
-        urls.append(f'<url><loc>{SITE}{h}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq>'
-                    f'<priority>{prio}</priority></url>')
-    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-           'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
-    (ROOT / "sitemap.xml").write_text(xml, encoding="utf-8")
-
-
-def build_llms(projects, roles):
-    case = [p for p in projects if p["case"]]
-    lines = [
-        "# Mohammed ES-SADKI",
-        "",
-        "> DevOps engineer and software engineer from Casablanca, Morocco, trained at 1337 Coding School "
-        "(42 Network). Builds Kubernetes (k3s) clusters with GitOps delivery (Argo CD, Helm), containerized "
-        "infrastructure (Docker, Compose, Nginx TLS), AWS provisioning with Ansible, and full-stack TypeScript "
-        "apps (React, NestJS, Prisma, PostgreSQL). Also works on C/C++ systems and embedded-oriented Linux. "
-        "Open to hybrid (Casablanca) and remote roles.",
-        "",
-        "Also known as: محمد الصادقي, Mohammed Es-Sadki, mes-sadk.",
-        "",
-        "## Profile",
-        f"- [English resume]({SITE}/en/): full web resume (experience, projects, skills, education)",
-        f"- [Français]({SITE}/fr/), [Español]({SITE}/es/), [العربية]({SITE}/ar/): same resume in other languages",
-        f"- [Printable one-page PDF]({SITE}/en/print.pdf)",
-        "",
-        "## Profiles",
-    ]
-    for key, role in roles.items():
-        lines.append(f"- [{role['title']}]({SITE}/projects/{key}/): {role['subtitle']}")
-    lines += [
-        "",
-        "## Projects",
-        f"- [All projects]({SITE}/projects/): {len(projects)} projects grouped by area",
-        "",
-        "## Case studies",
-    ]
-    for p in case:
-        src = f" Source: {p['url']}" if p["url"] else ""
-        lines.append(f"- [{p['title']}]({SITE}/projects/{p['slug']}/): {p['stack']}.{src}")
-    if NOTES_ENABLED:
-        lines += ["", "## Notes", f"- [Notes]({SITE}/notes/)"]
-    lines += [
-        "",
-        "## Contact",
-        "- [LinkedIn](https://www.linkedin.com/in/sdk-meb)",
-        "- [GitHub](https://github.com/sdk-meb)",
-        "- Email: sadki.cs@gmail.com",
-        "",
-    ]
-    (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+    body = [hero(ui(lang, "notes_title"), ui(lang, "notes_sub")),
+            "<section><h2>" + esc(ui(lang, "notes_title")) + "</h2><ul>" + "".join(items) + "</ul></section>"]
+    return {f"/{lang}/notes/": page(lang, "/notes/", f'{ui(lang, "notes_title")} — Mohammed ES-SADKI',
+                                    ui(lang, "notes_sub"), "\n".join(body))}
 
 
 def build_404():
-    """Root 404.html: site styles, a home link, and a redirect to home after 5 seconds."""
+    """Root 404.html (English): site styles, a home link, and a redirect to home after 5 seconds."""
     css = (SRC / "assets/site.css").read_text(encoding="utf-8") + EXTRA_CSS + """
   .btn { display:inline-block; margin-top:6px; padding:10px 22px; border-radius:999px; background:var(--hero);
          color:#fff; font-weight:800; text-decoration:none; box-shadow:var(--shadow); }
@@ -367,29 +353,250 @@ def build_404():
     )
 
 
+def write_pages(pages):
+    for path, content in pages.items():
+        target = ROOT / path.strip("/") / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8")
+    return sorted(pages)
+
+
+def render_home(lang):
+    """The resume body (about, skills, experience, featured work, education, languages, contact)."""
+    h = HOME.get(lang, HOME["en"])
+    by_slug = {p["slug"]: p for p in PROJECTS}
+    out = []
+    out.append(f'<section class="open"><h2>{esc(h["about_title"])}</h2>'
+               + "".join(f"<p>{txt(lang, t)}</p>" for t in h["about"]) + "</section>")
+    skills = "".join(f"<dt>{txt(lang, k)}</dt><dd>{txt(lang, v)}</dd>" for k, v in h["skills"])
+    out.append(f'<section><h2>{esc(h["skills_title"])}</h2><dl class="skills">{skills}</dl></section>')
+    bullets = "".join(f"<li>{txt(lang, b)}</li>" for b in h["exp"]["bullets"])
+    out.append(f'<section><h2>{esc(h["exp_title"])}</h2><div class="item"><div class="row">'
+               f'<h3>{txt(lang, h["exp"]["title"])}</h3><span class="meta">{txt(lang, h["exp"]["meta"])}</span>'
+               f'</div><ul>{bullets}</ul></div></section>')
+    cards = []
+    for slug, text in h["featured"].items():
+        p = by_slug[slug]
+        if p["case"]:
+            title = f'<a href="/{lang}/projects/{esc(slug)}/">{esc(p["title"])}</a>'
+        elif p["url"]:
+            title = f'<a href="{esc(p["url"])}">{esc(p["title"])}</a>'
+        else:
+            title = esc(p["title"])
+        cards.append(f'<article class="card"><h4 dir="ltr">{title}</h4><div class="tech" dir="ltr">{esc(p["stack"])}</div>'
+                     f'<p>{txt(lang, text)}</p></article>')
+    out.append(f'<section><h2>{esc(h["featured_title"])}</h2>'
+               f'<p class="lead">{txt(lang, h["featured_lead"])} <a href="/{lang}/projects/">{txt(lang, h["all_link"])}</a></p>'
+               f'<div class="grid">{"".join(cards)}</div></section>')
+    edu = "".join(f'<div class="item"><div class="row"><h3>{txt(lang, e["title"])}</h3>'
+                  f'<span class="meta">{txt(lang, e["meta"])}</span></div><p>{txt(lang, e["text"])}</p></div>'
+                  for e in h["edu"])
+    out.append(f'<section><h2>{esc(h["edu_title"])}</h2>{edu}</section>')
+    out.append(f'<section><h2>{esc(h["langs_title"])}</h2><p>{txt(lang, h["langs"])}</p></section>')
+    out.append(f'<footer><p>{txt(lang, h["contact"])} '
+               f'<a href="mailto:sadki.cs@gmail.com">{txt(lang, h["email"])}</a> · '
+               f'<a href="https://www.linkedin.com/in/sdk-meb">{txt(lang, h["linkedin"])}</a></p></footer>')
+    return "\n".join(out)
+
+
+def render_print(lang):
+    """One-page printable resume (print.html). Printed to print.pdf with Chromium, A4, one page."""
+    h = HOME.get(lang, HOME["en"])
+    by_slug = {p["slug"]: p for p in PROJECTS}
+    skills = "".join(f"<tr><th>{txt(lang, k)}</th><td dir=\"ltr\">{txt(lang, v)}</td></tr>" for k, v in h["skills"])
+    bullets = "".join(f"<li>{txt(lang, b)}</li>" for b in h["exp"]["bullets"])
+    featured = "".join(
+        f'<li><strong dir="ltr">{esc(by_slug[slug]["title"])}</strong> — {txt(lang, text)}</li>'
+        for slug, text in h["featured"].items())
+    edu = "".join(f'<li><strong dir="ltr">{txt(lang, e["title"])}</strong> · <span dir="ltr">{txt(lang, e["meta"])}</span><br>{txt(lang, e["text"])}</li>'
+                  for e in h["edu"])
+    direction = "rtl" if lang == "ar" else "ltr"
+    return f"""<!DOCTYPE html>
+<html lang="{lang}" dir="{direction}">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="author" content="Mohammed ES-SADKI">
+<title>Mohammed ES-SADKI — {esc(h["title"])}</title>
+<link rel="canonical" href="{SITE}/{lang}/">
+<style>
+  @page {{ size: A4; margin: 12mm; }}
+  * {{ box-sizing: border-box; }}
+  body {{ font-family: Arial, "Noto Kufi Arabic", sans-serif; color:#1e1b3a; font-size:11pt; line-height:1.45; margin:0; }}
+  header {{ border-bottom:3px solid #6d28d9; padding-bottom:6px; margin-bottom:8px; }}
+  h1 {{ margin:0; font-size:22pt; letter-spacing:.02em; color:#1e1b3a; }}
+  .title {{ font-weight:700; color:#6d28d9; font-size:11pt; }}
+  .contact {{ color:#55507a; font-size:9pt; margin-top:3px; }}
+  h2 {{ font-size:10pt; text-transform:uppercase; letter-spacing:.08em; color:#6d28d9; margin:14px 0 5px; border-bottom:1px solid #e4dcfb; padding-bottom:2px; }}
+  p {{ margin:0 0 4px; }}
+  table {{ border-collapse:collapse; width:100%; }}
+  th {{ text-align:start; width:22%; padding:1px 6px 1px 0; color:#0e7490; font-weight:700; vertical-align:top; }}
+  td {{ padding:1px 0; }}
+  ul, ol {{ margin:2px 0 0; padding-inline-start:16px; }}
+  li {{ margin-bottom:2px; }}
+  .job {{ display:flex; justify-content:space-between; font-weight:700; }}
+  .meta {{ color:#55507a; font-weight:400; }}
+  .cols {{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; }}
+  @media print {{ .noprint {{ display:none; }} }}
+</style>
+</head>
+<body>
+<header>
+  <h1>MOHAMMED ES-SADKI</h1>
+  <div class="title">{esc(h["title"])}</div>
+  <div class="contact">{esc(h["location"])} · sadki.cs@gmail.com · linkedin.com/in/sdk-meb · github.com/sdk-meb · sdk-meb.github.io</div>
+</header>
+<h2>{esc(h["about_title"])}</h2>
+<p>{txt(lang, h["about"][0])} {txt(lang, h["about"][1])}</p>
+<h2>{esc(h["skills_title"])}</h2>
+<table>{skills}</table>
+<h2>{esc(h["exp_title"])}</h2>
+<div class="job"><span>{txt(lang, h["exp"]["title"])}</span><span class="meta">{txt(lang, h["exp"]["meta"])}</span></div>
+<ul>{bullets}</ul>
+<h2>{esc(h["featured_title"])}</h2>
+<ul>{featured}</ul>
+<div class="cols">
+  <div><h2>{esc(h["edu_title"])}</h2><ul style="list-style:none;padding:0;">{edu}</ul></div>
+  <div><h2>{esc(h["langs_title"])}</h2><p>{txt(lang, h["langs"])}</p></div>
+</div>
+</body>
+</html>
+"""
+
+
+def update_resume_pages():
+    """Shared nav and language footer for the hand-written resume pages. The language dropdown is removed."""
+    for lang in LANGS:
+        path = ROOT / lang / "index.html"
+        text = path.read_text(encoding="utf-8")
+        # Remove the old language dropdown.
+        text = re.sub(r'<nav class="lang-picker".*?</nav>\s*', "", text, flags=re.S)
+        # Resume body between markers; replaces the old sections and footer on first run.
+        block = f"<!-- gen:home -->\n{render_home(lang)}\n<!-- /gen:home -->"
+        if "<!-- gen:home -->" in text:
+            text = re.sub(r"<!-- gen:home -->.*?<!-- /gen:home -->", lambda _: block, text, flags=re.S)
+        else:
+            start = text.index('<section class="open">')
+            end = text.index("</footer>", start) + len("</footer>")
+            text = text[:start] + block + text[end:]
+        # Navigation block, before the hero.
+        nav_block = f"<!-- gen:nav -->\n{nav_html(lang, f'/{lang}/')}\n<!-- /gen:nav -->"
+        if "<!-- gen:nav -->" in text:
+            text = re.sub(r"<!-- gen:nav -->.*?<!-- /gen:nav -->", lambda _: nav_block, text, flags=re.S)
+        else:
+            text = text.replace('<header class="hero">', nav_block + '\n\n<header class="hero">', 1)
+        # Language footer, before </main>.
+        footer_block = f"<!-- gen:footer -->\n{footer_html(lang)}\n<!-- /gen:footer -->"
+        if "<!-- gen:footer -->" in text:
+            text = re.sub(r"<!-- gen:footer -->.*?<!-- /gen:footer -->", lambda _: footer_block, text, flags=re.S)
+        else:
+            assert text.count("</main>") == 1, lang
+            text = text.replace("</main>", footer_block + "\n</main>", 1)
+        # Stylesheet: replace the older nav block with the current EXTRA_CSS.
+        if ".site-nav {" in text:
+            text = re.sub(r"  \.site-nav \{.*?(?=</style>)", "", text, flags=re.S)
+        text = text.replace("</style>", EXTRA_CSS + "</style>", 1)
+        path.write_text(text, encoding="utf-8")
+
+
+def sitemap_alternates(suffix):
+    links = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{l}{suffix}"/>' for l in LANGS)
+    return links + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/en{suffix}"/>'
+
+
+def build_sitemap(generated_suffixes):
+    urls = [f'<url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq>'
+            f'<priority>1.0</priority>{sitemap_alternates("/")}</url>']
+    for lang in LANGS:
+        urls.append(f'<url><loc>{SITE}/{lang}/</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq>'
+                    f'<priority>0.9</priority>{sitemap_alternates("/")}</url>')
+    for suffix in generated_suffixes:
+        priority = "0.8" if suffix == "/projects/" else "0.7"
+        for lang in LANGS:
+            urls.append(f'<url><loc>{SITE}/{lang}{suffix}</loc><lastmod>{TODAY}</lastmod>'
+                        f'<changefreq>monthly</changefreq><priority>{priority}</priority>'
+                        f'{sitemap_alternates(suffix)}</url>')
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
+    (ROOT / "sitemap.xml").write_text(xml, encoding="utf-8")
+
+
+def build_llms():
+    case = [p for p in PROJECTS if p["case"]]
+    lines = [
+        "# Mohammed ES-SADKI",
+        "",
+        "> DevOps engineer and software engineer from Casablanca, Morocco, trained at 1337 Coding School "
+        "(42 Network). Builds Kubernetes (k3s) clusters with GitOps delivery (Argo CD, Helm), containerized "
+        "infrastructure (Docker, Compose, Nginx TLS), AWS provisioning with Ansible, and full-stack TypeScript "
+        "apps (React, NestJS, Prisma, PostgreSQL). Also works on C/C++ systems and embedded-oriented Linux. "
+        "Open to hybrid (Casablanca) and remote roles.",
+        "",
+        "Also known as: محمد الصادقي, Mohammed Es-Sadki, mes-sadk.",
+        "",
+        "## Profile",
+        f"- [English resume]({SITE}/en/): full web resume (experience, projects, skills, education)",
+        f"- [Français]({SITE}/fr/), [Español]({SITE}/es/), [العربية]({SITE}/ar/): same resume in other languages",
+        f"- [Printable one-page PDF]({SITE}/en/print.pdf)",
+        "",
+        "## Profiles",
+    ]
+    for key, role in ROLES.items():
+        lines.append(f"- [{role['title']}]({SITE}/en/projects/{key}/): {role['subtitle']}")
+    lines += [
+        "",
+        "## Projects",
+        f"- [All projects]({SITE}/en/projects/): {len(PROJECTS)} projects grouped by area",
+        "",
+        "## Case studies",
+    ]
+    for p in case:
+        src = f" Source: {p['url']}" if p["url"] else ""
+        lines.append(f"- [{p['title']}]({SITE}/en/projects/{p['slug']}/): {p['stack']}.{src}")
+    if NOTES_ENABLED:
+        lines += ["", "## Notes", f"- [Notes]({SITE}/en/notes/)"]
+    lines += [
+        "",
+        "## Contact",
+        "- [LinkedIn](https://www.linkedin.com/in/sdk-meb)",
+        "- [GitHub](https://github.com/sdk-meb)",
+        "- Email: sadki.cs@gmail.com",
+        "",
+    ]
+    (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+
+
 def main():
     global NOTES_ENABLED
-    projects = load("projects.json")
-    roles = load("roles.json")
     NOTES_ENABLED = bool(list((SRC / "notes").glob("*.html")))
 
     # Generated folders are rebuilt from scratch so no stale pages survive.
-    for generated in ("projects", "notes"):
-        target = ROOT / generated
-        if target.exists():
-            shutil.rmtree(target)
+    for lang in LANGS:
+        for generated in ("projects", "notes"):
+            target = ROOT / lang / generated
+            if target.exists():
+                shutil.rmtree(target)
+    legacy = ROOT / "projects"
+    if legacy.exists():
+        shutil.rmtree(legacy)
 
     pages = {}
-    pages.update(build_projects(projects, roles))
-    pages.update(build_roles(roles, projects))
-    pages.update(build_notes())
+    for lang in LANGS:
+        pages.update(build_projects(lang))
+        pages.update(build_roles(lang))
+        pages.update(build_notes(lang))
     written = write_pages(pages)
 
+    update_resume_pages()
+    for lang in LANGS:
+        (ROOT / lang / "print.html").write_text(render_print(lang), encoding="utf-8")
     (ROOT / "404.html").write_text(build_404(), encoding="utf-8")
-    update_en_home()
-    build_sitemap([p for p in written if p != "/"])
-    build_llms(projects, roles)
-    print(f"built {len(written)} pages: " + ", ".join(written))
+
+    suffixes = sorted({"/" + "/".join(p.split("/")[2:]) for p in written})
+    build_sitemap(suffixes)
+    build_llms()
+    print(f"built {len(written)} pages in {len(LANGS)} languages")
 
 
 if __name__ == "__main__":
